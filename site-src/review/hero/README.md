@@ -9,7 +9,7 @@ The hero uses the same wide photograph and gradient in both themes. The copy sit
 | 1024 × 900 | [Hero](hero-1024-light.webp) | [Hero](hero-1024-dark.webp) |
 | 1440 × 900 | [Hero](hero-1440-light.webp) | [Hero](hero-1440-dark.webp) |
 
-[Desktop mid-scroll](mid-scroll-1440.webp) at 470 px. The photo's viewport top remains 0 px while About moves up to 430 px. The header becomes solid when About reaches the top.
+[Desktop mid-scroll](mid-scroll-1440.webp) at 235 px. The photo's viewport top remains 0 px while About moves up to 665 px. The header becomes solid when About reaches the top.
 
 | About | Light | Dark |
 | --- | --- | --- |
@@ -30,24 +30,24 @@ Each test hides the glyphs and text shadows for the capture while keeping their 
 | 390 | dark | default | 10.94 | 12.54 / 13.89 | 21.00 | 21.00 | 10.95 |
 | 390 | dark | large | 7.41 | 12.17 / 12.71 | 21.00 | 21.00 | 10.82 |
 | 390 | dark | larger | 5.05 | 11.49 / 12.34 | 21.00 | 21.00 | 11.15 |
-| 768 | light | default | 11.63 / 11.63 | 11.30 / 9.37 | 21.00 | 21.00 | 11.34 |
-| 768 | light | large | 11.28 / 11.28 | 12.72 / 11.30 / 12.92 | 21.00 | 21.00 | 11.50 |
-| 768 | light | larger | 11.34 / 11.28 / 14.11 | 9.70 / 12.95 / 11.85 | 21.00 | 21.00 | 10.82 |
-| 768 | dark | default | 11.63 / 11.63 | 11.30 / 9.37 | 21.00 | 21.00 | 11.34 |
-| 768 | dark | large | 11.28 / 11.28 | 12.72 / 11.30 / 12.92 | 21.00 | 21.00 | 11.50 |
-| 768 | dark | larger | 11.34 / 11.28 / 14.11 | 9.70 / 12.95 / 11.85 | 21.00 | 21.00 | 10.82 |
-| 1024 | light | default | 12.35 / 12.22 | 10.82 / 13.60 | 21.00 | 21.00 | 11.34 |
-| 1024 | light | large | 12.00 / 12.22 | 9.97 / 12.80 | 21.00 | 21.00 | 11.53 |
-| 1024 | light | larger | 11.63 / 11.63 | 9.55 / 12.19 | 21.00 | 21.00 | 11.17 |
-| 1024 | dark | default | 12.35 / 12.22 | 10.82 / 13.60 | 21.00 | 21.00 | 11.34 |
-| 1024 | dark | large | 12.00 / 12.22 | 9.97 / 12.80 | 21.00 | 21.00 | 11.53 |
-| 1024 | dark | larger | 11.63 / 11.63 | 9.55 / 12.19 | 21.00 | 21.00 | 11.17 |
-| 1440 | light | default | 11.99 / 11.81 | 12.35 / 13.19 | 21.00 | 21.00 | 11.17 |
-| 1440 | light | large | 12.17 / 11.63 | 12.04 / 13.19 | 21.00 | 21.00 | 10.63 |
-| 1440 | light | larger | 12.35 / 11.63 | 11.47 / 13.19 | 21.00 | 21.00 | 10.47 |
-| 1440 | dark | default | 11.99 / 11.81 | 12.35 / 13.19 | 21.00 | 21.00 | 11.17 |
-| 1440 | dark | large | 12.17 / 11.63 | 12.04 / 13.19 | 21.00 | 21.00 | 10.63 |
-| 1440 | dark | larger | 12.35 / 11.63 | 11.47 / 13.19 | 21.00 | 21.00 | 10.47 |
+| 768 | light | default | 11.84 / 11.30 | 11.81 / 7.73 | 21.00 | 21.00 | 11.34 |
+| 768 | light | large | 10.94 / 9.82 | 13.14 / 11.81 / 13.41 | 21.00 | 21.00 | 11.51 |
+| 768 | light | larger | 9.96 / 10.25 / 14.50 | 8.39 / 13.52 / 12.59 | 21.00 | 21.00 | 10.82 |
+| 768 | dark | default | 11.84 / 11.30 | 11.81 / 7.73 | 21.00 | 21.00 | 11.34 |
+| 768 | dark | large | 10.94 / 9.82 | 13.14 / 11.81 / 13.41 | 21.00 | 21.00 | 11.51 |
+| 768 | dark | larger | 9.96 / 10.25 / 14.50 | 8.39 / 13.52 / 12.59 | 21.00 | 21.00 | 10.82 |
+| 1024 | light | default | 12.96 / 12.95 | 10.09 / 14.15 | 21.00 | 21.00 | 11.34 |
+| 1024 | light | large | 12.77 / 12.95 | 8.52 / 13.55 | 21.00 | 21.00 | 11.53 |
+| 1024 | light | larger | 12.35 / 11.63 | 7.91 / 12.95 | 21.00 | 21.00 | 11.17 |
+| 1024 | dark | default | 12.96 / 12.95 | 10.09 / 14.15 | 21.00 | 21.00 | 11.34 |
+| 1024 | dark | large | 12.77 / 12.95 | 8.52 / 13.55 | 21.00 | 21.00 | 11.53 |
+| 1024 | dark | larger | 12.35 / 11.63 | 7.91 / 12.95 | 21.00 | 21.00 | 11.17 |
+| 1440 | light | default | 12.91 / 13.34 | 9.47 | 21.00 | 21.00 | 11.17 |
+| 1440 | light | large | 13.29 / 12.91 | 12.82 / 13.72 | 21.00 | 21.00 | 10.63 |
+| 1440 | light | larger | 13.53 / 12.91 | 12.35 / 13.72 | 21.00 | 21.00 | 10.47 |
+| 1440 | dark | default | 12.91 / 13.34 | 9.47 | 21.00 | 21.00 | 11.17 |
+| 1440 | dark | large | 13.29 / 12.91 | 12.82 / 13.72 | 21.00 | 21.00 | 10.63 |
+| 1440 | dark | larger | 13.53 / 12.91 | 12.35 / 13.72 | 21.00 | 21.00 | 10.47 |
 
 The lowest hero-text result is **5.05:1**. All 24 combinations meet **4.5:1**. axe-core reported no violations and left the photo-backed text for contrast review. The rendered-pixel check covers those elements.
 
@@ -62,7 +62,7 @@ The phone check also scans the built HTML, including attributes and comments. Th
 
 ## Gate
 
-[Gate output](gate.json) · [GitHub Actions runs](https://github.com/anirudh763/portfolio/actions/workflows/portfolio-gate.yml)
+[Gate output](gate.json) · [53 of 53 deliberate breaks rejected](deliberate-breaks.txt) · [GitHub Actions runs](https://github.com/anirudh763/portfolio/actions/workflows/portfolio-gate.yml)
 
 The deliberate-break suite covers a missing gradient, a phone pattern in an HTML comment, a phone pattern in CV metadata, and a phone pattern in résumé page text. The old solid-panel opacity case was replaced by the removed-gradient test. Both hero mutations run the full screenshot matrix; unrelated fixture failures need only a representative diagnostic capture.
 

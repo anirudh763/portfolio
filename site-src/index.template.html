@@ -235,7 +235,7 @@ svg { flex: none; }
   .hero { align-items: center; min-height: 100vh; }
   .hero-photo img { object-position: 12% 20%; }
   .hero-shade {
-    background: linear-gradient(90deg, rgb(5 9 11 / .86) 0%, rgb(5 9 11 / .72) 39%, transparent 51%);
+    background: linear-gradient(90deg, rgb(5 9 11 / .86), rgb(5 9 11 / .78) 29%, rgb(5 9 11 / .65) 39%, rgb(5 9 11 / .23) 47%, transparent 52%);
   }
   .hero-copy {
     box-sizing: content-box; width: min(33vw, 24rem);
@@ -250,8 +250,12 @@ svg { flex: none; }
 @media (min-width: 1100px) {
   .hero-photo img { object-position: 48% 18%; }
   .hero-shade {
-    background: linear-gradient(90deg, rgb(5 9 11 / .86) 0%, rgb(5 9 11 / .72) 33%, transparent 43%);
+    background: linear-gradient(90deg, rgb(5 9 11 / .86), rgb(5 9 11 / .78) 26%, rgb(5 9 11 / .65) 34%, rgb(5 9 11 / .23) 41%, transparent 46%);
   }
+}
+@media (min-width: 1350px) {
+  .hero-copy { width: 428px; padding-left: 4.5vw; }
+  .hero .lead { font-size: 1.0625rem; }
 }
 .primary, .outline-button {
   justify-content: center;

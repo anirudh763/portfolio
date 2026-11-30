@@ -38,7 +38,9 @@ jobs:
       - name: Build and measure
         run: |
           python3 build.py https://anirudh763.github.io/portfolio/
-          node check.js > initial-gate.json || node -e 'if (!require("./initial-gate.json").measured) process.exit(1)'
+          if ! node check.js > initial-gate.json; then
+            node -e 'if (!require("./initial-gate.json").measured) process.exit(1)' || { cat initial-gate.json; exit 1; }
+          fi
       - name: Validate the measured page
         run: |
           python3 build.py https://anirudh763.github.io/portfolio/
