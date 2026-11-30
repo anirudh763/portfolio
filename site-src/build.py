@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DIST = HERE / "dist"
 PDFS = ("Anirudh_Yadav_Boosa_Resume.pdf", "Anirudh_Yadav_Boosa_CV.pdf")
-PHOTOS = ("photo-wide.webp", "photo-portrait.webp")
+PHOTOS = ("photo-wide.webp", "photo-wide-mobile.webp")
 CHECK = ('<svg aria-hidden="true" focusable="false" viewBox="0 0 20 20">'
          '<path d="M3.5 10.5l4.2 4.2L16.5 5" fill="none" stroke="currentColor" '
          'stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
@@ -63,7 +63,7 @@ def main():
         "RESUME_HREF": PDFS[0],
         "CV_HREF": PDFS[1],
         "PHOTO_WIDE": f"site-src/{PHOTOS[0]}",
-        "PHOTO_PORTRAIT": f"site-src/{PHOTOS[1]}",
+        "PHOTO_WIDE_MOBILE": f"site-src/{PHOTOS[1]}",
         "AUDIT_ITEMS": "\n".join(f"        <li>{CHECK}<span>{escape(item)}</span></li>" for item in audit["items"]),
         "AUDIT_HOW": escape(audit["how"]),
         "AUDIT_SUMMARY": escape(audit["summary"]),

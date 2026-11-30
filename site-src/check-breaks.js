@@ -52,7 +52,7 @@ const cases = [
     out => out.images.w1280[0].alt === ''],
   ['desktop photo fails to load', replace('srcset="site-src/photo-wide.webp"', 'srcset="site-src/missing.webp"'),
     out => !out.images.w1280[0].ok],
-  ['mobile photo fails to load', replace('src="site-src/photo-portrait.webp"', 'src="site-src/missing.webp"'),
+  ['mobile photo fails to load', replace('src="site-src/photo-wide-mobile.webp"', 'src="site-src/missing.webp"'),
     out => !out.images.w320[0].ok],
   ['audit panel contradicts the gate', replace('No axe-core violations. Not yet tested by hand with a screen reader.', 'Passed every screen reader test.'),
     out => out.measured && !out.pageSaysWhatWasMeasured],

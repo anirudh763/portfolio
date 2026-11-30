@@ -12,19 +12,19 @@ The before captures use `main` at `f180d8a`. The after captures use the generate
 
 | Measurement | Before | After |
 | --- | ---: | ---: |
-| Visible words, audit collapsed | 1,797 | 547 |
-| Visible words, audit expanded | 1,919 | 669 |
+| Visible words, audit collapsed | 1,797 | 546 |
+| Visible words, audit expanded | 1,919 | 668 |
 | Full page height at 390 px, both themes | 13,526 px | 5,114 px |
 | Full page height at 1440 px, both themes | 8,626 px | 4,605 px |
 
-Word counts use rendered text, including navigation and contact links. Page height comes from `document.documentElement.scrollHeight` with the audit collapsed. The split hero is 720 px tall at both 900 and 1440 px in a 900 px-tall viewport. The greeting is 55.84 px at 1440 px. The wide image is absent from the mobile network requests.
+Word counts use rendered text, including navigation and contact links. Page height comes from `document.documentElement.scrollHeight` with the audit collapsed. The split hero is 720 px tall at both 900 and 1440 px in a 900 px-tall viewport. The greeting is 55.84 px at 1440 px. Below 900 px, the browser loads the mobile crop of the same wide photo.
 
 | Hero asset | Dimensions | Size |
 | --- | --- | ---: |
 | [Wide](../photo-wide.webp) | 1440 × 1028 | 165,520 bytes |
-| [Portrait](../photo-portrait.webp) | 480 × 554 | 20,324 bytes |
+| [Mobile crop](../photo-wide-mobile.webp) | 480 × 554 | 44,864 bytes |
 
-The WebP files contain only pixel data. The portrait was cropped before resizing, and the desktop layout crops the wide photo around the subject.
+The WebP files contain only pixel data. The mobile crop frames the whole head and shoulders. The desktop layout crops the wide photo around the subject.
 
 ## Accessibility gate
 

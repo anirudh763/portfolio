@@ -169,7 +169,7 @@ const open = async (browser, opts) => {
   const noSide = Object.values(out.sideways).every(s => s.sw <= s.cw && s.wide.length === 0);
   const kb = ['light', 'dark'].every(s => out.keyboard[s].problems.length === 0 && out.keyboard[s].stops === out.targets.w1280.n);
   const measured = out.axe.light.violations.length + out.axe.dark.violations.length === 0 && minC >= 4.5 && minH >= 24 && noSide && kb && out.scripts === 0
-    && imagesPass(out.images.w1280, 'photo-wide.webp') && imagesPass(out.images.w320, 'photo-portrait.webp')
+    && imagesPass(out.images.w1280, 'photo-wide.webp') && imagesPass(out.images.w320, 'photo-wide-mobile.webp')
     && out.noJs.headings > 10 && out.noJs.headingsMatch && out.noJs.linksMatch && out.noJs.links === out.targets.w1280.n - 1;
   const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Chicago' });
   const audit = {

@@ -8,7 +8,7 @@ A static portfolio about my systems software, accessibility tools, and research.
 | --- | --- |
 | `index.html` | Generated page served by GitHub Pages. Edit the template and rebuild. |
 | `site-src/index.template.html`, `site-src/content.md` | Page markup, styles, hero copy, and contact and demo URLs. |
-| `site-src/photo-wide.webp`, `site-src/photo-portrait.webp` | Desktop and mobile hero images. |
+| `site-src/photo-wide.webp`, `site-src/photo-wide-mobile.webp` | Wide hero photo and its mobile crop. |
 | `Anirudh_Yadav_Boosa_Resume.pdf`, `Anirudh_Yadav_Boosa_CV.pdf` | Public résumé and CV, copied into the preview build. |
 | `site-src/check.js`, `site-src/check-breaks.js` | Browser accessibility gate and deliberate-break checks. |
 | `My_Claude_Code_/` | Older prototype, outside the portfolio build. |
