@@ -4,17 +4,22 @@ const { chromium } = require('playwright');
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 
 const distPath = path.resolve(process.env.DIST || path.join(__dirname, 'dist/index.html'));
 const distHtml = fs.readFileSync(distPath, 'utf8');
+const formPreview = path.resolve(process.env.DIST_FORM || path.join(__dirname, 'dist/form-preview.html'));
+const contactConfig = fs.readFileSync(path.join(__dirname, 'content.md'), 'utf8');
+const formEndpoint = contactConfig.match(/^- FORM_ENDPOINT:[ \t]*(.*)$/m)?.[1]?.trim() || '';
+const PREVIEW_ENDPOINT = 'https://portfolio-form.invalid/submit';
 const axeSrc = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 const EXPECTED_HEADINGS = [
-  "Hi, I'm Anirudh.", 'About', 'Education', 'University of North Texas', 'University at Buffalo',
-  'Experience', 'Senior Thesis Researcher', 'Front Desk Assistant', 'Undergraduate Research Assistant',
-  'UR2PhD Research Scholar', 'Projects', 'HashWing', 'CueReport', 'Apple pkl-swift fix', 'LeaseQ',
+  "Hi, I'm Anirudh.", 'About', 'Technical skills', 'Education', 'University of North Texas (UNT)', 'State University of New York at Buffalo',
+  'Experience', 'Senior Thesis Researcher (CSCE 4999)', 'Undergraduate Research Assistant, DiscoverABILITY Lab',
+  'UR2PhD Research Scholar', 'Front Desk Assistant', 'Projects', 'HashWing', 'CueReport', 'Apple pkl-swift fix', 'LeaseQ',
   'Mavframe', 'Issue Warehouse', 'Research', 'DiscoverABILITY Lab study', 'Senior thesis',
-  'Activities and awards', 'Papers and posters', 'Get in touch',
+  'Awards', 'Activities', 'AccessComputing member', 'Student Leader and Peer Mentor', 'Network IoT Detection', 'Publications', 'Get in touch',
 ];
 const GITHUB = 'https://github.com/anirudh763';
 const LINKEDIN = 'https://www.linkedin.com/in/anirudhyadavboosa';
@@ -23,7 +28,7 @@ const WORKFLOW = 'https://github.com/anirudh763/portfolio/actions/workflows/port
 const EXPECTED_LINKS = [
   '#main', '#projects', '#timeline', '#activities', '#contact',
   RESUME, 'Anirudh_Yadav_Boosa_CV.pdf', GITHUB, LINKEDIN,
-  GITHUB, LINKEDIN, RESUME, '#research',
+  GITHUB, LINKEDIN, RESUME, 'Anirudh_Yadav_Boosa_CV.pdf', '#research',
   'https://flightseal.vercel.app', GITHUB + '/flightseal', 'https://flightseal.vercel.app', GITHUB + '/flightseal',
   'https://talkback-triage-pilot.vercel.app/', GITHUB + '/talkback-triage-pilot', 'https://talkback-triage-pilot.vercel.app/', GITHUB + '/talkback-triage-pilot',
   'https://github.com/apple/pkl-swift/pull/138', 'https://github.com/apple/pkl-swift', 'https://github.com/apple/pkl-swift/pull/138', 'https://github.com/apple/pkl-swift',
@@ -32,7 +37,8 @@ const EXPECTED_LINKS = [
   'https://a11y-issue-warehouse.vercel.app/', GITHUB + '/a11y-issue-warehouse', 'https://a11y-issue-warehouse.vercel.app/', GITHUB + '/a11y-issue-warehouse',
   LINKEDIN, GITHUB, GITHUB, LINKEDIN, RESUME, WORKFLOW,
 ];
-const EXPECTED_PARAGRAPHS = 46;
+const EXPECTED_PARAGRAPHS = 49;
+const PUBLIC_PARAGRAPHS = 'p:not(.contact-form p)';
 const THEMES = ['light', 'dark'];
 const CONTROLS = 'a, summary, button, input, select, textarea';
 const WIDTHS = { w320: { width: 320, height: 640 }, zoom200: { width: 640, height: 450 } };
@@ -42,9 +48,9 @@ const mime = { '.html': 'text/html; charset=utf-8', '.webp': 'image/webp', '.jpg
 function serve(request, response) {
   const root = path.dirname(distPath);
   const pathname = decodeURIComponent(new URL(request.url, 'http://127.0.0.1').pathname);
-  const filename = pathname === '/' ? distPath : path.resolve(root, '.' + pathname);
+  const filename = pathname === '/' ? distPath : pathname === '/__form-test' ? formPreview : path.resolve(root, '.' + pathname);
   const type = mime[path.extname(filename)];
-  if (!filename.startsWith(root + path.sep) || !type || !fs.existsSync(filename) || !fs.statSync(filename).isFile()) {
+  if ((pathname !== '/__form-test' && !filename.startsWith(root + path.sep)) || !type || !fs.existsSync(filename) || !fs.statSync(filename).isFile()) {
     response.writeHead(404).end();
     return;
   }
@@ -152,15 +158,30 @@ const inPage = () => {
 };
 
 function openPage(browser, url, external) {
-  return async options => {
+  return async (options, { form } = {}) => {
     const page = await browser.newPage(options);
+    if (form && options.javaScriptEnabled !== false) {
+      await page.addInitScript(() => {
+        let elapsed = 0;
+        Object.defineProperty(performance, 'now', { value: () => elapsed });
+        window.__advanceFormClock = () => { elapsed += 3100; };
+      });
+    }
     await page.route('**/*', route => {
       const request = new URL(route.request().url());
+      if (form?.armed && request.href === PREVIEW_ENDPOINT && route.request().method() === 'POST') {
+        form.posts.push(route.request().postData());
+        const failed = form.mode === 'failure';
+        const native = form.mode === 'native';
+        return route.fulfill({ status: failed ? 422 : 200, headers: { 'access-control-allow-origin': '*' },
+          contentType: native ? 'text/html' : 'application/json',
+          body: native ? '<!doctype html><title>Message received</title><h1>Message received</h1>' : JSON.stringify({ ok: !failed }) });
+      }
       if (request.origin === new URL(url).origin || ['data:', 'blob:'].includes(request.protocol)) return route.continue();
       external.add(request.href);
       return route.abort();
     });
-    await page.goto(url, { waitUntil: 'load' });
+    await page.goto(form ? new URL('/__form-test', url).href : url, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
     await page.evaluate(inPage);
     return page;
@@ -217,6 +238,7 @@ async function mobileMenu(page) {
   await page.keyboard.press('Tab');
   const buttonFocused = await button.evaluate(e => e === document.activeElement);
   const ring = !!(await page.evaluate(() => __m.focus()))?.ring;
+  if (!buttonFocused) return { startsClosed, buttonFocused, ring, opens: false, closesOnEscape: false, navStops: 0, leavesMenu: false };
   await page.keyboard.press('Enter');
   const opens = await button.getAttribute('aria-expanded') === 'true' && await nav.isVisible();
   if (!opens) return { startsClosed, buttonFocused, ring, opens, closesOnEscape: false, navStops: 0, leavesMenu: false };
@@ -337,9 +359,9 @@ async function readWithoutJS(open, mobile, expectedParagraphs) {
   // Playwright's test code can inspect the rendered DOM without executing the site's script.
   await page.locator('.case-study').evaluateAll(elements => elements.forEach(detail => { detail.open = true; }));
   const headings = (await page.locator('h1, h2, h3').allTextContents()).map(t => t.trim());
-  const links = await page.locator('a').evaluateAll(anchors => anchors.map(a => a.getAttribute('href')));
-  const paragraphs = (await page.locator('p').allTextContents()).map(t => t.trim());
-  const hidden = await page.locator('h1, h2, h3, h4, a, p, .case-body dt, .case-body dd').evaluateAll(elements =>
+  const links = await page.locator('a:not(.evidence-link)').evaluateAll(anchors => anchors.map(a => a.getAttribute('href')));
+  const paragraphs = (await page.locator(PUBLIC_PARAGRAPHS).allTextContents()).map(t => t.trim());
+  const hidden = await page.locator('h1, h2, h3, h4, a, p:not(.contact-form p), .case-body dt, .case-body dd').evaluateAll(elements =>
     elements.filter(e => !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || !e.getBoundingClientRect().height || !e.textContent.trim() && e.closest('.case-body'))
       .map(e => e.textContent.trim().slice(0, 45)));
   const scripts = await page.locator('script').evaluateAll(elements => elements.map(e => ({
@@ -359,6 +381,101 @@ async function readWithoutJS(open, mobile, expectedParagraphs) {
     hidden, scripts };
 }
 
+async function formAudit(open) {
+  const response = { armed: false, mode: 'success', posts: [] };
+  const page = await open({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }, { form: response });
+  const form = page.locator('.contact-form');
+  const fields = form.locator('[required]');
+  const config = await form.evaluate(el => el.action === 'https://portfolio-form.invalid/submit' && el.method === 'post');
+  const labels = await fields.evaluateAll(elements => elements.map(field => [...field.labels].map(label => label.textContent.trim()).join(' ')));
+  const honeypot = await form.locator('[name="_gotcha"]').evaluate(el =>
+    el.hidden && el.getAttribute('aria-hidden') === 'true' && el.tabIndex === -1 && !el.checkVisibility());
+  const formAX = await form.ariaSnapshot();
+  const honeypotOutsideTree = (formAX.match(/textbox/g) || []).length === 4 && !formAX.includes('_gotcha');
+  const submit = form.locator('[type=submit]');
+  const feedback = form.locator('.form-feedback');
+  const post = async () => {
+    await submit.focus();
+    await page.keyboard.press('Enter');
+  };
+  await post();
+  const linksToErrors = await fields.evaluateAll(elements => elements.every(field => {
+    const error = document.getElementById(field.getAttribute('aria-describedby'));
+    return field.getAttribute('aria-invalid') === 'true' && error?.checkVisibility() && error.textContent.trim();
+  }));
+  const errorsAnnounced = await feedback.getAttribute('role') === 'status' &&
+    await feedback.getAttribute('aria-live') === 'polite' &&
+    await feedback.textContent() === 'Check the highlighted fields.' &&
+    await fields.first().evaluate(el => el === document.activeElement);
+  const seen = [];
+  if (await fields.count() === 4) {
+    await fields.first().focus();
+    for (let i = 0; i < 5; i++) {
+      seen.push(await page.evaluate(() => document.activeElement.name || document.activeElement.textContent.trim()));
+      if (i < 4) await page.keyboard.press('Tab');
+    }
+  }
+  const keyboard = same(seen, ['name', 'email', 'subject', 'message', 'Send message']);
+  await fields.nth(0).fill('Test Visitor');
+  await fields.nth(1).fill('test@example.invalid');
+  await fields.nth(2).fill('Portfolio fixture');
+  await fields.nth(3).fill('Test data for an intercepted request.');
+  await post();
+  const timeRejected = await feedback.textContent() === 'Please wait a moment, then try again.' && response.posts.length === 0;
+  await page.evaluate(() => window.__advanceFormClock());
+  await form.locator('[name="_gotcha"]').evaluate(el => { el.value = 'bot'; });
+  await post();
+  const trapRejected = await feedback.textContent() === 'Please wait a moment, then try again.' && response.posts.length === 0;
+  await form.locator('[name="_gotcha"]').evaluate(el => { el.value = ''; });
+  response.armed = true;
+  response.mode = 'failure';
+  await post();
+  await page.waitForFunction(() => document.querySelector('.form-feedback').textContent.startsWith('Could not send'), null, { timeout: 2000 }).catch(() => {});
+  const failureReported = (await feedback.textContent()).startsWith('Could not send') && await fields.nth(3).inputValue() !== '';
+  response.mode = 'success';
+  await post();
+  await page.waitForFunction(() => document.querySelector('.form-feedback').textContent.startsWith('Message sent'), null, { timeout: 2000 }).catch(() => {});
+  const successAnnounced = await feedback.textContent() === 'Message sent. Thank you.' &&
+    await feedback.getAttribute('role') === 'status' && await fields.nth(3).inputValue() === '' &&
+    response.posts.length === 2 && response.posts.every(data => new URLSearchParams(data).get('email') === 'test@example.invalid');
+  const stayedOnPage = page.url().endsWith('/__form-test');
+  await page.close();
+
+  const nativeResponse = { armed: false, mode: 'native', posts: [] };
+  const native = await open({ javaScriptEnabled: false }, { form: nativeResponse });
+  const nativeForm = native.locator('.contact-form');
+  let nativeWorks = false;
+  if ((await nativeForm.count()) === 1 && await nativeForm.locator('[type=submit]').count() === 1) {
+    for (const [key, value] of Object.entries({ name: 'Test Visitor', email: 'test@example.invalid', subject: 'Fixture', message: 'A text-only submission.' })) {
+      await nativeForm.locator(`[name=${key}]`).fill(value);
+    }
+    nativeResponse.armed = true;
+    await Promise.all([native.waitForURL('https://portfolio-form.invalid/submit', { timeout: 2000 }).catch(() => {}),
+      nativeForm.locator('[type=submit]').click()]);
+    nativeWorks = nativeResponse.posts.length === 1 && await native.getByRole('heading', { name: 'Message received' }).count() === 1;
+  }
+  await native.close();
+  return { config, labels, honeypot, honeypotOutsideTree, keyboard, linksToErrors, errorsAnnounced,
+    timeRejected, trapRejected, failureReported, successAnnounced, stayedOnPage, nativeWorks };
+}
+
+const checkEvidence = page => page.evaluate(() => {
+  const areas = [...document.querySelectorAll('.project, .research-card .case-body')];
+  const missing = [];
+  for (const area of areas) {
+    const nodes = document.createTreeWalker(area, NodeFilter.SHOW_TEXT);
+    for (let node; (node = nodes.nextNode());) {
+      // Technology names such as PX4 are not measured quantities.
+      if (/(?<![A-Za-z])\d/.test(node.textContent) && !node.parentElement.closest('a.evidence-link')) {
+        missing.push(node.textContent.trim());
+      }
+    }
+  }
+  const pattern = /^https:\/\/github\.com\/anirudh763\/(flightseal|talkback-triage-pilot|leaseq|mavframe|a11y-issue-warehouse)\/blob\/[a-f0-9]{40}\/.+/;
+  const evidence = [...document.querySelectorAll('.evidence-link')];
+  return { links: evidence.length, missing, invalid: evidence.map(link => link.href).filter(link => !pattern.test(link)) };
+});
+
 async function run(browser, url) {
   const requests = new Set();
   const open = openPage(browser, url, requests);
@@ -367,7 +484,11 @@ async function run(browser, url) {
   for (const scheme of THEMES) {
     const page = await open({ viewport: { width: 1280, height: 900 }, colorScheme: scheme });
     if (scheme === 'light') {
-      paragraphs = (await page.locator('p').allTextContents()).map(t => t.trim());
+      paragraphs = (await page.locator(PUBLIC_PARAGRAPHS).allTextContents()).map(t => t.trim());
+      out.evidence = await checkEvidence(page);
+      const renderedForms = await page.locator('.contact-form').evaluateAll(forms => forms.map(form => form.getAttribute('action')));
+      out.formConfig = { configured: !!formEndpoint, count: renderedForms.length,
+        matches: same(renderedForms, formEndpoint ? [formEndpoint] : []) };
       auditPanel = {
         items: (await page.locator('.checked details li').allTextContents()).map(t => t.trim()),
         summary: (await page.locator('.checked summary').innerText()).trim(),
@@ -422,6 +543,7 @@ async function run(browser, url) {
   out.sideways.largest320 = out.display.sideways;
   out.noJs = await readWithoutJS(open, false, paragraphs);
   out.noJsMobile = await readWithoutJS(open, true, paragraphs);
+  out.form = await formAudit(open);
   out.network = { external: [...requests].sort() };
   out.scripts = {
     count: out.noJs.scripts.length,
@@ -445,7 +567,12 @@ async function run(browser, url) {
     row.opened && row.traps && row.escapeReturns && row.backdropReturns && row.closeReturns && row.ring));
   const display = out.display.reachable && out.display.opened && out.display.changes && out.display.announced &&
     out.display.escapeReturns && out.display.persisted && out.display.initial && out.display.contrasts.length === 9;
-  out.measured = THEMES.every(s => out.axe[s].violations.length === 0 && out.states[s].hero.alpha >= .92) &&
+  const form = out.form;
+  const formPass = out.formConfig.matches && form.config && same(form.labels, ['Name', 'Email', 'Subject', 'Message']) &&
+    form.honeypot && form.honeypotOutsideTree && form.keyboard && form.linksToErrors && form.errorsAnnounced &&
+    form.timeRejected && form.trapRejected && form.failureReported && form.successAnnounced && form.stayedOnPage && form.nativeWorks;
+  const evidence = out.evidence.links > 0 && out.evidence.invalid.length === 0 && out.evidence.missing.length === 0;
+  out.measured = formPass && evidence && THEMES.every(s => out.axe[s].violations.length === 0 && out.states[s].hero.alpha >= .92) &&
     minC >= 4.5 && minH >= 24 && noSide && kb && menu && dialogs && display && noMotion && noJs && scripts && out.network.external.length === 0 &&
     imagesPass(out.images.w1280, 'photo-wide.webp') && imagesPass(out.images.w320, 'photo-wide-mobile.webp');
   const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Chicago' });
@@ -457,7 +584,7 @@ async function run(browser, url) {
       'Nothing scrolls sideways at 320 pixels wide, at 200% zoom, or with the text size doubled.',
       `All ${out.keyboard.light.stops} desktop links and controls take keyboard focus with a visible ring in both themes. The mobile menu closes on Escape and lets Tab move to the page.`,
       'With JavaScript off, the page and expandable case studies are available. Reduced-motion mode has no motion.',
-      'The Display panel and case studies work by keyboard and return focus on close. The page loads only its own resources.',
+      'The Display panel and case studies work by keyboard and return focus on close. The page loads only its own resources before any form submission.',
     ],
     summary: 'No axe-core violations. Not yet tested by hand with a screen reader.',
     how: `Measured on ${date} with axe-core and a Playwright script. Automated checks find only some problems. I have not yet tested this page by hand with TalkBack, VoiceOver or NVDA.`,
@@ -469,6 +596,9 @@ async function run(browser, url) {
 }
 
 async function main() {
+  if (!process.env.DIST_FORM && (!process.env.DIST || !fs.existsSync(formPreview))) {
+    execFileSync('python3', [path.join(__dirname, 'build.py'), '--form-preview'], { stdio: ['ignore', 'ignore', 'inherit'] });
+  }
   const server = http.createServer(serve);
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const browser = await chromium.launch();

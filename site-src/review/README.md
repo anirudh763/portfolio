@@ -1,4 +1,6 @@
-# Portfolio restructure review
+# Initial portfolio restructure review
+
+The [current visual and accessibility report](visual/README.md) covers the later design and CV-backed revision. This report records the earlier screenshots and measurements.
 
 The before captures use `main` at `f180d8a`. The after captures use the generated root page on `site/restructure`. Captures use Chromium at 1× scale, with JavaScript disabled and the audit panel collapsed. The browser emulates the system color scheme.
 

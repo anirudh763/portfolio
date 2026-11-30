@@ -2,15 +2,16 @@
 
 [Live portfolio](https://anirudh763.github.io/portfolio/)
 
-A static portfolio about my systems software, accessibility tools, and research. It uses HTML and CSS, with light and dark themes and embedded fonts. The page runs no JavaScript.
+A static portfolio about systems software, accessibility tools, and research. The page uses HTML, CSS, embedded fonts, and one inline script. System color and motion settings apply by default. Without JavaScript, the navigation and expandable case studies still work.
 
 | Path | Purpose |
 | --- | --- |
 | `index.html` | Generated page served by GitHub Pages. Edit the template and rebuild. |
-| `site-src/index.template.html`, `site-src/content.md` | Page markup, styles, hero copy, and contact and demo URLs. |
-| `site-src/photo-wide.webp`, `site-src/photo-wide-mobile.webp` | Wide hero photo and its mobile crop. |
+| `site-src/index.template.html`, `site-src/content.md` | Markup, styles, enhancements, hero copy, and URLs. |
+| `site-src/photo-wide.webp`, `site-src/photo-wide-mobile.webp` | Outdoor hero photo and its mobile crop. |
 | `Anirudh_Yadav_Boosa_Resume.pdf`, `Anirudh_Yadav_Boosa_CV.pdf` | Public résumé and CV, copied into the preview build. |
-| `site-src/check.js`, `site-src/check-breaks.js` | Browser accessibility gate and deliberate-break checks. |
+| `site-src/check.js`, `site-src/check-breaks.js` | Browser accessibility gate and deliberate regressions. |
+| `site-src/LUCIDE-LICENSE.txt` | Lucide and Feather license notices, included in the generated page. |
 | `My_Claude_Code_/` | Older prototype, outside the portfolio build. |
 
 ## Rebuild and check
@@ -29,8 +30,18 @@ node check-breaks.js
 python3 build.py https://anirudh763.github.io/portfolio/ --publish
 ```
 
-The first check measures the page and writes `audit.json`. It can exit with `"ok": false` while the displayed audit is missing or stale. The second check must print `"ok": true`. The final command generates the root `index.html` for GitHub Pages. The build embeds Atkinson Hyperlegible and IBM Plex Mono from npm and uses the PDFs already at the repository root.
+The first check measures the page and writes `audit.json`. It can exit with `"ok": false` while the displayed audit is missing or stale. The second check must print `"ok": true`. The publish command generates the root `index.html`.
 
-The gate checks both themes for axe-core violations, text contrast of at least 4.5:1, and visible keyboard focus. It also checks target heights of at least 24 px, overflow at narrow widths and with enlarged text, both hero photo variants, and the expected headings and links with JavaScript disabled. The “This page, checked” panel shows the measured results. The automated checks cover only part of accessibility, and manual testing with TalkBack, VoiceOver, and NVDA is pending.
+The gate runs in GitHub Actions on pull requests and on changes to `main`. It measures both themes, the display preferences, keyboard focus, dialogs, the mobile menu, reduced motion, and layout at narrow widths and enlarged text. It also checks the committed evidence URLs and exercises the contact form with a fixture. The automated checks cover only part of accessibility. Manual testing with TalkBack, VoiceOver, and NVDA is pending.
+
+## Activity photos
+
+Place JPEGs in `site-src/activities/` and rebuild. The page automatically uses photos named `accesscomputing.jpg`, `buffalo.jpg`, and `capstone.jpg` in the corresponding activity rows. `stars.jpg` and `ur2phd.jpg` appear with their award entries. The remaining entries use inline icons. To describe the image itself, you can add an override such as `- ACCESSCOMPUTING photo alt: [description]` to `content.md`.
+
+## Contact form
+
+Leave `FORM_ENDPOINT` empty to show only the LinkedIn and GitHub links. To enable the form, enter a direct HTTPS form-service URL and rebuild. The service must accept a cross-origin form POST for in-page submission and accept a native HTML POST for visitors with JavaScript off. Configure the service to reject a filled `_gotcha` field and enforce its own abuse controls. The page's three-second check runs in JavaScript. A plain static HTML form has no client-side timer with JavaScript disabled.
+
+`python3 build.py --form-preview` produces an unpublished fixture with a reserved test address. The gate intercepts that address locally and never sends a real message.
 
 The site and its build scripts were written with AI assistance.

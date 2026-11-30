@@ -7,6 +7,7 @@ import re
 import shutil
 from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -15,11 +16,14 @@ PDFS = ("Anirudh_Yadav_Boosa_Resume.pdf", "Anirudh_Yadav_Boosa_CV.pdf")
 PHOTOS = ("photo-wide.webp", "photo-wide-mobile.webp")
 ACTIVITIES = {
     "STARS": ("stars.jpg", "STARS AI Scholars program"),
-    "AREP": ("arep.jpg", "Applied Research and Engineering Practice program"),
     "UR2PHD": ("ur2phd.jpg", "CRA UR2PhD summer research program"),
     "ACCESSCOMPUTING": ("accesscomputing.jpg", "AccessComputing community activity"),
+    "BUFFALO": ("buffalo.jpg", "Student Leader and Peer Mentor activity at the University at Buffalo"),
+    "CAPSTONE": ("capstone.jpg", "Network IoT Detection senior capstone project"),
 }
 ACTIVITY_SLOT = re.compile(r"\{\{ACTIVITY_([A-Z0-9]+)_OPEN\}\}(.*?)\{\{ACTIVITY_\1_CLOSE\}\}", re.S)
+FORM_SLOT = re.compile(r"\{\{FORM_OPEN\}\}(.*?)\{\{FORM_CLOSE\}\}", re.S)
+PREVIEW_ENDPOINT = "https://portfolio-form.invalid/submit"
 CHECK = ('<svg aria-hidden="true" focusable="false" viewBox="0 0 20 20">'
          '<path d="M3.5 10.5l4.2 4.2L16.5 5" fill="none" stroke="currentColor" '
          'stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
@@ -34,13 +38,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("site_url", nargs="?", default="")
     parser.add_argument("--publish", action="store_true", help="also write the built index.html at the repository root")
+    parser.add_argument("--form-preview", action="store_true", help="generate an unpublished contact-form fixture using a reserved test address")
     args = parser.parse_args()
+    if args.form_preview and args.publish:
+        parser.error("--form-preview cannot be published")
 
     template = (HERE / "index.template.html").read_text(encoding="utf-8")
     if not args.site_url:
         template = re.sub(r'^<(?:link rel="canonical"|meta property="og:url")[^\n]*\n', "", template, flags=re.M)
 
-    content = dict(re.findall(r"^- ([^:\n]+): (.+)$", (HERE / "content.md").read_text(encoding="utf-8"), re.M))
+    content = dict(re.findall(r"^- ([^:\n]+):[ \t]*(.*)$", (HERE / "content.md").read_text(encoding="utf-8"), re.M))
+    endpoint = PREVIEW_ENDPOINT if args.form_preview else content.get("FORM_ENDPOINT", "").strip()
+    if endpoint:
+        destination = urlsplit(endpoint)
+        if destination.scheme != "https" or not destination.hostname or destination.username or destination.password or destination.fragment:
+            parser.error("FORM_ENDPOINT must be an HTTPS URL without credentials or a fragment")
+    template = FORM_SLOT.sub(lambda match: match[1] if endpoint else "", template)
+
     content_fields = {
         "HERO_GREETING": "Hero greeting",
         "HERO_SENTENCE": "Hero sentence",
@@ -73,6 +87,7 @@ def main():
     tokens = {
         **{token: escape(content[field]) for token, field in content_fields.items()},
         "SITE_URL": escape(args.site_url),
+        "FORM_ENDPOINT": escape(endpoint),
         "LUCIDE_LICENSE": (HERE / "LUCIDE-LICENSE.txt").read_text(encoding="utf-8"),
         "FONT_400": font_data("atkinson-hyperlegible", "atkinson-hyperlegible-latin-400-normal.woff2"),
         "FONT_700": font_data("atkinson-hyperlegible", "atkinson-hyperlegible-latin-700-normal.woff2"),
@@ -101,7 +116,8 @@ def main():
     for name in PDFS:
         shutil.copyfile(ROOT / name, DIST / name)
     (DIST / ".nojekyll").touch()
-    (DIST / "index.html").write_text(html, encoding="utf-8")
+    filename = "form-preview.html" if args.form_preview else "index.html"
+    (DIST / filename).write_text(html, encoding="utf-8")
     if args.publish:
         shutil.copyfile(DIST / "index.html", ROOT / "index.html")
     print(f"Built {len(html.encode('utf-8')):,} bytes of HTML.")

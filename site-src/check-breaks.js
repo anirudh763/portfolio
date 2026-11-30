@@ -26,9 +26,9 @@ const overflow = (key, widthQuery, rule) => [
 const cases = [
   ['axe violation', replace('<html lang="en">', '<html>'),
     out => out.axe.light.violations.some(issue => issue.startsWith('html-has-lang '))],
-  ['low light text contrast', addCss('@media (prefers-color-scheme: light) { .entry .limits { color: #aab9c9; } }'),
+  ['low light text contrast', addCss('@media (prefers-color-scheme: light) { .section-head p { color: #aab9c9; } }'),
     out => out.contrast.light.r < 4.5],
-  ['low dark text contrast', addCss('@media (prefers-color-scheme: dark) { .entry .limits { color: #435160; } }'),
+  ['low dark text contrast', addCss('@media (prefers-color-scheme: dark) { .section-head p { color: #435160; } }'),
     out => out.contrast.dark.r < 4.5],
   minHeight('w1280', 'min-width: 1000px'),
   minHeight('w320', 'max-width: 320px'),
@@ -78,7 +78,7 @@ const cases = [
     replace("setMenu(!top.hasAttribute('data-menu-open'));", 'setMenu(false);'),
     out => !out.menu.light.opens],
   ['mobile menu fails to close on Escape',
-    replace("event.key === 'Escape'", "event.key === 'F2'"),
+    replace("event.key === 'Escape' && top.hasAttribute('data-menu-open')", "event.key === 'F2' && top.hasAttribute('data-menu-open')"),
     out => out.menu.light.opens && !out.menu.light.closesOnEscape],
   ['mobile menu traps Tab',
     replace("    if (event.key === 'Escape' && !panel.hidden)", "    if (event.key === 'Tab' && !event.shiftKey && event.target === links.at(-1) && top.hasAttribute('data-menu-open')) { event.preventDefault(); button.focus(); }\n    if (event.key === 'Escape' && !panel.hidden)"),
@@ -117,7 +117,7 @@ const cases = [
     replace("trigger.className = 'case-trigger';", "trigger.className = 'case-trigger'; trigger.tabIndex = -1;"),
     out => out.keyboard.light.stops < out.targets.w1280.n],
   ['dialog does not return focus after close',
-    replace("dialog.addEventListener('close', () => trigger.focus());", "dialog.addEventListener('close', () => display.focus());"),
+    replace("const dismiss = () => { dialog.close(); trigger.focus(); };", "const dismiss = () => { dialog.close(); display.focus(); };"),
     out => out.dialogs.light.some(dialog => !dialog.closeReturns)],
   ['dialog ignores the backdrop',
     replace("if (event.target !== dialog) return;", "if (event.target !== dialog || event.target === dialog) return;"),
@@ -125,21 +125,48 @@ const cases = [
   ['case-study content missing with JavaScript disabled',
     replace('</head>', '<noscript><style>.case-study .case-body { display: none; }</style></noscript></head>'),
     out => out.noJs.cases.some(item => !item.hasContent)],
+  ['contact field has no associated label',
+    replace('for="contact-email"', 'for="missing-email"'),
+    out => !out.form.labels.includes('Email'), 'form'],
+  ['form errors are not announced',
+    replace('class="form-feedback" role="status" aria-live="polite"', 'class="form-feedback"'),
+    out => !out.form.errorsAnnounced, 'form'],
+  ['honeypot enters the Tab order and accessibility tree',
+    replace('name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden', 'name="_gotcha" tabindex="0" autocomplete="off"'),
+    out => !out.form.honeypot && !out.form.honeypotOutsideTree && !out.form.keyboard, 'form'],
+  ['form rendered with an empty endpoint',
+    replace('<div class="contact-layout">', '<div class="contact-layout"><form class="contact-form" action=""></form>'),
+    out => !out.formConfig.matches && out.formConfig.count > 0],
+  ['early valid submission is not rejected',
+    replace("performance.now() - loaded < 3000 || form.elements._gotcha.value", "form.elements._gotcha.value"),
+    out => !out.form.timeRejected, 'form'],
+  ['contact endpoint contacted before submitting',
+    replace("    form.noValidate = true;", "    form.noValidate = true; fetch(form.action).catch(() => {});"),
+    out => out.network.external.includes('https://portfolio-form.invalid/submit'), 'form'],
+  ['evidence link points outside the portfolio owner’s projects',
+    replace('class="evidence-link" href="https://github.com/anirudh763/flightseal/blob/', 'class="evidence-link" href="https://github.com/example/flightseal/blob/'),
+    out => out.evidence.invalid.some(link => link.includes('/example/'))],
+  ['project number loses its evidence link',
+    html => html.replace(/<a class="evidence-link"[^>]*>363,732 records\/s<\/a>/, '363,732 records/s'),
+    out => out.evidence.missing.some(text => text.includes('363,732'))],
 ];
 
-async function runCase(root, base, test, index) {
-  const [description, mutate, diagnosed] = test;
+async function runCase(root, base, fixture, test, index) {
+  const [description, mutate, diagnosed, scope] = test;
   const folder = path.join(root, String(index + 1));
   await fs.mkdir(folder);
   const file = path.join(folder, 'index.html');
-  const changed = mutate(base);
-  if (changed === base) throw new Error(`Mutation had no effect: ${description}`);
-  await fs.writeFile(file, changed);
+  const source = scope === 'form' ? fixture : base;
+  const changed = mutate(source);
+  if (changed === source) throw new Error(`Mutation had no effect: ${description}`);
+  const formFile = path.join(folder, 'form-preview.html');
+  await fs.writeFile(file, scope === 'form' ? base : changed);
+  await fs.writeFile(formFile, scope === 'form' ? changed : fixture);
   await fs.symlink(path.join(dist, 'site-src'), path.join(folder, 'site-src'), 'dir');
   let stdout, code = 0;
   try {
     ({ stdout } = await exec(process.execPath, [path.join(__dirname, 'check.js')], {
-      env: { ...process.env, DIST: file },
+      env: { ...process.env, DIST: file, DIST_FORM: formFile },
     }));
   } catch (error) {
     ({ stdout, code } = error);
@@ -152,13 +179,14 @@ async function runCase(root, base, test, index) {
 
 async function main() {
   const base = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
+  const fixture = await fs.readFile(path.join(dist, 'form-preview.html'), 'utf8');
   const root = await fs.mkdtemp(path.join(tmpdir(), 'portfolio-breaks-'));
   try {
     let passed = 0;
     const batchSize = 5;
     for (let i = 0; i < cases.length; i += batchSize) {
       const results = await Promise.allSettled(cases.slice(i, i + batchSize).map(
-        (test, offset) => runCase(root, base, test, i + offset),
+        (test, offset) => runCase(root, base, fixture, test, i + offset),
       ));
       for (const result of results) {
         if (result.status === 'rejected') {

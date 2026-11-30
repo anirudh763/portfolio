@@ -4,7 +4,7 @@
 - Hero sentence: I build and test systems software and accessibility tools.
 - Hero sub-line: Computer Science senior at the University of North Texas, graduating May 2027. Open to software engineering roles in 2027.
 - Audience order: Software engineering readers first, research readers second. Projects come before Research.
-- Contact method: LinkedIn and GitHub links only.
+- Contact method: LinkedIn and GitHub while the form endpoint is empty.
 - LinkedIn: https://www.linkedin.com/in/anirudhyadavboosa
 - GitHub: https://github.com/anirudh763
 - HashWing live URL: https://flightseal.vercel.app
@@ -12,3 +12,4 @@
 - LeaseQ live URL: https://leaseq.vercel.app/
 - Mavframe live URL: https://mavframe.vercel.app
 - Issue Warehouse live URL: https://a11y-issue-warehouse.vercel.app/
+- FORM_ENDPOINT:
