@@ -1,0 +1,42 @@
+name: Portfolio accessibility gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: site-src
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site-src/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Build and measure
+        run: |
+          python3 build.py https://anirudh763.github.io/portfolio/
+          node check.js > initial-gate.json || node -e 'if (!require("./initial-gate.json").measured) process.exit(1)'
+      - name: Validate the measured page
+        run: |
+          python3 build.py https://anirudh763.github.io/portfolio/
+          node check.js
+      - name: Reject deliberate regressions
+        run: node check-breaks.js

@@ -13,6 +13,13 @@ ROOT = HERE.parent
 DIST = HERE / "dist"
 PDFS = ("Anirudh_Yadav_Boosa_Resume.pdf", "Anirudh_Yadav_Boosa_CV.pdf")
 PHOTOS = ("photo-wide.webp", "photo-wide-mobile.webp")
+ACTIVITIES = {
+    "STARS": ("stars.jpg", "STARS AI Scholars program"),
+    "AREP": ("arep.jpg", "Applied Research and Engineering Practice program"),
+    "UR2PHD": ("ur2phd.jpg", "CRA UR2PhD summer research program"),
+    "ACCESSCOMPUTING": ("accesscomputing.jpg", "AccessComputing community activity"),
+}
+ACTIVITY_SLOT = re.compile(r"\{\{ACTIVITY_([A-Z0-9]+)_OPEN\}\}(.*?)\{\{ACTIVITY_\1_CLOSE\}\}", re.S)
 CHECK = ('<svg aria-hidden="true" focusable="false" viewBox="0 0 20 20">'
          '<path d="M3.5 10.5l4.2 4.2L16.5 5" fill="none" stroke="currentColor" '
          'stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
@@ -50,9 +57,23 @@ def main():
     audit = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.exists() else {
         "items": ["Not measured yet."], "how": "", "summary": "Not measured yet.",
     }
+    activity_paths = []
+
+    def activity_art(match):
+        name, fallback = match.groups()
+        filename, label = ACTIVITIES[name]
+        photo = HERE / "activities" / filename
+        if not photo.is_file():
+            return fallback
+        activity_paths.append(photo)
+        alt = escape(content.get(f"{name} photo alt", f"Photo from the {label}"))
+        return f'<img src="site-src/activities/{filename}" width="400" height="400" alt="{alt}">'
+
+    template = ACTIVITY_SLOT.sub(activity_art, template)
     tokens = {
         **{token: escape(content[field]) for token, field in content_fields.items()},
         "SITE_URL": escape(args.site_url),
+        "LUCIDE_LICENSE": (HERE / "LUCIDE-LICENSE.txt").read_text(encoding="utf-8"),
         "FONT_400": font_data("atkinson-hyperlegible", "atkinson-hyperlegible-latin-400-normal.woff2"),
         "FONT_700": font_data("atkinson-hyperlegible", "atkinson-hyperlegible-latin-700-normal.woff2"),
         "FONT_LICENSES": "\n\n".join(
@@ -73,6 +94,10 @@ def main():
     (DIST / "site-src").mkdir(parents=True, exist_ok=True)
     for name in PHOTOS:
         shutil.copyfile(HERE / name, DIST / "site-src" / name)
+    if activity_paths:
+        (DIST / "site-src" / "activities").mkdir(exist_ok=True)
+        for photo in activity_paths:
+            shutil.copyfile(photo, DIST / "site-src" / "activities" / photo.name)
     for name in PDFS:
         shutil.copyfile(ROOT / name, DIST / name)
     (DIST / ".nojekyll").touch()
