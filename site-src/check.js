@@ -4,12 +4,58 @@
 // Usage: node check.js [--shots]      DIST=path/to/index.html overrides the page under test.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
+const { pathToFileURL } = require('node:url');
 const distPath = process.env.DIST ? path.resolve(process.env.DIST) : path.join(__dirname, 'dist/index.html');
-const file = 'file://' + distPath;
+const file = pathToFileURL(distPath).href;
 const distHtml = fs.readFileSync(distPath, 'utf8');
 const axeSrc = fs.readFileSync(path.join(__dirname, 'node_modules/axe-core/axe.min.js'), 'utf8');
 const shots = process.argv.includes('--shots');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
+const EXPECTED_HEADINGS = [
+  "Hi, I'm Anirudh.",
+  'Projects', 'HashWing', 'CueReport', 'Apple pkl-swift fix', 'LeaseQ', 'Mavframe', 'Issue Warehouse',
+  'Research', 'DiscoverABILITY Lab study', 'Senior thesis',
+  'Education and Experience', 'University of North Texas', 'Senior Thesis Researcher', 'Front Desk Assistant',
+  'Undergraduate Research Assistant', 'UR2PhD Research Scholar', 'University at Buffalo',
+  'Programs and awards', 'Papers and posters', 'Get in touch',
+];
+const GITHUB = 'https://github.com/anirudh763';
+const LINKEDIN = 'https://www.linkedin.com/in/anirudhyadavboosa';
+const EXPECTED_LINKS = [
+  '#main', '#projects', '#research', '#timeline', '#contact',
+  'Anirudh_Yadav_Boosa_Resume.pdf', 'Anirudh_Yadav_Boosa_CV.pdf', GITHUB, LINKEDIN,
+  'https://flightseal.vercel.app', GITHUB + '/flightseal',
+  'https://talkback-triage-pilot.vercel.app/', GITHUB + '/talkback-triage-pilot',
+  'https://github.com/apple/pkl-swift/pull/138', 'https://github.com/apple/pkl-swift',
+  'https://leaseq.vercel.app/', GITHUB + '/leaseq',
+  'https://mavframe.vercel.app', GITHUB + '/mavframe',
+  'https://a11y-issue-warehouse.vercel.app/', GITHUB + '/a11y-issue-warehouse',
+  LINKEDIN, GITHUB,
+];
+const HERO_ALT = 'Anirudh Yadav Boosa';
+
+const inspectImages = page => page.evaluate(async () => {
+  const images = [...document.images];
+  await Promise.all(images.map(image => image.decode().catch(() => {})));
+  return images.map(image => {
+    const source = image.closest('picture')?.querySelector('source');
+    return {
+      src: image.currentSrc,
+      ok: image.complete && image.naturalWidth > 0,
+      alt: image.getAttribute('alt') || '',
+      hero: !!image.closest('.hero-photo'),
+      dimensionsSet: Number(image.getAttribute('width')) > 0 && Number(image.getAttribute('height')) > 0 &&
+        (!source || (Number(source.getAttribute('width')) > 0 && Number(source.getAttribute('height')) > 0)),
+    };
+  });
+});
+const imagesPass = (images, photo) =>
+  images.filter(image => image.hero).length === 1 &&
+  images.every(image => image.ok && (image.hero
+    ? image.alt === HERO_ALT && image.dimensionsSet && image.src === new URL('site-src/' + photo, file).href
+    : image.alt.length > 20));
+const same = (actual, expected) => JSON.stringify(actual) === JSON.stringify(expected);
+
 
 // helpers that run inside the page
 const inPage = () => {
@@ -59,7 +105,7 @@ const open = async (browser, opts) => {
 
 (async () => {
   const browser = await chromium.launch();
-  const out = { axe: {}, contrast: {}, keyboard: {}, targets: {}, sideways: {} };
+  const out = { axe: {}, contrast: {}, keyboard: {}, targets: {}, sideways: {}, images: {} };
   for (const scheme of ['light', 'dark']) {
     const page = await open(browser, { viewport: { width: 1280, height: 900 }, colorScheme: scheme });
     await page.addScriptTag({ content: axeSrc });
@@ -69,7 +115,7 @@ const open = async (browser, opts) => {
     out.contrast[scheme] = await page.evaluate(() => __m.contrast());
     if (scheme === 'light') {
       out.targets.w1280 = await page.evaluate(() => __m.targets());
-      out.images = await page.evaluate(async () => { const im = [...document.images]; await Promise.all(im.map(i => i.decode().catch(() => 0))); return im.map(i => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0, alt: (i.getAttribute('alt') || '').length })); });
+      out.images.w1280 = await inspectImages(page);
       out.fontsLoaded = await page.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').length);
     }
     // keyboard: Tab through everything, in this theme
@@ -98,23 +144,33 @@ const open = async (browser, opts) => {
     const m = await open(browser, { viewport: vp });
     out.sideways[key] = await m.evaluate(() => __m.sideways());
     out.targets[key] = await m.evaluate(() => __m.targets());
+    if (key === 'w320') out.images.w320 = await inspectImages(m);
     if (shots && key === 'w320') { await m.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = false)); await m.screenshot({ path: 'shot-320-top.png' }); await m.screenshot({ path: 'shot-320-full.png', fullPage: true }); }
     await m.close();
   }
   // JavaScript off: the content must still be there
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const nj = await ctx.newPage(); await nj.goto(file);
-  out.noJs = { headings: await nj.locator('h1, h2, h3').count(), links: await nj.locator('a').count() };
+  const headings = (await nj.locator('h1, h2, h3').allTextContents()).map(text => text.trim());
+  const links = await nj.locator('a').evaluateAll(anchors => anchors.map(a => a.getAttribute('href')));
+  out.noJs = {
+    headings: headings.length,
+    links: links.length,
+    headingsMatch: same(headings, EXPECTED_HEADINGS),
+    linksMatch: same(links, EXPECTED_LINKS),
+  };
+  const scriptElements = await nj.locator('script').count();
   await ctx.close();
   await browser.close();
 
-  out.scripts = (distHtml.match(/<script(?![^>]*ld\+json)|\son[a-z]+\s*=\s*["']|javascript:/gi) || []).length;
+  out.scripts = scriptElements + (distHtml.match(/\son[a-z]+\s*=\s*["']|javascript:/gi) || []).length;
   const minC = Math.min(out.contrast.light.r, out.contrast.dark.r);
   const minH = Math.min(...Object.values(out.targets).map(t => t.minH.h));
   const noSide = Object.values(out.sideways).every(s => s.sw <= s.cw && s.wide.length === 0);
   const kb = ['light', 'dark'].every(s => out.keyboard[s].problems.length === 0 && out.keyboard[s].stops === out.targets.w1280.n);
   const measured = out.axe.light.violations.length + out.axe.dark.violations.length === 0 && minC >= 4.5 && minH >= 24 && noSide && kb && out.scripts === 0
-    && out.images.length > 0 && out.images.every(i => i.ok && i.alt > 20) && out.noJs.headings > 10 && out.noJs.links === out.targets.w1280.n - 1;
+    && imagesPass(out.images.w1280, 'photo-wide.webp') && imagesPass(out.images.w320, 'photo-portrait.webp')
+    && out.noJs.headings > 10 && out.noJs.headingsMatch && out.noJs.linksMatch && out.noJs.links === out.targets.w1280.n - 1;
   const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Chicago' });
   const audit = {
     items: [

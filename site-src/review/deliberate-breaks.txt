@@ -1,0 +1,20 @@
+Rejected 1: axe violation
+Rejected 2: low light text contrast
+Rejected 3: low dark text contrast
+Rejected 4: target below 24 px at w1280
+Rejected 5: target below 24 px at w320
+Rejected 6: target below 24 px at zoom200
+Rejected 7: horizontal overflow at w320
+Rejected 8: horizontal overflow at zoom200
+Rejected 9: horizontal overflow at text200at1280
+Rejected 10: link removed from Tab order
+Rejected 11: light focus ring removed
+Rejected 12: dark focus ring below 3:1
+Rejected 13: script inserted
+Rejected 14: heading removed
+Rejected 15: link destination changed
+Rejected 16: hero alt removed
+Rejected 17: desktop photo fails to load
+Rejected 18: mobile photo fails to load
+Rejected 19: audit panel contradicts the gate
+19/19 deliberate breaks rejected for the expected reason.

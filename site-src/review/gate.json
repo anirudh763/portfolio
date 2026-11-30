@@ -1,0 +1,126 @@
+{
+  "axe": {
+    "light": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 42
+    },
+    "dark": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 42
+    }
+  },
+  "contrast": {
+    "light": {
+      "r": 6.551256626233578,
+      "text": "Limits."
+    },
+    "dark": {
+      "r": 9.168418817022825,
+      "text": "Limits."
+    }
+  },
+  "keyboard": {
+    "light": {
+      "stops": 24,
+      "problems": [],
+      "minRingContrast": 5.98
+    },
+    "dark": {
+      "stops": 24,
+      "problems": [],
+      "minRingContrast": 10.1
+    }
+  },
+  "targets": {
+    "w1280": {
+      "n": 24,
+      "minH": {
+        "h": 40,
+        "w": 82,
+        "t": "Live demo"
+      },
+      "minW": {
+        "h": 44,
+        "w": 24,
+        "t": "CV"
+      }
+    },
+    "w320": {
+      "n": 24,
+      "minH": {
+        "h": 40,
+        "w": 82,
+        "t": "Live demo"
+      },
+      "minW": {
+        "h": 44,
+        "w": 24,
+        "t": "CV"
+      }
+    },
+    "zoom200": {
+      "n": 24,
+      "minH": {
+        "h": 40,
+        "w": 82,
+        "t": "Live demo"
+      },
+      "minW": {
+        "h": 44,
+        "w": 24,
+        "t": "CV"
+      }
+    }
+  },
+  "sideways": {
+    "text200at1280": {
+      "sw": 1280,
+      "cw": 1280,
+      "wide": []
+    },
+    "w320": {
+      "sw": 320,
+      "cw": 320,
+      "wide": []
+    },
+    "zoom200": {
+      "sw": 640,
+      "cw": 640,
+      "wide": []
+    }
+  },
+  "images": {
+    "w1280": [
+      {
+        "src": "site-src/photo-wide.webp",
+        "ok": true,
+        "alt": "Anirudh Yadav Boosa",
+        "hero": true,
+        "dimensionsSet": true
+      }
+    ],
+    "w320": [
+      {
+        "src": "site-src/photo-portrait.webp",
+        "ok": true,
+        "alt": "Anirudh Yadav Boosa",
+        "hero": true,
+        "dimensionsSet": true
+      }
+    ]
+  },
+  "axeVersion": "4.14.1",
+  "fontsLoaded": 3,
+  "noJs": {
+    "headings": 21,
+    "links": 23,
+    "headingsMatch": true,
+    "linksMatch": true
+  },
+  "scripts": 0,
+  "measured": true,
+  "pageSaysWhatWasMeasured": true,
+  "ok": true
+}
