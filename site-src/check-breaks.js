@@ -6,6 +6,9 @@ const path = require('node:path');
 const { promisify } = require('node:util');
 
 const exec = promisify(execFile);
+const resume = 'Anirudh_Yadav_Boosa_Resume.pdf';
+const cv = 'Anirudh_Yadav_Boosa_CV.pdf';
+const fixturePhone = ['202', '555', '0143'].join('-');
 const dist = path.join(__dirname, 'dist');
 const addCss = css => html => html.replace('</style>', css + '\n</style>');
 const replace = (from, to) => html => {
@@ -14,7 +17,7 @@ const replace = (from, to) => html => {
 };
 const minHeight = (key, widthQuery) => [
   `target below 24 px at ${key}`,
-  addCss(`@media (${widthQuery}) { .actions a { min-height: 20px; height: 20px; font-size: 12px; } }`),
+  addCss(`@media (${widthQuery}) { .hero-discover { min-height: 20px; height: 20px; font-size: 12px; padding: 0; } }`),
   out => out.targets[key].minH.h < 24,
 ];
 const overflow = (key, widthQuery, rule) => [
@@ -50,9 +53,9 @@ const cases = [
     out => !out.noJs.linksMatch],
   ['hero alt removed', replace(' alt="Anirudh Yadav Boosa"', ''),
     out => out.images.w1280[0].alt === ''],
-  ['desktop photo fails to load', replace('srcset="site-src/photo-wide.webp"', 'srcset="site-src/missing.webp"'),
+  ['desktop photo fails to load', replace('src="site-src/photo-wide.webp"', 'src="site-src/missing.webp"'),
     out => !out.images.w1280[0].ok],
-  ['mobile photo fails to load', replace('src="site-src/photo-wide-mobile.webp"', 'src="site-src/missing.webp"'),
+  ['mobile photo fails to load', replace("const hero = document.querySelector('.hero');", "const hero = document.querySelector('.hero'); if (innerWidth < 700) hero.querySelector('img').src = 'site-src/missing.webp';"),
     out => !out.images.w320[0].ok],
   ['audit panel contradicts the gate', replace('No axe-core violations. Not yet tested by hand with a screen reader.', 'Passed every screen reader test.'),
     out => out.measured && !out.pageSaysWhatWasMeasured],
@@ -90,11 +93,12 @@ const cases = [
     addCss('.project:focus-within .limits { color: #d5dce6; }'),
     out => out.states.light.focus.some(r => r < 4.5)],
   ['hero text falls below 4.5:1',
-    addCss('.hero .subline { color: #d5dce6; }'),
-    out => out.states.light.hero.r < 4.5],
-  ['hero panel opacity falls below 0.92',
-    addCss('.hero-copy { opacity: .8; }'),
-    out => out.states.light.hero.alpha < .92],
+    addCss('.hero .lead { color: #777; }'),
+    out => out.heroPixels.some(row => row.lines.some(line => line.label === 'sentence' && line.r < 4.5)), 'hero'],
+  ['hero gradient is removed',
+    addCss('.hero-shade { background: none !important; }'),
+    out => out.heroPixels.some(row => row.lines.some(line =>
+      ['greeting', 'sentence'].includes(line.label) && line.r < 4.5)), 'hero'],
   ['display button removed from Tab order',
     replace('class="display-toggle" type="button"', 'class="display-toggle" type="button" tabindex="-1"'),
     out => !out.display.reachable],
@@ -149,7 +153,42 @@ const cases = [
   ['project number loses its evidence link',
     html => html.replace(/<a class="evidence-link"[^>]*>363,732 records\/s<\/a>/, '363,732 records/s'),
     out => out.evidence.missing.some(text => text.includes('363,732'))],
+  ['phone patterns in source comments are rejected',
+    replace('</head>', `<!-- ${fixturePhone} --></head>`),
+    out => !out.documents.htmlClean],
+  ['phone pattern in CV document metadata is rejected',
+    null, out => !out.documents.cv.metadataClean, 'cv-metadata'],
+  ['phone pattern in résumé page text is rejected',
+    null, out => !out.documents.resume.textClean, 'resume-text'],
 ];
+
+async function addFixturePhone(filename, scope) {
+  const script = String.raw`
+import io
+from pathlib import Path
+import sys
+from pypdf import PdfWriter
+from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+
+file, scope, phone = sys.argv[1:]
+writer = PdfWriter(clone_from=io.BytesIO(Path(file).read_bytes()))
+if scope == 'cv-metadata':
+    writer.add_metadata({'/Subject': phone})
+else:
+    page = writer.pages[0]
+    fonts = page['/Resources']['/Font'].get_object()
+    fonts[NameObject('/AuditFixture')] = DictionaryObject({
+        NameObject('/Type'): NameObject('/Font'),
+        NameObject('/Subtype'): NameObject('/Type1'),
+        NameObject('/BaseFont'): NameObject('/Helvetica'),
+    })
+    stream = DecodedStreamObject()
+    stream.set_data(page.get_contents().get_data() + f"\nBT /AuditFixture 10 Tf 20 18 Td ({phone}) Tj ET\n".encode())
+    page.replace_contents(stream)
+writer.write(file)
+`;
+  await exec('python3', ['-c', script, filename, scope, fixturePhone]);
+}
 
 async function runCase(root, base, fixture, test, index) {
   const [description, mutate, diagnosed, scope] = test;
@@ -157,16 +196,19 @@ async function runCase(root, base, fixture, test, index) {
   await fs.mkdir(folder);
   const file = path.join(folder, 'index.html');
   const source = scope === 'form' ? fixture : base;
-  const changed = mutate(source);
-  if (changed === source) throw new Error(`Mutation had no effect: ${description}`);
+  const changed = mutate ? mutate(source) : source;
+  if (mutate && changed === source) throw new Error(`Mutation had no effect: ${description}`);
   const formFile = path.join(folder, 'form-preview.html');
   await fs.writeFile(file, scope === 'form' ? base : changed);
   await fs.writeFile(formFile, scope === 'form' ? changed : fixture);
   await fs.symlink(path.join(dist, 'site-src'), path.join(folder, 'site-src'), 'dir');
+  await Promise.all([resume, cv].map(name => fs.copyFile(path.join(dist, name), path.join(folder, name))));
+  if (scope === 'cv-metadata') await addFixturePhone(path.join(folder, cv), scope);
+  if (scope === 'resume-text') await addFixturePhone(path.join(folder, resume), scope);
   let stdout, code = 0;
   try {
     ({ stdout } = await exec(process.execPath, [path.join(__dirname, 'check.js')], {
-      env: { ...process.env, DIST: file, DIST_FORM: formFile },
+      env: { ...process.env, DIST: file, DIST_FORM: formFile, HERO_AUDIT_SCOPE: scope === 'hero' ? 'full' : 'diagnostic' },
     }));
   } catch (error) {
     ({ stdout, code } = error);

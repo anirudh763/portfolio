@@ -61,6 +61,7 @@ def main():
         "HERO_SUBLINE": "Hero sub-line",
         "GITHUB_HREF": "GitHub",
         "LINKEDIN_HREF": "LinkedIn",
+        "EMAIL": "Email",
         "HASHWING_LIVE": "HashWing live URL",
         "CUEREPORT_LIVE": "CueReport live URL",
         "LEASEQ_LIVE": "LeaseQ live URL",

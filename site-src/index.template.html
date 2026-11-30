@@ -114,12 +114,23 @@ svg { flex: none; }
 }
 .skip:focus { top: .5rem; }
 .top {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 3;
   background: var(--paper);
   border-bottom: 1px solid var(--rule);
 }
+/* Header lettering shares the top gradient while the header overlaps the photo. */
+.top[data-over-hero]:not([data-menu-open]) { background: transparent; border-color: transparent; }
+.top[data-over-hero]:not([data-menu-open])::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: calc(100% + 3.6rem);
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(5 9 11 / .83), rgb(5 9 11 / .75) max(50%, calc(100% - 3.8rem)), transparent);
+}
+.top[data-over-hero]:not([data-menu-open]) :is(.brand, .display-toggle, .menu-toggle, .nav-list a) { color: #fff; }
+.top[data-over-hero]:not([data-menu-open]) :is(.display-toggle, .menu-toggle) { background: transparent; border-color: currentColor; }
+.top[data-over-hero]:not([data-menu-open]) :is(.display-toggle, .menu-toggle, .nav-list a):focus-visible { outline-color: #fff; }
+.top[data-over-hero]:not([data-menu-open]) .nav-list a::after { border-color: #fff; }
 .top .wrap { position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .15rem 1.25rem; padding-block: .5rem; }
 .sr-only {
   position: absolute; inset: 0 auto auto 0; width: 1px; height: 1px; padding: 0; overflow: hidden;
@@ -144,7 +155,7 @@ svg { flex: none; }
 }
 .display-panel select + label { margin-top: .65rem; }
 .brand { font: 600 clamp(.94rem, 2.3vw, 1.1rem)/1.2 var(--mono); color: var(--ink); }
-.nav-list, .actions, .links, .icon-links, .tags {
+.nav-list, .links, .icon-links, .tags {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -174,36 +185,74 @@ svg { flex: none; }
   .top[data-menu-open] .nav-list a { width: 100%; }
 }
 
-.hero { background: var(--band); }
-.hero-photo { display: block; aspect-ratio: 4 / 3; }
-.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
-.hero-inner { padding-block: 1.3rem 1.5rem; }
-.hero-copy {
+.hero {
   position: relative;
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  border-radius: .5rem;
-  padding: clamp(1.15rem, 3.1vw, 2.55rem);
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: 100vh;
+  min-height: 100svh;
+  clip-path: inset(0);
+  background: #12191f;
+  color: #fff;
 }
-.hero .lead { margin-top: .85rem; font-size: clamp(1.28rem, 2.1vw, 1.65rem); line-height: 1.28; text-wrap: balance; }
-.hero .subline { max-width: 46ch; margin-top: .7rem; color: var(--muted); text-wrap: pretty; }
-.actions { gap: .4rem 1rem; margin-top: 1.15rem; }
-.actions li:nth-child(-n+2) { flex-basis: 100%; }
-@media (min-width: 700px) {
-  .hero {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    align-items: center;
-    min-height: 85vh;
-    min-height: 85svh;
+.hero-photo, .hero-shade { position: absolute; inset: 0; pointer-events: none; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 54% 24%; }
+.hero-shade {
+  z-index: 1;
+  background: linear-gradient(0deg, rgb(5 9 11 / .93) 0%, rgb(5 9 11 / .76) 25%, transparent 43%);
+}
+.hero-copy {
+  z-index: 2;
+  width: min(100%, 27rem);
+  padding: 5.4rem var(--gutter) max(2.5rem, env(safe-area-inset-bottom));
+  text-shadow: 0 2px 14px #0009;
+  --focus: #fff;
+}
+.hero h1 { font-size: clamp(1.875rem, 6vw, 2.125rem); text-wrap: balance; }
+.hero .lead { margin-top: .8rem; font-size: 1.125rem; line-height: 1.4; text-wrap: pretty; }
+@property --discover-fill {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #000;
+}
+.hero-discover {
+  margin-top: 1.35rem; padding: .65rem 1.35rem;
+  color: #fff; background: #000; border: 0; border-radius: 999px;
+  text-decoration: none; text-transform: uppercase; text-shadow: none;
+  font-size: .8rem; letter-spacing: .13em; font-weight: 700;
+}
+.hero-discover:is(:hover, :focus-visible) { color: #000; background: #fff; }
+.hero-discover:focus-visible { border-radius: 999px; }
+@supports (color: contrast-color(black)) {
+  .hero-discover, .hero-discover:is(:hover, :focus-visible) {
+    background: var(--discover-fill); color: contrast-color(var(--discover-fill));
   }
-  .hero-photo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; aspect-ratio: auto; }
-  .hero-photo img { object-position: 16% 34%; }
-  .hero-inner { padding-block: 2rem; }
-  .hero-copy { width: min(43%, 34rem); }
+  .hero-discover:is(:hover, :focus-visible) { --discover-fill: #fff; }
+  :root[data-motion="off"] .hero-discover { transition: --discover-fill .4s linear; }
 }
-@media (min-width: 1100px) { .hero-photo img { object-position: 50% 34%; } }
+@media (min-width: 700px) {
+  .hero { align-items: center; min-height: 100vh; }
+  .hero-photo img { object-position: 12% 20%; }
+  .hero-shade {
+    background: linear-gradient(90deg, rgb(5 9 11 / .86) 0%, rgb(5 9 11 / .72) 39%, transparent 51%);
+  }
+  .hero-copy {
+    box-sizing: content-box; width: min(33vw, 24rem);
+    padding: 4.6rem 0 2rem max(2rem, 6vw);
+  }
+  .hero h1 { font-size: clamp(3rem, 4vw, 3.5rem); }
+  :root[data-motion="off"] .hero-photo { position: fixed; }
+}
+@media (min-width: 700px) and (max-width: 899px) {
+  .hero-photo img { object-position: 28% 20%; }
+}
+@media (min-width: 1100px) {
+  .hero-photo img { object-position: 48% 18%; }
+  .hero-shade {
+    background: linear-gradient(90deg, rgb(5 9 11 / .86) 0%, rgb(5 9 11 / .72) 33%, transparent 43%);
+  }
+}
 .primary, .outline-button {
   justify-content: center;
   border: 2px solid var(--accent);
@@ -433,15 +482,25 @@ svg { flex: none; }
 }
 :root[data-motion="off"] { scroll-behavior: smooth; }
 :root[data-motion="off"] {
-  .project, .outline-button, .primary, .icon-link { transition: transform .18s; }
+  .outline-button, .primary { transition: transform .18s; }
+  .project, .icon-link { transition: transform .4s; }
   .timeline-card::before { transition: background-color .18s; }
   .outline-button:hover, .outline-button:focus-visible,
-  .primary:hover, .primary:focus-visible, .icon-link:hover, .icon-link:focus-visible { transform: translateY(-2px); }
+  .primary:hover, .primary:focus-visible { transform: translateY(-2px); }
+  .icon-link:is(:hover, :focus-visible) { transform: translateY(-5px) scale(1.1); }
   .nav-list a::after { transition: clip-path .18s; }
-  .project:hover, .project:focus-within { transform: translateY(-.22rem); }
+  .project:hover, .project:focus-within { transform: translateY(-5px); }
+  .hero-copy > * { animation: hero-arrive .8s both; }
+  .hero-copy > h1 { animation-delay: .4s; }
+  .hero-copy > .lead { animation-delay: .6s; }
+  .hero-copy > .hero-discover { animation-delay: 1s; }
   .is-revealed { animation: reveal .4s both; animation-delay: var(--delay, 0ms); }
   .projects-grid > :nth-child(2n) { --delay: 40ms; }
   .projects-grid > :nth-child(3n) { --delay: 80ms; }
+}
+@keyframes hero-arrive {
+  from { opacity: 0; translate: 0 28px; }
+  to { opacity: 1; translate: none; }
 }
 @keyframes reveal {
   from { opacity: 0; translate: 0 16px; }
@@ -449,6 +508,7 @@ svg { flex: none; }
 }
 @media (forced-colors: active) {
   .nav-list a::after { border-color: LinkText; }
+  .hero-discover { border: 2px solid ButtonText; }
   .timeline-card::before { border-color: Highlight; }
 }
 @media print {
@@ -490,22 +550,14 @@ svg { flex: none; }
 <main id="main">
 
   <section class="hero" aria-labelledby="greeting">
-    <picture class="hero-photo">
-      <source media="(min-width: 700px)" srcset="{{PHOTO_WIDE}}" type="image/webp" width="1440" height="1028">
-      <img src="{{PHOTO_WIDE_MOBILE}}" width="480" height="554" alt="Anirudh Yadav Boosa">
-    </picture>
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <h1 id="greeting">{{HERO_GREETING}}</h1>
-        <p class="lead">{{HERO_SENTENCE}}</p>
-        <p class="subline">{{HERO_SUBLINE}}</p>
-        <ul class="actions" role="list">
-          <li><a class="primary" href="{{RESUME_HREF}}">Résumé (1 page, software roles)</a></li>
-          <li><a class="outline-button" href="{{CV_HREF}}">CV (2 pages, research)</a></li>
-          <li><a href="{{GITHUB_HREF}}">GitHub</a></li>
-          <li><a href="{{LINKEDIN_HREF}}">LinkedIn</a></li>
-        </ul>
-      </div>
+    <div class="hero-photo">
+      <img src="{{PHOTO_WIDE}}" width="1440" height="1028" alt="Anirudh Yadav Boosa" fetchpriority="high">
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <h1 id="greeting">{{HERO_GREETING}}</h1>
+      <p class="lead">{{HERO_SENTENCE}}</p>
+      <a class="hero-discover" href="#about">Discover more</a>
     </div>
   </section>
 
@@ -526,6 +578,7 @@ svg { flex: none; }
           <ul class="icon-links" role="list">
           <li><a class="icon-link" href="{{GITHUB_HREF}}" aria-label="GitHub"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /> </svg></a></li>
           <li><a class="icon-link" href="{{LINKEDIN_HREF}}" aria-label="LinkedIn"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /> <rect width="4" height="12" x="2" y="9" /> <circle cx="4" cy="4" r="2" /> </svg></a></li>
+            <li><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></li>
           </ul>
         </div>
         <div class="bio">
@@ -931,6 +984,7 @@ svg { flex: none; }
         <div class="links">
           <a class="primary" href="{{LINKEDIN_HREF}}">Message me on LinkedIn</a>
           <a class="outline-button" href="{{GITHUB_HREF}}">Find me on GitHub</a>
+          <a class="outline-button" href="mailto:{{EMAIL}}">{{EMAIL}}</a>
         </div>
       </div>
     </div>
@@ -1046,7 +1100,9 @@ svg { flex: none; }
   setMenu(false);
 
   let frame;
+  const hero = document.querySelector('.hero');
   const markSection = () => {
+    top.toggleAttribute('data-over-hero', hero.getBoundingClientRect().bottom > top.offsetHeight);
     frame = undefined;
     const marker = Math.max(top.getBoundingClientRect().bottom + 24, parseFloat(getComputedStyle(root).scrollPaddingTop) + 1);
     destinations.forEach((section, index) => {

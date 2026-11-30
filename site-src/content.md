@@ -4,7 +4,8 @@
 - Hero sentence: I build and test systems software and accessibility tools.
 - Hero sub-line: Computer Science senior at the University of North Texas, graduating May 2027. Open to software engineering roles in 2027.
 - Audience order: Software engineering readers first, research readers second. Projects come before Research.
-- Contact method: LinkedIn and GitHub while the form endpoint is empty.
+- Contact method: Email, LinkedIn and GitHub while the form endpoint is empty.
+- Email: anirudhyadav2686@gmail.com
 - LinkedIn: https://www.linkedin.com/in/anirudhyadavboosa
 - GitHub: https://github.com/anirudh763
 - HashWing live URL: https://flightseal.vercel.app

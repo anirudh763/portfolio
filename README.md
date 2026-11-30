@@ -16,7 +16,7 @@ A static portfolio about systems software, accessibility tools, and research. Th
 
 ## Rebuild and check
 
-Run these commands from the repository root with Node.js, npm, and Python 3 installed.
+Run these commands from the repository root with Node.js and npm installed. Use a Python 3 environment with `pypdf==7.2.0` for the document audit.
 
 ```sh
 cd site-src
@@ -40,7 +40,7 @@ Place JPEGs in `site-src/activities/` and rebuild. The page automatically uses p
 
 ## Contact form
 
-Leave `FORM_ENDPOINT` empty to show only the LinkedIn and GitHub links. To enable the form, enter a direct HTTPS form-service URL and rebuild. The service must accept a cross-origin form POST for in-page submission and accept a native HTML POST for visitors with JavaScript off. Configure the service to reject a filled `_gotcha` field and enforce its own abuse controls. The page's three-second check runs in JavaScript. A plain static HTML form has no client-side timer with JavaScript disabled.
+Leave `FORM_ENDPOINT` empty to show the email, LinkedIn, and GitHub links. To enable the form, enter a direct HTTPS form-service URL and rebuild. The service must accept a cross-origin form POST for in-page submission and accept a native HTML POST for visitors with JavaScript off. Configure the service to reject a filled `_gotcha` field and enforce its own abuse controls. The page's three-second check runs in JavaScript. A plain static HTML form has no client-side timer with JavaScript disabled.
 
 `python3 build.py --form-preview` produces an unpublished fixture with a reserved test address. The gate intercepts that address locally and never sends a real message.
 

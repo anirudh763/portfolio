@@ -28,6 +28,11 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: site-src/package-lock.json
+      - name: Install PDF audit dependency
+        run: |
+          python3 -m venv "$RUNNER_TEMP/portfolio-pdf"
+          "$RUNNER_TEMP/portfolio-pdf/bin/pip" install pypdf==7.2.0
+          echo "$RUNNER_TEMP/portfolio-pdf/bin" >> "$GITHUB_PATH"
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Build and measure

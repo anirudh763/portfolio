@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
+const { auditHero } = require('./check-hero.js');
 
 const distPath = path.resolve(process.env.DIST || path.join(__dirname, 'dist/index.html'));
 const distHtml = fs.readFileSync(distPath, 'utf8');
@@ -24,20 +25,21 @@ const EXPECTED_HEADINGS = [
 const GITHUB = 'https://github.com/anirudh763';
 const LINKEDIN = 'https://www.linkedin.com/in/anirudhyadavboosa';
 const RESUME = 'Anirudh_Yadav_Boosa_Resume.pdf';
+const CV = 'Anirudh_Yadav_Boosa_CV.pdf';
+const EMAIL = 'mailto:' + contactConfig.match(/^- Email:[ \t]*(.+)$/m)?.[1]?.trim();
 const WORKFLOW = 'https://github.com/anirudh763/portfolio/actions/workflows/portfolio-gate.yml';
 const EXPECTED_LINKS = [
-  '#main', '#projects', '#timeline', '#activities', '#contact',
-  RESUME, 'Anirudh_Yadav_Boosa_CV.pdf', GITHUB, LINKEDIN,
-  GITHUB, LINKEDIN, RESUME, 'Anirudh_Yadav_Boosa_CV.pdf', '#research',
+  '#main', '#projects', '#timeline', '#activities', '#contact', '#about',
+  GITHUB, LINKEDIN, EMAIL, RESUME, CV, '#research',
   'https://flightseal.vercel.app', GITHUB + '/flightseal', 'https://flightseal.vercel.app', GITHUB + '/flightseal',
   'https://talkback-triage-pilot.vercel.app/', GITHUB + '/talkback-triage-pilot', 'https://talkback-triage-pilot.vercel.app/', GITHUB + '/talkback-triage-pilot',
   'https://github.com/apple/pkl-swift/pull/138', 'https://github.com/apple/pkl-swift', 'https://github.com/apple/pkl-swift/pull/138', 'https://github.com/apple/pkl-swift',
   'https://leaseq.vercel.app/', GITHUB + '/leaseq', 'https://leaseq.vercel.app/', GITHUB + '/leaseq',
   'https://mavframe.vercel.app', GITHUB + '/mavframe', 'https://mavframe.vercel.app', GITHUB + '/mavframe',
   'https://a11y-issue-warehouse.vercel.app/', GITHUB + '/a11y-issue-warehouse', 'https://a11y-issue-warehouse.vercel.app/', GITHUB + '/a11y-issue-warehouse',
-  LINKEDIN, GITHUB, GITHUB, LINKEDIN, RESUME, WORKFLOW,
+  LINKEDIN, GITHUB, EMAIL, GITHUB, LINKEDIN, RESUME, WORKFLOW,
 ];
-const EXPECTED_PARAGRAPHS = 49;
+const EXPECTED_PARAGRAPHS = 48;
 const PUBLIC_PARAGRAPHS = 'p:not(.contact-form p)';
 const THEMES = ['light', 'dark'];
 const CONTROLS = 'a, summary, button, input, select, textarea';
@@ -89,6 +91,13 @@ const inPage = () => {
   const bg = el => {
     const layers = [];
     for (let e = el; e; e = e.parentElement) {
+      // Photo-backed header text is measured from screenshots below. Use the
+      // same dark backing locally for focus-ring checks; the screenshot must
+      // independently verify the painted background under its white lettering.
+      if (e.matches('.top[data-over-hero]:not([data-menu-open])')) {
+        layers.unshift([20, 20, 20]);
+        break;
+      }
       const background = rgb(getComputedStyle(e).backgroundColor);
       layers.unshift(background);
       if (alpha(background) === 1) break;
@@ -108,7 +117,7 @@ const inPage = () => {
       const w = document.createTreeWalker(selector ? document.querySelector(selector) : document.body, NodeFilter.SHOW_TEXT);
       for (let n; (n = w.nextNode());) {
         const el = n.parentElement;
-        if (!n.textContent.trim() || !visible(el) || el.closest('script,style')) continue;
+        if (!n.textContent.trim() || !visible(el) || el.closest('script, style, .sr-only')) continue;
         const background = bg(el);
         const r = ratio(composite(rgb(getComputedStyle(el).color), background), background);
         if (r < min.r) min = { r, text: n.textContent.trim().slice(0, 55) };
@@ -259,7 +268,7 @@ async function mobileMenu(page) {
     navRing &&= !!(await page.evaluate(() => __m.focus()))?.ring;
   }
   await page.keyboard.press('Tab');
-  const leavesMenu = await page.locator('.actions a').first().evaluate(e => e === document.activeElement) &&
+  const leavesMenu = await page.locator('.hero-discover').evaluate(e => e === document.activeElement) &&
     !(await nav.isVisible());
   return { startsClosed, buttonFocused, ring: ring && navRing, opens, closesOnEscape, navStops: seen.size, leavesMenu };
 }
@@ -476,6 +485,11 @@ const checkEvidence = page => page.evaluate(() => {
   return { links: evidence.length, missing, invalid: evidence.map(link => link.href).filter(link => !pattern.test(link)) };
 });
 
+const finishHeroEntrance = page => page.evaluate(() => {
+  document.querySelectorAll('.hero-copy > *').forEach(element =>
+    element.getAnimations().forEach(animation => animation.finish()));
+});
+
 async function run(browser, url) {
   const requests = new Set();
   const open = openPage(browser, url, requests);
@@ -497,23 +511,19 @@ async function run(browser, url) {
       out.fontsLoaded = await page.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').length);
       out.images.w1280 = await inspectImages(page);
     }
-    // Let any first-viewport reveal finish before evaluating color contrast.
+    // Check focus targets in the fully visible state after the entrance.
+    await finishHeroEntrance(page);
     await page.waitForTimeout(500);
     await page.addScriptTag({ content: axeSrc });
     const res = await page.evaluate(tags => axe.run(document, { runOnly: { type: 'tag', values: tags } }), TAGS);
     out.axeVersion = res.testEngine.version;
-    out.axe[scheme] = { violations: res.violations.map(v => v.id + ' x' + v.nodes.length + ': ' + v.nodes[0].html.slice(0, 90)), incomplete: res.incomplete.map(v => v.id), passes: res.passes.length };
+    out.axe[scheme] = { violations: res.violations.map(v => v.id + ' x' + v.nodes.length + ': ' + v.nodes[0].html.slice(0, 90)), incomplete: res.incomplete.map(v => ({ rule: v.id, targets: v.nodes.map(n => n.target.join(' ')) })), passes: res.passes.length };
     out.contrast[scheme] = await page.evaluate(() => __m.contrast());
     const count = await page.evaluate(() => __m.targets());
     if (scheme === 'light') out.targets.w1280 = count;
     out.keyboard[scheme] = await keyboardAudit(page, count.n);
     out.states[scheme] = await stateContrast(page);
     out.dialogs[scheme] = await dialogsAudit(page);
-    out.states[scheme].hero = await page.evaluate(() => {
-      const el = document.querySelector('.hero-copy');
-      const color = getComputedStyle(el).backgroundColor.match(/[\d.]+/g).map(Number);
-      return { r: __m.contrast('.hero-copy').r, alpha: (color[3] ?? 1) * Number(getComputedStyle(el).opacity) };
-    });
     if (scheme === 'light') {
       await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
       out.sideways.text200at1280 = await page.evaluate(() => __m.sideways());
@@ -531,6 +541,7 @@ async function run(browser, url) {
   }
   for (const [key, viewport] of Object.entries(WIDTHS)) {
     const page = await open({ viewport });
+    await finishHeroEntrance(page);
     out.sideways[key] = await page.evaluate(() => __m.sideways());
     out.targets[key] = await page.evaluate(() => __m.targets());
     await page.locator('.menu-toggle').click();
@@ -544,6 +555,12 @@ async function run(browser, url) {
   out.noJs = await readWithoutJS(open, false, paragraphs);
   out.noJsMobile = await readWithoutJS(open, true, paragraphs);
   out.form = await formAudit(open);
+  const fullHeroMatrix = !process.env.DIST || process.env.HERO_AUDIT_SCOPE !== 'diagnostic';
+  out.heroPixels = await auditHero(open, THEMES, fullHeroMatrix);
+  const publicDir = path.dirname(distPath);
+  out.documents = JSON.parse(execFileSync('python3', [
+    path.join(__dirname, 'check-documents.py'), distPath, path.join(publicDir, RESUME), path.join(publicDir, CV),
+  ], { encoding: 'utf8' }));
   out.network = { external: [...requests].sort() };
   out.scripts = {
     count: out.noJs.scripts.length,
@@ -551,7 +568,8 @@ async function run(browser, url) {
     inline: out.noJs.scripts.every(script => !script.src),
     handlers: (distHtml.match(/\son[a-z]+\s*=\s*["']|javascript:/gi) || []).length,
   };
-  const minC = Math.min(...THEMES.flatMap(s => [out.contrast[s].r, out.states[s].hero.r, ...out.states[s].hover, ...out.states[s].focus, ...out.dialogs[s].map(d => d.contrast)]).concat(out.display.contrasts.map(c => c.r)));
+  const minC = Math.min(...THEMES.flatMap(s => [out.contrast[s].r, ...out.states[s].hover, ...out.states[s].focus, ...out.dialogs[s].map(d => d.contrast)]),
+    ...out.display.contrasts.map(c => c.r), ...out.heroPixels.flatMap(row => row.lines.map(line => line.r)));
   const minH = Math.min(...Object.values(out.targets).map(t => t.minH.h));
   const noSide = Object.values(out.sideways).every(s => s.sw <= s.cw && s.wide.length === 0);
   const kb = THEMES.every(s => out.keyboard[s].problems.length === 0 && out.keyboard[s].stops === out.targets.w1280.n);
@@ -572,14 +590,23 @@ async function run(browser, url) {
     form.honeypot && form.honeypotOutsideTree && form.keyboard && form.linksToErrors && form.errorsAnnounced &&
     form.timeRejected && form.trapRejected && form.failureReported && form.successAnnounced && form.stayedOnPage && form.nativeWorks;
   const evidence = out.evidence.links > 0 && out.evidence.invalid.length === 0 && out.evidence.missing.length === 0;
-  out.measured = formPass && evidence && THEMES.every(s => out.axe[s].violations.length === 0 && out.states[s].hero.alpha >= .92) &&
+  const hero = out.heroPixels.length === (fullHeroMatrix ? 24 : 1) &&
+    out.heroPixels.every(row => ['greeting', 'sentence', 'button', 'button hover'].every(label =>
+      row.lines.some(line => line.label === label)) &&
+      row.lines.some(line => line.label.startsWith('header ')) &&
+      row.lines.every(line => line.unclipped && line.r >= 4.5));
+  const documents = out.documents.htmlClean && ['resume', 'cv'].every(key => {
+    const pdf = out.documents[key];
+    return pdf.textClean && pdf.metadataClean && pdf.linksClean && pdf.pages === (key === 'resume' ? 1 : 2);
+  });
+  out.measured = formPass && evidence && hero && documents && THEMES.every(s => out.axe[s].violations.length === 0) &&
     minC >= 4.5 && minH >= 24 && noSide && kb && menu && dialogs && display && noMotion && noJs && scripts && out.network.external.length === 0 &&
-    imagesPass(out.images.w1280, 'photo-wide.webp') && imagesPass(out.images.w320, 'photo-wide-mobile.webp');
+    imagesPass(out.images.w1280, 'photo-wide.webp') && imagesPass(out.images.w320, 'photo-wide.webp');
   const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Chicago' });
   const audit = {
     items: [
       `axe-core ${out.axeVersion} finds no violations, in the light or the dark theme.`,
-      `The lowest text contrast is ${(Math.floor(minC * 10) / 10).toFixed(1)} to 1, including the hero panel and project interactions. WCAG AA asks for 4.5.`,
+      `The lowest text contrast is ${(Math.floor(minC * 10) / 10).toFixed(1)} to 1, including screenshot pixels behind the hero text and project interactions. WCAG AA asks for 4.5.`,
       `Every link and control is at least ${minH} pixels tall. WCAG AA asks for 24.`,
       'Nothing scrolls sideways at 320 pixels wide, at 200% zoom, or with the text size doubled.',
       `All ${out.keyboard.light.stops} desktop links and controls take keyboard focus with a visible ring in both themes. The mobile menu closes on Escape and lets Tab move to the page.`,
