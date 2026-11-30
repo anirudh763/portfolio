@@ -10,9 +10,9 @@
 <meta property="og:title" content="Anirudh Yadav Boosa | Software and accessibility">
 <meta property="og:description" content="Systems software, accessibility tools, and research.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{{SITE_URL}}">
-<link rel="canonical" href="{{SITE_URL}}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230B1F44'/%3E%3Crect x='10' y='10' width='44' height='44' rx='4' fill='none' stroke='%23FF9A52' stroke-width='5'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='%23FFFFFF'%3EA%3C/text%3E%3C/svg%3E">
+<meta property="og:url" content="https://template.invalid/SITE_URL">
+<link rel="canonical" href="https://template.invalid/SITE_URL">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2710%27%20fill%3D%27%232B2B2B%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2743%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23FFFFFF%27%3EA%3C%2Ftext%3E%3C%2Fsvg%3E">
 <!-- Embedded font licenses
 {{FONT_LICENSES}}
 
@@ -40,20 +40,44 @@
   font-display: swap;
   src: url(data:font/woff2;base64,{{FONT_HEADING}}) format("woff2");
 }
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(data:font/woff2;base64,{{FONT_HEADING_MEDIUM}}) format("woff2");
+}
 :root {
   color-scheme: light dark;
-  --paper: light-dark(#fff, #111b28);
-  --band: light-dark(#f0f5fb, #192738);
-  --ink: light-dark(#17253a, #f1f5fa);
-  --muted: light-dark(#435975, #bbcbe0);
-  --accent: light-dark(#254f7b, #afcff8);
-  --rule: light-dark(#859bb4, #718ba8);
-  --focus: light-dark(#315f95, #b5d6ff);
-  --night: light-dark(#111b28, #0b141f);
-  --night-ink: #f1f5fa;
-  --night-muted: #c2d1e4;
-  --night-accent: #b5d6ff;
-  --night-rule: #718ba8;
+  --light-paper: #ffffff;
+  --light-band: #f0f7ff;
+  --light-ink: #2b2b2b;
+  --light-muted: #555555;
+  --light-blue: #2d6091;
+  --dark-blue: #a4c8ee;
+  --page-paper: light-dark(var(--light-paper), #191919);
+  --band: light-dark(var(--light-band), #232323);
+  --page-ink: light-dark(var(--light-ink), #f1f1f1);
+  --page-muted: light-dark(var(--light-muted), #c3c3c3);
+  --page-accent: light-dark(var(--light-blue), var(--dark-blue));
+  --rule: light-dark(#d4d4d4, #494949);
+  --edge: light-dark(#747474, #a2a2a2);
+  --paper: var(--page-paper);
+  --ink: var(--page-ink);
+  --muted: var(--page-muted);
+  --accent: var(--page-accent);
+  --focus: var(--accent);
+  --hero-ink: #111111;
+  --card-paper: var(--light-ink);
+  --card-ink: var(--light-paper);
+  --card-muted: #dddddd;
+  --card-edge: #a2a2a2;
+  --inverse-edge: #747474;
+  --primary-hover: #424242;
+  --primary-edge: light-dark(var(--light-ink), var(--card-edge));
+  --secondary-hover: #e4eef7;
+  --disabled-paper: #e0e0e0;
+  --disabled-ink: var(--light-muted);
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --measure: 72rem;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -85,7 +109,7 @@ a, button, select {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  min-width: 1.5rem;
+  min-width: 24px;
   color: var(--accent);
   text-underline-offset: .19em;
 }
@@ -114,54 +138,48 @@ svg { flex: none; }
 }
 .skip:focus { top: .5rem; }
 .top {
-  position: fixed;
+  position: sticky;
   inset: 0 0 auto;
   z-index: 3;
   background: var(--paper);
   border-bottom: 1px solid var(--rule);
 }
-/* Header lettering shares the top gradient while the header overlaps the photo. */
-.top[data-over-hero]:not([data-menu-open]) { background: transparent; border-color: transparent; }
-.top[data-over-hero]:not([data-menu-open])::before {
-  content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: calc(100% + 3.6rem);
-  pointer-events: none;
-  background: linear-gradient(180deg, rgb(5 9 11 / .83), rgb(5 9 11 / .75) max(50%, calc(100% - 3.8rem)), transparent);
+.top .wrap { position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding-block: 8px; }
+@media (min-width: 1024px) {
+  .top { position: fixed; }
+  .top[data-over-hero] {
+    --ink: var(--light-ink);
+    --accent: var(--light-blue);
+    --focus: var(--light-blue);
+    background: transparent;
+    border-color: transparent;
+  }
 }
-.top[data-over-hero]:not([data-menu-open]) :is(.brand, .display-toggle, .menu-toggle, .nav-list a) { color: #fff; }
-.top[data-over-hero]:not([data-menu-open]) :is(.display-toggle, .menu-toggle) { background: transparent; border-color: currentColor; }
-.top[data-over-hero]:not([data-menu-open]) :is(.display-toggle, .menu-toggle, .nav-list a):focus-visible { outline-color: #fff; }
-.top[data-over-hero]:not([data-menu-open]) .nav-list a::after { border-color: #fff; }
-.top .wrap { position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .15rem 1.25rem; padding-block: .5rem; }
 .sr-only {
   position: absolute; inset: 0 auto auto 0; width: 1px; height: 1px; padding: 0; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;
 }
-.top-controls { display: flex; flex-wrap: wrap; gap: .3rem; }
-.display-toggle, .case-trigger, .case-close {
-  gap: .35rem; background: var(--paper); color: var(--accent);
-  border: 1px solid var(--rule); border-radius: .3rem; padding-inline: .65rem; cursor: pointer;
-}
+.top-controls { display: flex; flex-wrap: wrap; gap: 8px; }
 .display-panel {
   position: absolute; z-index: 1; top: 100%; inset-inline-end: var(--gutter);
   width: min(100% - 2 * var(--gutter), 23rem); max-height: 65svh; overflow: auto;
   padding: .9rem 1rem; border: 1px solid var(--rule); border-radius: .4rem;
   background: var(--paper); color: var(--ink);
-  box-shadow: 0 8px 28px #0003;
 }
-.display-panel label { display: block; margin-bottom: .18rem; font-weight: 700; }
+.display-panel label { display: block; margin-bottom: 8px; font-weight: 700; }
 .display-panel select {
   display: block; width: 100%; font: inherit; padding: .35rem .6rem;
-  color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: .25rem;
+  color: var(--ink); background: var(--paper); border: 1px solid var(--edge); border-radius: 8px;
 }
-.display-panel select + label { margin-top: .65rem; }
-.brand { font: 600 clamp(.94rem, 2.3vw, 1.1rem)/1.2 var(--mono); color: var(--ink); }
+.display-panel select + label { margin-top: 8px; }
+.brand { font: 500 .9375rem/1.4 "Atkinson Hyperlegible", sans-serif; color: var(--ink); }
 .nav-list, .links, .icon-links, .tags {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: .25rem 1.25rem;
   padding: 0;
-  list-style: none;
+  list-style-type: "";
 }
 .nav-list a { position: relative; text-decoration: none; font-weight: 700; color: var(--ink); }
 .nav-list a::after {
@@ -174,135 +192,121 @@ svg { flex: none; }
 }
 .nav-list a:hover::after, .nav-list a:focus-visible::after, .nav-list a[aria-current]::after { clip-path: inset(0); }
 .nav-list a[aria-current] { color: var(--accent); }
-.menu-toggle { gap: .4rem; background: var(--paper); border: 1px solid var(--rule); border-radius: .3rem; padding-inline: .55rem; cursor: pointer; }
-@media (max-width: 699px) {
-  .top nav { flex: 1 0 100%; }
-  .top .wrap { gap: .1rem .45rem; }
-  .top-controls { margin-inline-start: auto; }
+@media (max-width: 1023px) {
+  .top .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; }
+  .top nav { grid-column: 1 / -1; grid-row: 2; }
+  .top-controls { grid-column: 3; grid-row: 1; }
   .top[data-menu-ready] nav { display: none; }
   .top[data-menu-ready][data-menu-open] nav { display: block; }
-  .top[data-menu-open] .nav-list { display: grid; gap: 0; border-top: 1px solid var(--rule); margin-top: .35rem; padding-block: .4rem; }
+  .top[data-menu-open] .nav-list { display: grid; gap: 8px; border-top: 1px solid var(--rule); padding-top: 8px; }
   .top[data-menu-open] .nav-list a { width: 100%; }
 }
 
-.hero {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: end;
-  min-height: 100vh;
-  min-height: 100svh;
-  clip-path: inset(0);
-  background: #12191f;
-  color: #fff;
-}
-.hero-photo, .hero-shade { position: absolute; inset: 0; pointer-events: none; }
+.hero { position: relative; isolation: isolate; background: var(--paper); color: var(--ink); }
+.hero-photo { height: 62vh; height: 62svh; overflow: clip; }
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 54% 24%; }
-.hero-shade {
-  z-index: 1;
-  background: linear-gradient(0deg, rgb(5 9 11 / .93), rgb(5 9 11 / .81) 27%, rgb(5 9 11 / .65) 37%, rgb(5 9 11 / .22) 48%, transparent 54%);
-}
-.hero-copy {
-  z-index: 2;
-  width: min(100%, 27rem);
-  padding: 5.4rem var(--gutter) max(2.5rem, env(safe-area-inset-bottom));
-  text-shadow: 0 2px 14px #0009;
-  --focus: #fff;
-}
-.hero h1 { font-size: clamp(1.875rem, 6vw, 2.125rem); text-wrap: balance; }
-.hero .lead { margin-top: .8rem; font-size: 1.125rem; line-height: 1.4; text-wrap: pretty; }
-@property --discover-fill {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: #000;
-}
-.hero-discover {
-  margin-top: 1.35rem; padding: .65rem 1.35rem;
-  color: #fff; background: #000; border: 0; border-radius: 999px;
-  text-decoration: none; text-transform: uppercase; text-shadow: none;
-  font-size: .8rem; letter-spacing: .13em; font-weight: 700;
-}
-.hero-discover:is(:hover, :focus-visible) { color: #000; background: #fff; }
-.hero-discover:focus-visible { border-radius: 999px; }
-@supports (color: contrast-color(black)) {
-  .hero-discover, .hero-discover:is(:hover, :focus-visible) {
-    background: var(--discover-fill); color: contrast-color(var(--discover-fill));
+.hero-copy { padding: 24px var(--gutter) 40px; }
+.hero h1 { font-weight: 500; font-size: 2rem; }
+.hero .lead { margin-block: 8px 16px; font-size: 1.125rem; line-height: 1.45; }
+@media (min-width: 1024px) {
+  .hero {
+    --photo-height: max(124vh, 88.58vw);
+    --copy-top: max(51.6667vh, 36.95vw);
+    --lead-width: 390px;
+    height: 100vh;
+    min-height: 44rem;
+    clip-path: inset(0);
+    color: var(--hero-ink);
+    background: var(--light-paper);
   }
-  .hero-discover:is(:hover, :focus-visible) { --discover-fill: #fff; }
-  :root[data-motion="off"] .hero-discover { transition: --discover-fill .4s linear; }
-}
-@media (min-width: 700px) {
-  .hero { align-items: center; min-height: 100vh; }
-  .hero-photo img { object-position: 12% 20%; }
-  .hero-shade {
-    background: linear-gradient(90deg, rgb(5 9 11 / .86), rgb(5 9 11 / .78) 29%, rgb(5 9 11 / .65) 39%, rgb(5 9 11 / .23) 47%, transparent 52%);
-  }
-  .hero-copy {
-    box-sizing: content-box; width: min(33vw, 24rem);
-    padding: 4.6rem 0 2rem max(2rem, 6vw);
-  }
-  .hero h1 { font-size: clamp(3rem, 4vw, 3.5rem); }
+  .hero-photo { position: absolute; inset: 0; height: auto; pointer-events: none; }
+  .hero-photo img { height: var(--photo-height); object-position: left top; }
+  .hero-copy { position: absolute; inset: var(--copy-top) auto auto 40px; padding: 0; }
+  .hero h1 { font-size: 3rem; white-space: nowrap; }
+  .hero .lead { width: var(--lead-width); }
   :root[data-motion="off"] .hero-photo { position: fixed; }
-}
-@media (min-width: 700px) and (max-width: 899px) {
-  .hero-photo img { object-position: 28% 20%; }
-}
-@media (min-width: 1100px) {
-  .hero-photo img { object-position: 48% 18%; }
-  .hero-shade {
-    background: linear-gradient(90deg, rgb(5 9 11 / .86), rgb(5 9 11 / .78) 26%, rgb(5 9 11 / .65) 34%, rgb(5 9 11 / .23) 41%, transparent 46%);
+  .hero-discover { --primary-edge: var(--light-ink); --focus: var(--light-blue); }
+  /* The solid backing keeps the blue focus outline legible over the photo. */
+  :is(.hero-discover, .top[data-over-hero] :is(a, button)):focus-visible {
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--light-paper);
   }
 }
-@media (min-width: 1350px) {
-  .hero-copy { width: 428px; padding-left: 4.5vw; }
-  .hero .lead { font-size: 1.0625rem; }
+@media (min-width: 1360px) {
+  .hero {
+    --photo-height: max(132vh, 94.24vw);
+    --copy-top: max(56.4vh, 40.2778vw);
+    --lead-width: 320px;
+  }
 }
-.primary, .outline-button {
+:is(.primary, .outline-button, .hero-discover, .display-toggle, .menu-toggle, .case-trigger, .case-close, :where(.case-study) summary, .ci-badge) {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  border: 2px solid var(--accent);
-  border-radius: .35rem;
-  padding: .45rem .95rem;
-  font-weight: 700;
+  gap: 8px;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 9px 16px;
+  border: 1px solid var(--light-ink);
+  border-radius: 10px;
+  background: var(--light-paper);
+  color: var(--light-ink);
+  font: 500 .8125rem/1.4 "Atkinson Hyperlegible", sans-serif;
   text-decoration: none;
+  cursor: pointer;
 }
-.primary { background: var(--night); color: var(--night-ink); }
-.primary:hover, .primary:focus-visible { background: var(--paper); color: var(--accent); }
-.outline-button:hover, .outline-button:focus-visible { color: var(--paper); background: var(--accent); }
+:is(.primary, .hero-discover) {
+  background: var(--light-ink);
+  color: var(--light-paper);
+  border-color: var(--primary-edge);
+}
+.hero-discover { padding: 11px 20px; font-size: .875rem; }
+:is(.outline-button, .display-toggle, .menu-toggle, .case-trigger, .case-close, :where(.case-study) summary, .ci-badge):is(:hover, :focus-visible) {
+  background: var(--secondary-hover);
+}
+:is(.primary, .hero-discover):is(:hover, :focus-visible) { background: var(--primary-hover); }
+:is(button, .primary, .outline-button, .hero-discover, .ci-badge, .icon-link):is(:disabled, [aria-disabled="true"]) {
+  background: var(--disabled-paper);
+  color: var(--disabled-ink);
+  cursor: default;
+}
+.case-study summary::before { content: "▸"; }
+.case-study[open] summary::before { content: "▾"; }
 .band { padding-block: clamp(2.75rem, 5.3vw, 4.65rem); }
 .tinted { background: var(--band); }
-.section-head { display: grid; gap: .5rem; margin-bottom: clamp(1.25rem, 3vw, 2rem); }
+.section-head { display: grid; gap: 8px; margin-bottom: clamp(1.25rem, 3vw, 2rem); }
 .section-head p, .note { color: var(--muted); }
 .about-grid { display: grid; gap: 1.75rem 3.5rem; }
 @media (min-width: 700px) { .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); } }
-.facts { display: grid; gap: .45rem; }
+.facts { display: grid; gap: 8px; }
 .facts div { display: grid; grid-template-columns: minmax(6.7rem, .55fr) minmax(0, 1fr); gap: .4rem 1rem; }
-.facts dt { font: 600 .85rem/1.5 var(--mono); text-transform: uppercase; color: var(--muted); padding-top: .28rem; }
-@media (max-width: 360px) { .facts div { grid-template-columns: minmax(0, 1fr); gap: .05rem; } }
-.skills-strip { border-top: 1px solid var(--rule); margin-top: 1.65rem; padding-top: 1.25rem; }
-.skills-strip dl { display: grid; gap: .55rem; margin-top: .7rem; max-width: 85ch; }
+.facts dt { font: 600 .85rem/1.5 var(--mono); text-transform: uppercase; color: var(--muted); padding-top: 8px; }
+@media (max-width: 360px) { .facts div { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+.skills-strip { border-top: 1px solid var(--rule); margin-top: 24px; padding-top: 16px; }
+.skills-strip dl { display: grid; gap: 8px; margin-top: 8px; max-width: 85ch; }
 .skills-strip dl div { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: .25rem .85rem; }
 .skills-strip dt { font: 600 .88rem/1.6 var(--mono); color: var(--muted); }
 @media (max-width: 480px) { .skills-strip dl div { grid-template-columns: 1fr; } }
 .bio p { max-width: 59ch; }
-.bio p + p { margin-top: .7rem; }
-.bio .links, .icon-links { margin-top: 1rem; }
-.icon-links { gap: .55rem; }
+.bio p + p { margin-top: 8px; }
+.bio .links, .icon-links { margin-top: 16px; }
+.icon-links { gap: 8px; }
 .icon-link {
   width: 2.75rem;
   justify-content: center;
   border: 1px solid currentColor;
-  border-radius: 50%;
+  border-radius: 10px;
 }
 .icon-link:hover, .icon-link:focus-visible { background: var(--accent); color: var(--paper); }
 
 .timeline {
   display: grid;
-  gap: .85rem;
+  gap: 16px;
   max-width: 61rem;
   border-inline-start: 1px solid var(--rule);
   margin-inline-start: .4rem;
   padding-inline-start: clamp(1rem, 3.5vw, 2.5rem);
-  list-style: none;
+  list-style-type: "";
 }
 .timeline-card, .research-card {
   position: relative;
@@ -325,101 +329,95 @@ svg { flex: none; }
 .timeline-card.is-revealed::before { background: var(--accent); }
 .dates { color: var(--muted); font-size: 1rem; }
 .timeline-card h3 { margin-block: .18rem .22rem; }
-.role-details { margin-top: .4rem; padding-inline-start: 1.2em; max-width: 65ch; }
+.role-details { margin-top: 8px; padding-inline-start: 1.2em; max-width: 65ch; }
 
-.projects-grid, .research-grid { display: grid; gap: 1rem; }
+.projects-grid, .research-grid { display: grid; gap: 16px; }
 @media (min-width: 42rem) {
   .projects-grid, .research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 68rem) { .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .project {
-  --ink: var(--night-ink);
-  --muted: var(--night-muted);
-  --accent: var(--night-accent);
-  --focus: var(--night-accent);
-  --paper: var(--night);
-  --card-line: var(--night-rule);
+  --ink: var(--card-ink);
+  --muted: var(--card-muted);
+  --accent: var(--dark-blue);
+  --focus: var(--accent);
+  --paper: var(--card-paper);
+  --card-line: var(--card-edge);
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: .65rem;
-  padding: clamp(1rem, 2vw, 1.45rem);
+  gap: 8px;
+  padding: clamp(16px, 2vw, 24px);
   background: var(--paper);
   color: var(--ink);
   border: 1px solid var(--card-line);
-  border-radius: .45rem;
+  border-radius: 8px;
 }
 .project:hover, .project:focus-within {
-  --ink: #17253a;
-  --muted: #435975;
-  --accent: #254f7b;
-  --focus: #315f95;
-  --paper: #fff;
-  --card-line: #859bb4;
+  --ink: var(--light-ink);
+  --muted: var(--light-muted);
+  --accent: var(--light-blue);
+  --paper: var(--light-paper);
+  --card-line: var(--inverse-edge);
 }
-.project > svg { color: var(--accent); }
-.project h3 { color: var(--ink); text-wrap: balance; }
+.project h3 { color: var(--ink); }
 .project p { font-size: 1.02rem; }
 .project .limits { color: var(--muted); font-size: .96rem; }
 .tags {
-  gap: .35rem;
+  gap: 8px;
   margin-top: auto;
-  padding-top: .35rem;
+  padding-top: 8px;
   color: var(--ink);
   font-size: .84rem;
 }
-.tags li { border: 1px solid var(--card-line); border-radius: 99px; padding: .08rem .55rem; }
+.tags li { border: 1px solid var(--card-line); border-radius: 8px; padding: .08rem .55rem; }
 .project-links { gap: .15rem .85rem; justify-content: space-between; align-items: end; font-size: 1rem; }
 .project-links a { max-width: 100%; }
-.project-link { gap: .35rem; font-weight: 700; }
+.project-link { gap: 8px; font-weight: 700; }
 .project-link::after { content: ""; position: absolute; inset: 0; border-radius: .45rem; }
-.code-link { position: relative; z-index: 1; padding-inline: .1rem; }
-.note { margin-top: 1rem; font-size: 1rem; }
+.code-link { position: relative; z-index: 1; padding-inline: 8px; }
+.note { margin-top: 16px; font-size: 1rem; }
 .case-study, .case-trigger { position: relative; z-index: 1; align-self: start; }
-.case-study summary { cursor: pointer; min-height: 2.75rem; padding-block: .5rem; color: var(--accent); font-weight: 700; }
-.case-trigger { font-weight: 700; }
-.research-card .case-study, .research-card .case-trigger { margin-top: .65rem; }
+.research-card .case-study, .research-card .case-trigger { margin-top: 8px; }
 .case-dialog {
-  --paper: light-dark(#fff, #111b28);
-  --ink: light-dark(#17253a, #f1f5fa);
-  --muted: light-dark(#435975, #bbcbe0);
-  --accent: light-dark(#254f7b, #afcff8);
-  --focus: light-dark(#315f95, #b5d6ff);
-  --rule: light-dark(#859bb4, #718ba8);
+  --paper: var(--page-paper);
+  --ink: var(--page-ink);
+  --muted: var(--page-muted);
+  --accent: var(--page-accent);
+  --focus: var(--accent);
   width: min(calc(100% - 1.5rem), 43rem);
   max-height: calc(100% - 1.5rem); padding: clamp(.9rem, 4vw, 1.65rem);
   color: var(--ink); background: var(--paper);
-  border: 1px solid var(--rule); border-radius: .45rem;
+  border: 1px solid var(--edge); border-radius: 10px;
 }
-.case-dialog::backdrop { background: #0b141fbb; }
-.case-casehead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.case-dialog::backdrop { background: transparent; }
+.case-casehead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .case-body h4 { margin: 0; font: 600 1.12rem/1.25 var(--mono); }
-.case-body dl { display: grid; gap: .55rem; margin-top: .65rem; }
+.case-body dl { display: grid; gap: 8px; margin-top: 8px; }
 .case-body dt { font-weight: 700; }
 .case-body dd { font-size: 1rem; }
-.case-body .links { margin-top: .75rem; }
+.case-body .links { margin-top: 16px; }
 .case-body a { min-height: 1.5rem; }
 .case-body .links a { display: inline-flex; }
 .project:has(.case-dialog[open]) { transform: none; }
-.ci-badge { min-height: 2.75rem; padding-inline: .6rem; border: 1px solid currentColor; border-radius: .25rem; font-weight: 700; }
-.ci-status { margin-top: .7rem; }
-.research-card p { margin-top: .65rem; max-width: 60ch; }
+.ci-status { margin-top: 8px; }
+.research-card p { margin-top: 8px; max-width: 60ch; }
 
-.activity-list, .activity-copy p { margin-top: .45rem; }
-.award-list { display: grid; gap: .65rem; padding: 0; list-style: none; }
-.award-list li { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; max-width: 65ch; background: var(--paper); border: 1px solid var(--rule); border-radius: .4rem; padding: .75rem .9rem; }
+.activity-list, .activity-copy p { margin-top: 8px; }
+.award-list { display: grid; gap: 8px; padding: 0; list-style-type: ""; }
+.award-list li { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; max-width: 65ch; background: var(--paper); border: 1px solid var(--rule); border-radius: .4rem; padding: .75rem .9rem; }
 .award-art { width: 2.8rem; aspect-ratio: 1; display: grid; place-items: center; background: var(--band); color: var(--accent); border-radius: .25rem; }
 .award-art img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .evidence-link { position: relative; z-index: 1; min-height: 1.55rem; display: inline-flex; max-width: 100%; }
 .project .evidence-link { font-weight: 700; }
 .tags .evidence-link { font-size: .84rem; }
-.papers-list { padding: 0; list-style: none; }
+.papers-list { padding: 0; list-style-type: ""; }
 .activity {
   display: grid;
   align-items: center;
   max-width: 62rem;
   gap: .85rem 2rem;
-  padding-block: 1.2rem;
+  padding-block: 16px;
 }
 .activity + .activity { border-top: 1px solid var(--rule); }
 .activity p { font-size: clamp(1.1rem, 2.35vw, 1.35rem); }
@@ -441,58 +439,53 @@ svg { flex: none; }
   .activity:nth-child(even) .activity-art { grid-column: 2; grid-row: 1; justify-self: end; }
   .activity:nth-child(even) .activity-copy { grid-column: 1; grid-row: 1; }
 }
-.papers-list { display: grid; gap: .7rem; max-width: 66ch; }
+.papers-list { display: grid; gap: 8px; max-width: 66ch; }
 .papers-list li { border-inline-start: 2px solid var(--rule); padding-inline-start: .85rem; }
-.contact .links { gap: .65rem; align-content: start; align-self: start; }
+.contact .links { gap: 8px; align-content: start; align-self: start; }
 .contact-layout:has(form) { display: grid; gap: 1.25rem 2.2rem; }
 @media (min-width: 800px) {
   .contact-layout:has(form) { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
 }
-.contact-form { display: grid; max-width: 38rem; gap: .65rem; }
+.contact-form { display: grid; max-width: 38rem; gap: 8px; }
 .contact-form label { display: block; font-weight: 700; }
 .contact-form input, .contact-form textarea {
   display: block; min-height: 2.75rem; width: 100%; max-width: 100%; padding: .4rem .6rem; font: inherit;
-  color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: .25rem;
+  color: var(--ink); background: var(--paper); border: 1px solid var(--edge); border-radius: 8px;
 }
 .contact-form textarea { resize: vertical; }
 .contact-form button { justify-self: start; cursor: pointer; }
 .contact-form [aria-invalid=true] { border: 2px solid var(--accent); }
 .field-error, .form-feedback, .form-privacy { color: var(--muted); font-size: .95rem; }
 .field-error, .form-feedback { font-weight: 700; }
+.field-error svg { width: 16px; height: 16px; vertical-align: -.15em; margin-inline-end: 8px; }
 .form-feedback:empty { margin: 0; }
 
 .checked {
-  --ink: var(--night-ink);
-  --muted: var(--night-muted);
-  --accent: var(--night-accent);
-  --focus: var(--night-accent);
-  --paper: var(--night);
-  --rule: var(--night-rule);
   background: var(--paper);
   color: var(--ink);
   padding-block: 1.55rem 2rem;
   font-size: 1rem;
 }
 .checked .icon-links { margin: 0 0 1rem; }
-.checked summary { cursor: pointer; min-height: 2.75rem; padding-block: .6rem; }
+.checked summary { cursor: pointer; min-height: 2.75rem; padding-block: 8px; }
 .checked summary b { margin-inline-end: .35rem; }
-.checked details ul { display: grid; gap: .3rem; padding: .25rem 0; list-style: none; }
-.checked details li { display: grid; grid-template-columns: 1.15rem 1fr; align-items: start; gap: .5rem; }
-.checked details svg { width: 1.05rem; height: 1.05rem; margin-top: .22rem; color: var(--accent); }
-.checked .how { color: var(--muted); padding-top: .5rem; max-width: 75ch; }
+.checked details ul { display: grid; gap: 8px; padding: 8px 0; list-style-type: ""; }
+.checked details li { display: grid; grid-template-columns: 1.15rem 1fr; align-items: start; gap: 8px; }
+.checked details svg { width: 1.05rem; height: 1.05rem; margin-top: 8px; color: var(--accent); }
+.checked .how { color: var(--muted); padding-top: 8px; max-width: 75ch; }
 
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion="on"]) { scroll-behavior: smooth; }
 }
 :root[data-motion="off"] { scroll-behavior: smooth; }
 :root[data-motion="off"] {
-  .outline-button, .primary { transition: transform .18s; }
-  .project, .icon-link { transition: transform .4s; }
-  .timeline-card::before { transition: background-color .18s; }
-  .outline-button:hover, .outline-button:focus-visible,
-  .primary:hover, .primary:focus-visible { transform: translateY(-2px); }
-  .icon-link:is(:hover, :focus-visible) { transform: translateY(-5px) scale(1.1); }
-  .nav-list a::after { transition: clip-path .18s; }
+  :is(.primary, .outline-button, .hero-discover, .display-toggle, .menu-toggle, .case-trigger, .case-close, :where(.case-study) summary, .ci-badge, .icon-link) {
+    transition: background-color .3s, transform .3s;
+  }
+  :is(.primary, .outline-button, .hero-discover, .display-toggle, .menu-toggle, .case-trigger, .case-close, :where(.case-study) summary, .ci-badge, .icon-link):is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"]) { transform: translateY(-2px); }
+  .project { transition: transform .3s; }
+  .timeline-card::before { transition: background-color .3s; }
+  .nav-list a::after { transition: clip-path .3s; }
   .project:hover, .project:focus-within { transform: translateY(-5px); }
   .hero-copy > * { animation: hero-arrive .8s both; }
   .hero-copy > h1 { animation-delay: .4s; }
@@ -517,7 +510,10 @@ svg { flex: none; }
 }
 @media print {
   .top, .skip, .checked { display: none; }
-  .hero, .band { padding-block: 1rem; }
+  .hero, .band { padding-block: 16px; }
+  .hero { height: auto; min-height: 0; color: var(--ink); }
+  .hero-photo { display: none; }
+  .hero-copy { position: static; }
   body { font-size: 11pt; }
 }
 </style>
@@ -527,6 +523,15 @@ svg { flex: none; }
 <header class="top">
   <div class="wrap">
     <span class="brand">Anirudh Yadav Boosa</span>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-navigation" hidden><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /> </svg> Menu</button>
+    <nav id="section-navigation" aria-label="Sections">
+      <ul class="nav-list">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#timeline">Experience</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
     <div class="top-controls">
       <button class="display-toggle" type="button" aria-controls="display-panel" aria-expanded="false" hidden>Display</button>
       <div class="display-panel" id="display-panel" role="group" aria-label="Display preferences" hidden>
@@ -538,26 +543,16 @@ svg { flex: none; }
         <select id="pref-motion" data-pref="motion"><option value="on">On</option><option value="off">Off</option></select>
       </div>
       <p id="display-status" class="sr-only" role="status" aria-live="polite"></p>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-navigation" hidden><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /> </svg> Menu</button>
     </div>
-    <nav id="section-navigation" aria-label="Sections">
-      <ul class="nav-list" role="list">
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#timeline">Experience</a></li>
-        <li><a href="#activities">Activities</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 
   <section class="hero" aria-labelledby="greeting">
     <div class="hero-photo">
-      <img src="{{PHOTO_WIDE}}" width="1440" height="1028" alt="Anirudh Yadav Boosa" fetchpriority="high">
+      <img src="https://template.invalid/PHOTO_WIDE" width="1440" height="1028" alt="Anirudh Yadav Boosa" fetchpriority="high">
     </div>
-    <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-copy">
       <h1 id="greeting">{{HERO_GREETING}}</h1>
       <p class="lead">{{HERO_SENTENCE}}</p>
@@ -579,24 +574,24 @@ svg { flex: none; }
             <div><dt>Based in</dt><dd>UNT’s Denton campus</dd></div>
             <div><dt>Focus</dt><dd>Systems software and accessibility tools</dd></div>
           </dl>
-          <ul class="icon-links" role="list">
-          <li><a class="icon-link" href="{{GITHUB_HREF}}" aria-label="GitHub"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /> </svg></a></li>
-          <li><a class="icon-link" href="{{LINKEDIN_HREF}}" aria-label="LinkedIn"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /> <rect width="4" height="12" x="2" y="9" /> <circle cx="4" cy="4" r="2" /> </svg></a></li>
-            <li><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></li>
+          <ul class="icon-links">
+          <li><a class="icon-link" href="https://template.invalid/GITHUB_HREF" aria-label="GitHub"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /> </svg></a></li>
+          <li><a class="icon-link" href="https://template.invalid/LINKEDIN_HREF" aria-label="LinkedIn"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /> <rect width="4" height="12" x="2" y="9" /> <circle cx="4" cy="4" r="2" /> </svg></a></li>
+            <li><a href="mailto:TEMPLATE_EMAIL@example.invalid">{{EMAIL}}</a></li>
           </ul>
         </div>
         <div class="bio">
           <p>{{HERO_SENTENCE}} {{HERO_SUBLINE}}</p>
           <p>I co-authored a study of Android apps for blind and visually impaired users, comparing automated accessibility evaluations with Google Play Store reviews. The manuscript is under review.</p>
           <div class="links">
-            <a class="outline-button" href="{{RESUME_HREF}}">Résumé</a>
-            <a class="outline-button" href="{{CV_HREF}}">CV</a>
+            <a class="outline-button" href="https://template.invalid/RESUME_HREF">Résumé</a>
+            <a class="outline-button" href="https://template.invalid/CV_HREF">CV</a>
             <a href="#research">Research</a>
           </div>
         </div>
       </div>
       <div class="skills-strip">
-        <h3>Technical skills</h3>
+        <h3>Skills</h3>
         <dl>
         <div><dt>Languages</dt><dd>Python, C, C++, JavaScript, SQL, Java, Bash, x86 Assembly, HTML/CSS, LaTeX</dd></div>
         <div><dt>Data &amp; ML</dt><dd>Pandas, NumPy, scikit-learn, NLTK, Matplotlib, ETL, SQLite, PostgreSQL, DuckDB</dd></div>
@@ -613,7 +608,7 @@ svg { flex: none; }
       <header class="section-head" data-reveal>
         <h2 id="education-heading">Education</h2>
       </header>
-      <ol class="timeline" role="list">
+      <ol class="timeline">
         <li class="timeline-card" data-reveal>
           <p class="dates">Expected <time datetime="2027-05">May 2027</time></p>
           <h3>University of North Texas (UNT)</h3>
@@ -633,11 +628,11 @@ svg { flex: none; }
       <header class="section-head" data-reveal>
         <h2 id="timeline-heading">Experience</h2>
       </header>
-      <ol class="timeline" role="list">
+      <ol class="timeline">
         <li class="timeline-card" data-reveal>
           <p class="dates"><time datetime="2026-08">Aug 2026</time> to present</p>
-          <h3>Senior Thesis Researcher (CSCE 4999)</h3>
-          <p>Department of Computer Science and Engineering, UNT · Advisor Dr. Kirill Morozov</p>
+          <h3>Senior Thesis Researcher · CSCE 4999</h3>
+          <p>UNT Department of Computer Science and Engineering. Dr. Kirill Morozov advises my thesis.</p>
           <ul class="role-details">
             <li>Conducting solo-authored research on control-aware attacks and defenses for autonomous drones.</li>
             <li>Developing AI/ML command validation and anomaly detection in ArduPilot to identify malicious MAVLink command sequences.</li>
@@ -647,7 +642,7 @@ svg { flex: none; }
         <li class="timeline-card" data-reveal>
           <p class="dates"><time datetime="2025-05">May 2025</time> to present</p>
           <h3>Undergraduate Research Assistant, DiscoverABILITY Lab</h3>
-          <p>Department of Computer Science and Engineering, UNT · PI Dr. Stephanie Ludi</p>
+          <p>UNT Department of Computer Science and Engineering. Dr. Stephanie Ludi leads the lab.</p>
           <ul class="role-details">
             <li>Co-authored a study of 26 Android apps for blind and visually impaired users, analyzing 8,286 Google Play Store reviews.</li>
             <li>Used Google Accessibility Scanner on onboarding, interactive, and feedback screens and categorized 1,810 violations across 12 dimensions.</li>
@@ -657,7 +652,7 @@ svg { flex: none; }
         <li class="timeline-card" data-reveal>
           <p class="dates"><time datetime="2025-06">Jun</time> to <time datetime="2025-07">Jul 2025</time></p>
           <h3>UR2PhD Research Scholar</h3>
-          <p>Computing Research Association (CRA) and UNT · Mentor Dr. Stephanie Ludi</p>
+          <p>Computing Research Association (CRA) and UNT. Dr. Stephanie Ludi mentored me.</p>
           <ul class="role-details">
             <li>Completed a funded accessible mobile systems project with faculty and PhD student mentors, plus training in research methods, scientific writing, and research ethics.</li>
           </ul>
@@ -665,7 +660,7 @@ svg { flex: none; }
         <li class="timeline-card" data-reveal>
           <p class="dates"><time datetime="2025-05">May 2025</time> to present</p>
           <h3>Front Desk Assistant</h3>
-          <p>UNT Housing and Residence Life, Area 3 (four residence halls)</p>
+          <p>UNT Housing and Residence Life. I work in Area 3, which covers four residence halls.</p>
           <ul class="role-details">
             <li>Manage front desk operations, resident check-ins, access verification, and shift logs.</li>
           </ul>
@@ -678,175 +673,168 @@ svg { flex: none; }
     <div class="wrap">
       <header class="section-head" data-reveal>
         <h2 id="projects-heading">Projects</h2>
-        <p>Select a project to open its live demo</p>
-        <p>Every number here links to the file that produced it.</p>
+        <p>I link every number to the file that produced it.</p>
       </header>
       <div class="projects-grid">
         <article class="project" data-reveal>
-          <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg>
           <h3>HashWing</h3>
           <p>I built a tool to seal and verify drone flight logs and case files on your device, with signed receipts designed to be held by a second party.</p>
-          <p><strong>Evidence.</strong> Median sealing speed of <a class="evidence-link" href="https://github.com/anirudh763/flightseal/blob/09d67669bde56e26cb6692ac2dec89e4d1d8144b/docs/bench/2026-11-28-linux-ci-80ab5ff/summary.md#L6">363,732 records/s</a> on a GitHub-hosted Linux runner.</p>
+          <p>Median sealing speed of <a class="evidence-link" href="https://github.com/anirudh763/flightseal/blob/09d67669bde56e26cb6692ac2dec89e4d1d8144b/docs/bench/2026-11-28-linux-ci-80ab5ff/summary.md#L6">363,732 records/s</a> on a GitHub-hosted Linux runner.</p>
           <p class="limits"><strong>Limits.</strong> No field validation or proof of power-loss durability.</p>
-          <ul class="tags" role="list"><li><a class="evidence-link" href="https://github.com/anirudh763/flightseal/blob/09d67669bde56e26cb6692ac2dec89e4d1d8144b/CMakeLists.txt#L5-L6">C++17</a></li><li>OpenSSL</li><li>WebAssembly</li></ul>
+          <ul class="tags"><li><a class="evidence-link" href="https://github.com/anirudh763/flightseal/blob/09d67669bde56e26cb6692ac2dec89e4d1d8144b/CMakeLists.txt#L5-L6">C++17</a></li><li>OpenSSL</li><li>WebAssembly</li></ul>
           <div class="links project-links">
-            <a class="project-link" href="{{HASHWING_LIVE}}" aria-label="HashWing live demo">Live demo <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
-            <a class="code-link" href="https://github.com/anirudh763/flightseal" aria-label="Code for HashWing">Code</a>
+            <a class="project-link" href="https://template.invalid/HASHWING_LIVE" aria-label="HashWing live demo">Live demo <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            <a class="code-link" href="https://github.com/anirudh763/flightseal" aria-label="Source code for HashWing">Source code</a>
           </div>
           <details class="case-study">
             <summary aria-label="Details for HashWing">Details</summary>
             <div class="case-body">
               <div class="case-casehead">
                 <h4 id="case-hashwing">HashWing</h4>
-                <button class="case-close" type="button" autofocus hidden>Close</button>
+                <button class="case-close" type="button" hidden>Close</button>
               </div>
               <dl>
                 <div><dt>Question</dt><dd>After a crash, the flight log is evidence. Can the log itself show whether someone edited it, even if that person holds the file and can rewrite all of it?</dd></div>
-                <div><dt>What I built or did</dt><dd>Each record carries a checksum and joins a <a class="evidence-link" href="https://github.com/anirudh763/flightseal/blob/09d67669bde56e26cb6692ac2dec89e4d1d8144b/handbook/ARCHITECTURE.md#L47">SHA-256</a> hash chain. Signed receipts are designed to be held by a second party, such as an investigator or an insurer.</dd></div>
+                <div><dt>What I did</dt><dd>Each record carries a checksum and joins a <a class="evidence-link" href="https://github.com/anirudh763/flightseal/blob/09d67669bde56e26cb6692ac2dec89e4d1d8144b/handbook/ARCHITECTURE.md#L47">SHA-256</a> hash chain. Signed receipts are designed to be held by a second party, such as an investigator or an insurer.</dd></div>
                 <div><dt>Result</dt><dd>On a public PX4 flight log of <a class="evidence-link" href="https://github.com/anirudh763/flightseal/blob/09d67669bde56e26cb6692ac2dec89e4d1d8144b/docs/bench/2026-11-28-linux-ci-80ab5ff/summary.md#L5-L7">64,542 records</a>, the tool catches a single edited altitude reading, a full rewrite of the chain, and a log with its last <a class="evidence-link" href="https://github.com/anirudh763/flightseal/blob/09d67669bde56e26cb6692ac2dec89e4d1d8144b/tools/demo.sh#L36-L37">2,000 records</a> deleted.</dd></div>
                 <div><dt>Limits</dt><dd>A demonstration on one public log, not a system that flies. The code was written with AI assistance, as the README states.</dd></div>
               </dl>
-              <div class="links"><a href="{{HASHWING_LIVE}}">Live demo</a><a href="https://github.com/anirudh763/flightseal">Repository</a></div>
+              <div class="links"><a href="https://template.invalid/HASHWING_LIVE">Live demo</a><a href="https://github.com/anirudh763/flightseal">Source code</a></div>
             </div>
           </details>
         </article>
         <article class="project" data-reveal>
-          <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 8h8" /> <path d="M7 12h10" /> <path d="M7 16h6" /> </svg>
           <h3>CueReport</h3>
           <p>I built a browser tool that flags missing reproduction details in Android accessibility reports.</p>
-          <p><strong>Evidence.</strong> Removing TalkBack steps moved <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L9-L12">12 of 32</a> reports toward “needs more evidence” and <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L9-L12">1</a> the other way (exact McNemar <i>p</i> = <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/README.md#L66">0.0034</a>).</p>
+          <p>Removing TalkBack steps moved <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L9-L12">12 of 32</a> reports toward “needs more evidence” and <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L9-L12">1</a> the other way (exact McNemar <i>p</i> = <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/README.md#L66">0.0034</a>).</p>
           <p class="limits"><strong>Limits.</strong> Single model run with no human labels.</p>
-          <ul class="tags" role="list"><li>JavaScript</li><li>Node.js</li><li>GitHub Actions</li></ul>
+          <ul class="tags"><li>JavaScript</li><li>Node.js</li><li>GitHub Actions</li></ul>
           <div class="links project-links">
-            <a class="project-link" href="{{CUEREPORT_LIVE}}" aria-label="CueReport live demo">Live demo <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
-            <a class="code-link" href="https://github.com/anirudh763/talkback-triage-pilot" aria-label="Code for CueReport">Code</a>
+            <a class="project-link" href="https://template.invalid/CUEREPORT_LIVE" aria-label="CueReport live demo">Live demo <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            <a class="code-link" href="https://github.com/anirudh763/talkback-triage-pilot" aria-label="Source code for CueReport">Source code</a>
           </div>
           <details class="case-study">
             <summary aria-label="Details for CueReport">Details</summary>
             <div class="case-body">
               <div class="case-casehead">
                 <h4 id="case-cuereport">CueReport</h4>
-                <button class="case-close" type="button" autofocus hidden>Close</button>
+                <button class="case-close" type="button" hidden>Close</button>
               </div>
               <dl>
                 <div><dt>Question</dt><dd>When a bug report includes the steps to reproduce a problem with TalkBack, Android&rsquo;s screen reader, does a large language model judge the report differently?</dd></div>
-                <div><dt>What I built or did</dt><dd>I built a web app around <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/handbook/REFERENCE.md#L168">75 real accessibility issues</a> from open-source Android apps. For each of the <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L7">32 reports</a> that have TalkBack steps, it makes a copy with only those steps removed, and asks the model the same questions about both versions.</dd></div>
+                <div><dt>What I did</dt><dd>I built a web app around <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/handbook/REFERENCE.md#L168">75 real accessibility issues</a> from open-source Android apps. For each of the <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L7">32 reports</a> that have TalkBack steps, it makes a copy with only those steps removed, and asks the model the same questions about both versions.</dd></div>
                 <div><dt>Result</dt><dd>Removing TalkBack steps moved <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L9-L12">12 of 32</a> reports toward “needs more evidence” and <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L9-L12">1</a> the other way (exact McNemar <i>p</i> = <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/README.md#L66">0.0034</a>).</dd></div>
                 <div><dt>Limits</dt><dd>This shows the model&rsquo;s answer depends on those lines. It does not show the answer is right. That needs people to label the same reports, which the app is built for and which has not happened yet. The app&rsquo;s code was written with AI assistance, as the README states.</dd></div>
               </dl>
-              <div class="links"><a href="{{CUEREPORT_LIVE}}">Live demo</a><a href="https://github.com/anirudh763/talkback-triage-pilot">Repository</a></div>
+              <div class="links"><a href="https://template.invalid/CUEREPORT_LIVE">Live demo</a><a href="https://github.com/anirudh763/talkback-triage-pilot">Source code</a></div>
             </div>
           </details>
         </article>
         <article class="project" data-reveal>
-          <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="m5 12-3 3 3 3" /> <path d="m9 18 3-3-3-3" /> </svg>
           <h3>Apple pkl-swift fix</h3>
           <p>My fix keeps custom TLS certificates when pkl-swift merges HTTP settings from a project file.</p>
-          <p><strong>Evidence.</strong> An Apple maintainer approved and merged the pull request.</p>
+          <p>An Apple maintainer approved and merged the pull request.</p>
           <p class="limits"><strong>Limits.</strong> The change covers the project settings merge path.</p>
-          <ul class="tags" role="list"><li>Swift</li><li>Pkl</li></ul>
+          <ul class="tags"><li>Swift</li><li>Pkl</li></ul>
           <div class="links project-links">
             <a class="project-link" href="https://github.com/apple/pkl-swift/pull/138" aria-label="Apple pkl-swift fix merged pull request">Merged pull request <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
-            <a class="code-link" href="https://github.com/apple/pkl-swift" aria-label="Code for Apple pkl-swift fix">Code</a>
+            <a class="code-link" href="https://github.com/apple/pkl-swift" aria-label="Source code for Apple pkl-swift fix">Source code</a>
           </div>
           <details class="case-study">
             <summary aria-label="Details for Apple pkl-swift fix">Details</summary>
             <div class="case-body">
               <div class="case-casehead">
                 <h4 id="case-pkl-swift">Apple pkl-swift fix</h4>
-                <button class="case-close" type="button" autofocus hidden>Close</button>
+                <button class="case-close" type="button" hidden>Close</button>
               </div>
               <dl>
                 <div><dt>Question</dt><dd>What happens to custom TLS certificates when pkl-swift merges HTTP settings from a project file?</dd></div>
-                <div><dt>What I built or did</dt><dd>My fix keeps custom TLS certificates when pkl-swift merges HTTP settings from a project file.</dd></div>
+                <div><dt>What I did</dt><dd>My fix keeps custom TLS certificates when pkl-swift merges HTTP settings from a project file.</dd></div>
                 <div><dt>Result</dt><dd>An Apple maintainer approved and merged the pull request.</dd></div>
                 <div><dt>Limits</dt><dd>The change covers the project settings merge path.</dd></div>
               </dl>
-              <div class="links"><a href="https://github.com/apple/pkl-swift/pull/138">Merged pull request</a><a href="https://github.com/apple/pkl-swift">Repository</a></div>
+              <div class="links"><a href="https://github.com/apple/pkl-swift/pull/138">Merged pull request</a><a href="https://github.com/apple/pkl-swift">Source code</a></div>
             </div>
           </details>
         </article>
         <article class="project" data-reveal>
-          <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 12h11" /> <path d="M10 18h11" /> <path d="M10 6h11" /> <path d="M4 10h2" /> <path d="M4 6h1v4" /> <path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1" /> </svg>
           <h3>LeaseQ</h3>
           <p>I built a PostgreSQL job queue that reassigns work when a worker’s lease expires.</p>
-          <p><strong>Evidence.</strong> Local Docker benchmark measured <a class="evidence-link" href="https://github.com/anirudh763/leaseq/blob/a1ae6490dfb0636ba4785b46bcbbcc2bcaec0817/docs/bench/README.md#L7-L12">251.60 committed claims/s</a>, excluding HTTP and job execution.</p>
+          <p>Local Docker benchmark measured <a class="evidence-link" href="https://github.com/anirudh763/leaseq/blob/a1ae6490dfb0636ba4785b46bcbbcc2bcaec0817/docs/bench/README.md#L7-L12">251.60 committed claims/s</a>, excluding HTTP and job execution.</p>
           <p class="limits"><strong>Limits.</strong> The public demo simulates workers, and production handlers must tolerate repeat runs.</p>
-          <ul class="tags" role="list"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li></ul>
+          <ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li></ul>
           <div class="links project-links">
-            <a class="project-link" href="{{LEASEQ_LIVE}}" aria-label="LeaseQ live demo">Live demo <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
-            <a class="code-link" href="https://github.com/anirudh763/leaseq" aria-label="Code for LeaseQ">Code</a>
+            <a class="project-link" href="https://template.invalid/LEASEQ_LIVE" aria-label="LeaseQ live demo">Live demo <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            <a class="code-link" href="https://github.com/anirudh763/leaseq" aria-label="Source code for LeaseQ">Source code</a>
           </div>
           <details class="case-study">
             <summary aria-label="Details for LeaseQ">Details</summary>
             <div class="case-body">
               <div class="case-casehead">
                 <h4 id="case-leaseq">LeaseQ</h4>
-                <button class="case-close" type="button" autofocus hidden>Close</button>
+                <button class="case-close" type="button" hidden>Close</button>
               </div>
               <dl>
                 <div><dt>Question</dt><dd>How does a queue recover work when a worker’s lease expires?</dd></div>
-                <div><dt>What I built or did</dt><dd>I built a PostgreSQL job queue that reassigns work when a worker’s lease expires.</dd></div>
+                <div><dt>What I did</dt><dd>I built a PostgreSQL job queue that reassigns work when a worker’s lease expires.</dd></div>
                 <div><dt>Result</dt><dd>Local Docker benchmark measured <a class="evidence-link" href="https://github.com/anirudh763/leaseq/blob/a1ae6490dfb0636ba4785b46bcbbcc2bcaec0817/docs/bench/README.md#L7-L12">251.60 committed claims/s</a>, excluding HTTP and job execution.</dd></div>
                 <div><dt>Limits</dt><dd>The public demo simulates workers, and production handlers must tolerate repeat runs.</dd></div>
               </dl>
-              <div class="links"><a href="{{LEASEQ_LIVE}}">Live demo</a><a href="https://github.com/anirudh763/leaseq">Repository</a></div>
+              <div class="links"><a href="https://template.invalid/LEASEQ_LIVE">Live demo</a><a href="https://github.com/anirudh763/leaseq">Source code</a></div>
             </div>
           </details>
         </article>
         <article class="project" data-reveal>
-          <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" /> <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" /> <circle cx="12" cy="12" r="2" /> <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" /> <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" /> </svg>
           <h3>Mavframe</h3>
           <p>I wrote a C parser that finds and checks MAVLink frames in a byte stream. HashWing ships its parser.</p>
-          <p><strong>Evidence.</strong> The streaming, heap-free parser with CRC checks matched pymavlink’s frame order and count for <a class="evidence-link" href="https://github.com/anirudh763/mavframe/blob/83bab8d12108a79c1f09e3e58eb0d7ace2adb544/handbook/bench/2026-11-29-linux-9b7f155.md#L113-L114">163,851 frames</a> in a public ArduPilot capture.</p>
+          <p>The streaming, heap-free parser with CRC checks matched pymavlink’s frame order and count for <a class="evidence-link" href="https://github.com/anirudh763/mavframe/blob/83bab8d12108a79c1f09e3e58eb0d7ace2adb544/handbook/bench/2026-11-29-linux-9b7f155.md#L113-L114">163,851 frames</a> in a public ArduPilot capture.</p>
           <p class="limits"><strong>Limits.</strong> It checks CRCs and leaves message signatures unverified.</p>
-          <ul class="tags" role="list"><li><a class="evidence-link" href="https://github.com/anirudh763/mavframe/blob/83bab8d12108a79c1f09e3e58eb0d7ace2adb544/CMakeLists.txt#L4-L5">C99</a></li><li>WebAssembly</li></ul>
+          <ul class="tags"><li><a class="evidence-link" href="https://github.com/anirudh763/mavframe/blob/83bab8d12108a79c1f09e3e58eb0d7ace2adb544/CMakeLists.txt#L4-L5">C99</a></li><li>WebAssembly</li></ul>
           <div class="links project-links">
-            <a class="project-link" href="{{MAVFRAME_LIVE}}" aria-label="Mavframe live demo">Live demo <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
-            <a class="code-link" href="https://github.com/anirudh763/mavframe" aria-label="Code for Mavframe">Code</a>
+            <a class="project-link" href="https://template.invalid/MAVFRAME_LIVE" aria-label="Mavframe live demo">Live demo <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            <a class="code-link" href="https://github.com/anirudh763/mavframe" aria-label="Source code for Mavframe">Source code</a>
           </div>
           <details class="case-study">
             <summary aria-label="Details for Mavframe">Details</summary>
             <div class="case-body">
               <div class="case-casehead">
                 <h4 id="case-mavframe">Mavframe</h4>
-                <button class="case-close" type="button" autofocus hidden>Close</button>
+                <button class="case-close" type="button" hidden>Close</button>
               </div>
               <dl>
                 <div><dt>Question</dt><dd>How can a reader find and check MAVLink frames in a byte stream?</dd></div>
-                <div><dt>What I built or did</dt><dd>I wrote a C parser that finds and checks MAVLink frames in a byte stream. HashWing ships its parser.</dd></div>
+                <div><dt>What I did</dt><dd>I wrote a C parser that finds and checks MAVLink frames in a byte stream. HashWing ships its parser.</dd></div>
                 <div><dt>Result</dt><dd>The streaming, heap-free parser with CRC checks matched pymavlink’s frame order and count for <a class="evidence-link" href="https://github.com/anirudh763/mavframe/blob/83bab8d12108a79c1f09e3e58eb0d7ace2adb544/handbook/bench/2026-11-29-linux-9b7f155.md#L113-L114">163,851 frames</a> in a public ArduPilot capture.</dd></div>
                 <div><dt>Limits</dt><dd>It checks CRCs and leaves message signatures unverified.</dd></div>
               </dl>
-              <div class="links"><a href="{{MAVFRAME_LIVE}}">Live demo</a><a href="https://github.com/anirudh763/mavframe">Repository</a></div>
+              <div class="links"><a href="https://template.invalid/MAVFRAME_LIVE">Live demo</a><a href="https://github.com/anirudh763/mavframe">Source code</a></div>
             </div>
           </details>
         </article>
         <article class="project" data-reveal>
-          <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5V19A9 3 0 0 0 21 19V5" /> <path d="M3 12A9 3 0 0 0 21 12" /> </svg>
           <h3>Issue Warehouse</h3>
           <p>I built a searchable, reproducible snapshot of public issues from open-source Android apps.</p>
-          <p><strong>Evidence.</strong> <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">1,187 accessibility-sample issues</a> and <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">1,290 comparison issues</a> from <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">15 Android apps</a>.</p>
+          <p><a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">1,187 accessibility-sample issues</a> and <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">1,290 comparison issues</a> from <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">15 Android apps</a>.</p>
           <p class="limits"><strong>Limits.</strong> Weak labels come from repository labels and keywords.</p>
-          <ul class="tags" role="list"><li>Python</li><li>SQLite</li><li>SQL</li></ul>
+          <ul class="tags"><li>Python</li><li>SQLite</li><li>SQL</li></ul>
           <div class="links project-links">
-            <a class="project-link" href="{{WAREHOUSE_LIVE}}" aria-label="Issue Warehouse live demo">Live demo <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
-            <a class="code-link" href="https://github.com/anirudh763/a11y-issue-warehouse" aria-label="Code for Issue Warehouse">Code</a>
+            <a class="project-link" href="https://template.invalid/WAREHOUSE_LIVE" aria-label="Issue Warehouse live demo">Live demo <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            <a class="code-link" href="https://github.com/anirudh763/a11y-issue-warehouse" aria-label="Source code for Issue Warehouse">Source code</a>
           </div>
           <details class="case-study">
             <summary aria-label="Details for Issue Warehouse">Details</summary>
             <div class="case-body">
               <div class="case-casehead">
                 <h4 id="case-issue-warehouse">Issue Warehouse</h4>
-                <button class="case-close" type="button" autofocus hidden>Close</button>
+                <button class="case-close" type="button" hidden>Close</button>
               </div>
               <dl>
                 <div><dt>Question</dt><dd>How can I compare accessibility issues across open-source Android apps?</dd></div>
-                <div><dt>What I built or did</dt><dd><a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">2,643 issues</a> from <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">15 open-source Android apps</a>: <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">1,187 accessibility-sample issues</a> and <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">1,290 comparison issues</a> in a tested SQLite warehouse with <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/handbook/BASELINE.md#L9">19 data-quality checks</a>. One check flagged <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/handbook/BASELINE.md#L16">180 results</a> without an exact configured search term.</dd></div>
+                <div><dt>What I did</dt><dd><a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">2,643 issues</a> from <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">15 open-source Android apps</a>: <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">1,187 accessibility-sample issues</a> and <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">1,290 comparison issues</a> in a tested SQLite warehouse with <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/handbook/BASELINE.md#L9">19 data-quality checks</a>. One check flagged <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/handbook/BASELINE.md#L16">180 results</a> without an exact configured search term.</dd></div>
                 <div><dt>Result</dt><dd>A text classifier, scored with each app held out in turn, reaches <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/classifier_overall.csv#L1-L5">F1 0.756</a> with the defining keywords hidden (<a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/classifier_overall.csv#L1-L5">95% bootstrap interval 0.736 to 0.776</a>). The README lists what the data can and cannot show.</dd></div>
                 <div><dt>Limits</dt><dd>Weak labels come from repository labels and keywords.</dd></div>
               </dl>
-              <div class="links"><a href="{{WAREHOUSE_LIVE}}">Live demo</a><a href="https://github.com/anirudh763/a11y-issue-warehouse">Repository</a></div>
+              <div class="links"><a href="https://template.invalid/WAREHOUSE_LIVE">Live demo</a><a href="https://github.com/anirudh763/a11y-issue-warehouse">Source code</a></div>
             </div>
           </details>
         </article>
@@ -869,11 +857,11 @@ svg { flex: none; }
             <div class="case-body">
               <div class="case-casehead">
                 <h4 id="case-lab-study">DiscoverABILITY Lab study</h4>
-                <button class="case-close" type="button" autofocus hidden>Close</button>
+                <button class="case-close" type="button" hidden>Close</button>
               </div>
               <dl>
                 <div><dt>Question</dt><dd>Apps made for blind and visually impaired people should be the most accessible apps there are. Are they?</dd></div>
-                <div><dt>What I built or did</dt><dd>We compared automated scans of app screens with what people wrote in Google Play reviews.</dd></div>
+                <div><dt>What I did</dt><dd>We compared automated scans of app screens with what people wrote in Google Play reviews.</dd></div>
                 <div><dt>Result</dt><dd>I ran Google Accessibility Scanner on the onboarding, interactive and feedback screens and categorized violations such as touch target size, contrast and focus order. I built the Python pipelines that classify the reviews, and helped relate what the scanner flags to what reviewers describe.</dd></div>
                 <div><dt>Limits</dt><dd>The manuscript is under review at <i>Universal Access in the Information Society</i>, so the findings are not published yet. Reviews are public Google Play reviews; we cannot confirm who wrote them.</dd></div>
               </dl>
@@ -888,11 +876,11 @@ svg { flex: none; }
             <div class="case-body">
               <div class="case-casehead">
                 <h4 id="case-senior-thesis">Senior thesis</h4>
-                <button class="case-close" type="button" autofocus hidden>Close</button>
+                <button class="case-close" type="button" hidden>Close</button>
               </div>
               <dl>
                 <div><dt>Question</dt><dd>My thesis is about attacks on drones that run ArduPilot and talk over MAVLink, where the attacker uses the control system itself, and about how to defend against them.</dd></div>
-                <div><dt>What I built or did</dt><dd>I’m developing an AI/ML command validation and anomaly detection framework integrated with ArduPilot.</dd></div>
+                <div><dt>What I did</dt><dd>I’m developing an AI/ML command validation and anomaly detection framework integrated with ArduPilot.</dd></div>
                 <div><dt>Result</dt><dd>I built a PX4 software-in-the-loop test environment with Gazebo Classic and compared live controller output with recorded ULog telemetry.</dd></div>
                 <div><dt>Limits</dt><dd>The research is in progress.</dd></div>
               </dl>
@@ -908,10 +896,10 @@ svg { flex: none; }
       <header class="section-head" data-reveal>
         <h2 id="awards-heading">Awards</h2>
       </header>
-      <ul class="award-list" role="list">
-        <li><div class="award-art">{{ACTIVITY_UR2PHD_OPEN}}<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /> </svg>{{ACTIVITY_UR2PHD_CLOSE}}</div><div><strong>CRA UR2PhD Summer Research Award</strong><p>Summer 2025 · $8,000</p></div></li>
+      <ul class="award-list">
+        <li><div class="award-art"><!--{{ACTIVITY_UR2PHD_OPEN}}--><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /> </svg><!--{{ACTIVITY_UR2PHD_CLOSE}}--></div><div><strong>CRA UR2PhD Summer Research Award</strong><p>Summer 2025 · $8,000</p></div></li>
         <li><div><strong>UR2PhD Research Training Course Certificate</strong><p>Jul 2025</p></div></li>
-        <li><div class="award-art">{{ACTIVITY_STARS_OPEN}}<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /> </svg>{{ACTIVITY_STARS_CLOSE}}</div><div><strong>2026–27 STARS AI Scholars</strong><p>Selected Nov 2026</p></div></li>
+        <li><div class="award-art"><!--{{ACTIVITY_STARS_OPEN}}--><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /> </svg><!--{{ACTIVITY_STARS_CLOSE}}--></div><div><strong>2026–27 STARS AI Scholars</strong><p>Selected Nov 2026</p></div></li>
       </ul>
     </div>
   </section>
@@ -921,17 +909,17 @@ svg { flex: none; }
       <header class="section-head" data-reveal>
         <h2 id="activities-heading">Activities</h2>
       </header>
-      <ul class="activity-list" role="list">
+      <ul class="activity-list">
         <li class="activity" data-reveal>
-          <div class="activity-art">{{ACTIVITY_ACCESSCOMPUTING_OPEN}}<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </svg>{{ACTIVITY_ACCESSCOMPUTING_CLOSE}}</div>
+          <div class="activity-art"><!--{{ACTIVITY_ACCESSCOMPUTING_OPEN}}--><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </svg><!--{{ACTIVITY_ACCESSCOMPUTING_CLOSE}}--></div>
           <div class="activity-copy"><h3>AccessComputing member</h3><p>2026 to present · National alliance for students with disabilities in computing, DO-IT Center, University of Washington.</p></div>
         </li>
         <li class="activity" data-reveal>
-          <div class="activity-art">{{ACTIVITY_BUFFALO_OPEN}}<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /> </svg>{{ACTIVITY_BUFFALO_CLOSE}}</div>
+          <div class="activity-art"><!--{{ACTIVITY_BUFFALO_OPEN}}--><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /> </svg><!--{{ACTIVITY_BUFFALO_CLOSE}}--></div>
           <div class="activity-copy"><h3>Student Leader and Peer Mentor</h3><p>Jan 2024 to Dec 2024 · University at Buffalo. Led student engagement, peer mentoring, and resource navigation for incoming undergraduates.</p></div>
         </li>
         <li class="activity" data-reveal>
-          <div class="activity-art">{{ACTIVITY_CAPSTONE_OPEN}}<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" /> <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" /> <circle cx="12" cy="12" r="2" /> <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" /> <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" /> </svg>{{ACTIVITY_CAPSTONE_CLOSE}}</div>
+          <div class="activity-art"><!--{{ACTIVITY_CAPSTONE_OPEN}}--><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" /> <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" /> <circle cx="12" cy="12" r="2" /> <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" /> <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" /> </svg><!--{{ACTIVITY_CAPSTONE_CLOSE}}--></div>
           <div class="activity-copy"><h3>Network IoT Detection</h3><p>Senior capstone, team of 4 · Building a smart-home IoT monitor with screen-reader and audio alerts for blind and low-vision users. I’m responsible for data protection, access control, uptime, and network recovery.</p></div>
         </li>
       </ul>
@@ -943,7 +931,7 @@ svg { flex: none; }
       <header class="section-head" data-reveal>
         <h2 id="papers-heading">Publications</h2>
       </header>
-      <ul class="papers-list" role="list">
+      <ul class="papers-list">
         <li>[J1] R. Ghoneim, W. Aljedaani, <strong>A. Y. Boosa</strong>, and S. Ludi. “Evaluation of Blind and Visual Impaired Android Applications.” <i>Universal Access in the Information Society (UAIS)</i>, Springer. Under review, 2026.</li>
         <li>[P1] “What is Accessibility in Computing?” Poster accepted to the Grace Hopper Celebration 2026 (GHC 26) Poster Session, Anaheim, CA, Oct. 2026 (conference canceled by its organizers). Developed in the CRA UR2PhD program (Summer 2025) with R. Ghoneim, under the supervision of Dr. S. Ludi.</li>
       </ul>
@@ -954,41 +942,41 @@ svg { flex: none; }
     <div class="wrap">
       <header class="section-head" data-reveal>
         <h2 id="contact-heading">Get in touch</h2>
-        <p>You can reach me on LinkedIn or find my work on GitHub.</p>
       </header>
       <div class="contact-layout">
-{{FORM_OPEN}}
-        <form class="contact-form" method="post" action="{{FORM_ENDPOINT}}" aria-describedby="form-privacy">
+<!--{{FORM_OPEN}}-->
+        <form class="contact-form" method="post" action="https://template.invalid/FORM_ENDPOINT" aria-describedby="form-privacy">
           <div>
             <label for="contact-name">Name</label>
             <input id="contact-name" name="name" autocomplete="name" maxlength="120" aria-describedby="error-name" required>
-            <p id="error-name" class="field-error" hidden>Enter your name.</p>
+            <p id="error-name" class="field-error" hidden><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="M10 5v6m0 2v2"/></svg>Enter your name.</p>
           </div>
           <div>
             <label for="contact-email">Email</label>
             <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="error-email" required>
-            <p id="error-email" class="field-error" hidden>Enter a valid email address.</p>
+            <p id="error-email" class="field-error" hidden><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="M10 5v6m0 2v2"/></svg>Enter a valid email address.</p>
           </div>
           <div>
             <label for="contact-subject">Subject</label>
             <input id="contact-subject" name="subject" maxlength="160" aria-describedby="error-subject" required>
-            <p id="error-subject" class="field-error" hidden>Enter a subject.</p>
+            <p id="error-subject" class="field-error" hidden><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="M10 5v6m0 2v2"/></svg>Enter a subject.</p>
           </div>
           <div>
             <label for="contact-message">Message</label>
             <textarea id="contact-message" name="message" rows="5" maxlength="4000" aria-describedby="error-message" required></textarea>
-            <p id="error-message" class="field-error" hidden>Enter a message.</p>
+            <p id="error-message" class="field-error" hidden><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="M10 5v6m0 2v2"/></svg>Enter a message.</p>
           </div>
-          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+          <label for="contact-trap" hidden>Leave blank</label>
+          <input id="contact-trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
           <button type="submit" class="primary">Send message</button>
           <p class="form-feedback" role="status" aria-live="polite"></p>
-          <p class="form-privacy" id="form-privacy">No CAPTCHA: image puzzles lock out screen-reader users. Messages are delivered by a form service; I never see your details anywhere else.</p>
+          <p class="form-privacy" id="form-privacy">I skip CAPTCHA because image puzzles lock out screen-reader users. A form service delivers your message. I only see the details you send.</p>
         </form>
-{{FORM_CLOSE}}
+<!--{{FORM_CLOSE}}-->
         <div class="links">
-          <a class="primary" href="{{LINKEDIN_HREF}}">Message me on LinkedIn</a>
-          <a class="outline-button" href="{{GITHUB_HREF}}">Find me on GitHub</a>
-          <a class="outline-button" href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+          <a class="outline-button" href="https://template.invalid/LINKEDIN_HREF">LinkedIn</a>
+          <a class="outline-button" href="https://template.invalid/GITHUB_HREF">GitHub</a>
+          <a class="outline-button" href="mailto:TEMPLATE_EMAIL@example.invalid">{{EMAIL}}</a>
         </div>
       </div>
     </div>
@@ -998,19 +986,19 @@ svg { flex: none; }
 
 <footer class="checked">
   <div class="wrap">
-    <ul class="icon-links" role="list">
-      <li><a class="icon-link" href="{{GITHUB_HREF}}" aria-label="GitHub"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /> </svg></a></li>
-      <li><a class="icon-link" href="{{LINKEDIN_HREF}}" aria-label="LinkedIn"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /> <rect width="4" height="12" x="2" y="9" /> <circle cx="4" cy="4" r="2" /> </svg></a></li>
-      <li><a class="icon-link" href="{{RESUME_HREF}}" aria-label="Download résumé"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg></a></li>
+    <ul class="icon-links">
+      <li><a class="icon-link" href="https://template.invalid/GITHUB_HREF" aria-label="GitHub"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /> </svg></a></li>
+      <li><a class="icon-link" href="https://template.invalid/LINKEDIN_HREF" aria-label="LinkedIn"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /> <rect width="4" height="12" x="2" y="9" /> <circle cx="4" cy="4" r="2" /> </svg></a></li>
+      <li><a class="icon-link" href="https://template.invalid/RESUME_HREF" aria-label="Résumé"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg></a></li>
     </ul>
     <details open>
       <summary><b>This page, checked</b> {{AUDIT_SUMMARY}}</summary>
-      <ul role="list">
-{{AUDIT_ITEMS}}
+      <ul>
+<!--{{AUDIT_ITEMS}}-->
       </ul>
       <p class="how">{{AUDIT_HOW}}</p>
-      <p class="ci-status">These checks run on every pull request and every change to main.</p>
-      <a class="ci-badge" href="https://github.com/anirudh763/portfolio/actions/workflows/portfolio-gate.yml">Accessibility checks · GitHub Actions</a>
+      <p class="ci-status">Checks run on every pull request and every change to main.</p>
+      <a class="ci-badge" href="https://github.com/anirudh763/portfolio/actions/workflows/portfolio-gate.yml">Accessibility check results</a>
     </details>
   </div>
 </footer>
@@ -1019,7 +1007,7 @@ svg { flex: none; }
   const top = document.querySelector('.top');
   const button = top.querySelector('.menu-toggle');
   const nav = top.querySelector('nav');
-  const compact = matchMedia('(max-width: 699px)');
+  const compact = matchMedia('(max-width: 1023px)');
   const links = [...nav.querySelectorAll('a')];
   const destinations = links.map(link => document.getElementById(link.hash.slice(1)));
   const setMenu = open => {
@@ -1060,7 +1048,7 @@ svg { flex: none; }
     stored[target.dataset.pref] = target.value;
     applyPreferences();
     try { localStorage.setItem('portfolio-display', JSON.stringify(stored)); } catch {}
-    status.textContent = target.labels[0].textContent + ': ' + target.selectedOptions[0].textContent;
+    status.textContent = target.labels[0].textContent + (target.dataset.pref === 'motion' ? ' is ' + target.value : ' set to ' + target.selectedOptions[0].textContent);
   });
   reducedSystem.addEventListener('change', applyPreferences);
   document.addEventListener('focusin', ({ target }) => {
@@ -1193,24 +1181,24 @@ svg { flex: none; }
       if (submit.disabled) return;
       const invalid = fields.filter(markField);
       if (invalid.length) {
-        feedback.textContent = 'Check the highlighted fields.';
+        feedback.textContent = 'Check the fields with errors.';
         invalid[0].focus();
         return;
       }
       if (performance.now() - loaded < 3000 || form.elements._gotcha.value) {
-        feedback.textContent = 'Please wait a moment, then try again.';
+        feedback.textContent = 'Wait a moment, then try again.';
         return;
       }
       submit.disabled = true;
-      feedback.textContent = 'Sending your message.';
+      feedback.textContent = 'Sending…';
       try {
         const result = await fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)),
           headers: { Accept: 'application/json' }, credentials: 'omit', redirect: 'error' });
         if (!result.ok) throw new Error('Message rejected');
         form.reset();
-        feedback.textContent = 'Message sent. Thank you.';
+        feedback.textContent = 'Message sent. Thanks.';
       } catch {
-        feedback.textContent = 'Could not send the message. Try again or reach me on LinkedIn or GitHub.';
+        feedback.textContent = 'Your message didn’t send. Try again, or reach me on LinkedIn or GitHub.';
       } finally { submit.disabled = false; }
     });
   }

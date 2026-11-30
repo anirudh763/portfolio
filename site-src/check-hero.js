@@ -3,10 +3,11 @@ const viewports = [
   { width: 390, height: 844 },
   { width: 768, height: 900 },
   { width: 1024, height: 900 },
+  { width: 1280, height: 900 },
   { width: 1440, height: 900 },
 ];
 const textSizes = ['default', 'large', 'larger'];
-const photoHeader = '.top[data-over-hero]:not([data-menu-open])';
+const photoHeader = '.top';
 const topText = [`${photoHeader} .brand`, `${photoHeader} .display-toggle`,
   `${photoHeader} .menu-toggle`, `${photoHeader} .nav-list a`].join(', ');
 const photoText = '.hero h1, .hero .lead, .hero-discover';
@@ -60,18 +61,19 @@ async function measurePixels(page, groups) {
       if (x < 0 || y < 0 || right > width || bottom > height || right <= x || bottom <= y) {
         return { label: box.label, line: box.line, r: 0, unclipped: false };
       }
-      let min = Infinity, maxL = -1, lightest, worst;
+      let min = Infinity, maxL = -1, minL = Infinity, lightest, darkest, worst;
       for (let j = y; j < bottom; j++) {
         for (let i = x; i < right; i++) {
           const offset = (j * width + i) * 4;
           const rgb = [data[offset], data[offset + 1], data[offset + 2]];
           const background = luminance(...rgb);
           const ratio = (Math.max(foreground, background) + .05) / (Math.min(foreground, background) + .05);
+          if (background < minL) { minL = background; darkest = rgb; }
           if (background > maxL) { maxL = background; lightest = rgb; }
           if (ratio < min) { min = ratio; worst = rgb; }
         }
       }
-      return { label: box.label, line: box.line, r: min, unclipped: true, lightest, worst };
+      return { label: box.label, line: box.line, r: min, unclipped: true, lightest, darkest, worst, foreground: box.foreground };
     });
   }, { png: png.toString('base64'), lines });
 }
@@ -79,7 +81,7 @@ async function measurePixels(page, groups) {
 async function auditHero(open, themes, full) {
   const result = [];
   // The runner can select a small diagnostic scope for unrelated deliberate
-  // breaks. A normal gate run always covers all 24 combinations.
+  // breaks. A normal gate run always covers all 30 combinations.
   for (const viewport of full ? viewports : [viewports[0]]) {
     for (const theme of full ? themes : ['light']) {
       const page = await open({ viewport, colorScheme: theme, deviceScaleFactor: 1 });
@@ -89,6 +91,36 @@ async function auditHero(open, themes, full) {
         for (const text of full ? textSizes : ['default']) {
           await page.mouse.move(0, 0);
           await page.evaluate(size => { document.documentElement.dataset.text = size; }, text);
+          const geometry = await page.evaluate(() => {
+            const photo = document.querySelector('.hero-photo');
+            const image = photo.querySelector('img');
+            const heading = document.querySelector('.hero h1');
+            const range = new Range();
+            range.selectNodeContents(heading);
+            const headingLines = range.getClientRects().length;
+            const onPhoto = innerWidth >= 1024;
+            const photoBottom = photo.getBoundingClientRect().bottom;
+            const copy = document.querySelector('.hero-copy');
+            const layout = onPhoto ? headingLines === 1 && copy.getBoundingClientRect().top < photoBottom :
+              copy.getBoundingClientRect().top >= photoBottom - .5 &&
+              document.querySelector('.top').getBoundingClientRect().bottom <= photo.getBoundingClientRect().top + .5;
+            const layers = [...document.querySelectorAll('.hero, .hero *'), ...document.querySelectorAll('.top, .top .wrap')];
+            const shaded = layers.filter(el => getComputedStyle(el).display !== 'none').some(el => {
+              const position = el.getBoundingClientRect();
+              if (position.bottom <= photo.getBoundingClientRect().top || position.top >= photoBottom) return false;
+              const style = getComputedStyle(el);
+              const didAlter = css => css.backgroundImage !== 'none' || css.filter !== 'none' ||
+                css.backdropFilter !== 'none' || css.mixBlendMode !== 'normal' || css.opacity !== '1';
+              if (didAlter(style)) return true;
+              if (el !== image && !el.matches('.hero, .hero-discover') && style.backgroundColor !== 'rgba(0, 0, 0, 0)') return true;
+              return ['::before', '::after'].some(pseudo => {
+                const css = getComputedStyle(el, pseudo);
+                return css.content !== 'none' && css.content !== 'normal' &&
+                  (didAlter(css) || css.backgroundColor !== 'rgba(0, 0, 0, 0)');
+              });
+            });
+            return { layout, shaded, headingLines };
+          });
           const lines = await measurePixels(page, [
             { label: 'greeting', selector: '.hero h1' },
             { label: 'sentence', selector: '.hero .lead' },
@@ -97,7 +129,7 @@ async function auditHero(open, themes, full) {
           ]);
           await page.locator('.hero-discover').hover();
           lines.push(...await measurePixels(page, [{ label: 'button hover', selector: '.hero-discover' }]));
-          result.push({ width: viewport.width, height: viewport.height, theme, text, lines });
+          result.push({ width: viewport.width, height: viewport.height, theme, text, ...geometry, lines });
         }
       } finally {
         await page.close();

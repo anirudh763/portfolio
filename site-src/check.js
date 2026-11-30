@@ -6,6 +6,7 @@ const http = require('node:http');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { auditHero } = require('./check-hero.js');
+const { paletteErrors } = require('./check-palette.js');
 
 const distPath = path.resolve(process.env.DIST || path.join(__dirname, 'dist/index.html'));
 const distHtml = fs.readFileSync(distPath, 'utf8');
@@ -16,8 +17,8 @@ const PREVIEW_ENDPOINT = 'https://portfolio-form.invalid/submit';
 const axeSrc = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 const EXPECTED_HEADINGS = [
-  "Hi, I'm Anirudh.", 'About', 'Technical skills', 'Education', 'University of North Texas (UNT)', 'State University of New York at Buffalo',
-  'Experience', 'Senior Thesis Researcher (CSCE 4999)', 'Undergraduate Research Assistant, DiscoverABILITY Lab',
+  "Hi, I'm Anirudh.", 'About', 'Skills', 'Education', 'University of North Texas (UNT)', 'State University of New York at Buffalo',
+  'Experience', 'Senior Thesis Researcher · CSCE 4999', 'Undergraduate Research Assistant, DiscoverABILITY Lab',
   'UR2PhD Research Scholar', 'Front Desk Assistant', 'Projects', 'HashWing', 'CueReport', 'Apple pkl-swift fix', 'LeaseQ',
   'Mavframe', 'Issue Warehouse', 'Research', 'DiscoverABILITY Lab study', 'Senior thesis',
   'Awards', 'Activities', 'AccessComputing member', 'Student Leader and Peer Mentor', 'Network IoT Detection', 'Publications', 'Get in touch',
@@ -39,7 +40,7 @@ const EXPECTED_LINKS = [
   'https://a11y-issue-warehouse.vercel.app/', GITHUB + '/a11y-issue-warehouse', 'https://a11y-issue-warehouse.vercel.app/', GITHUB + '/a11y-issue-warehouse',
   LINKEDIN, GITHUB, EMAIL, GITHUB, LINKEDIN, RESUME, WORKFLOW,
 ];
-const EXPECTED_PARAGRAPHS = 48;
+const EXPECTED_PARAGRAPHS = 46;
 const PUBLIC_PARAGRAPHS = 'p:not(.contact-form p)';
 const THEMES = ['light', 'dark'];
 const CONTROLS = 'a, summary, button, input, select, textarea';
@@ -91,11 +92,10 @@ const inPage = () => {
   const bg = el => {
     const layers = [];
     for (let e = el; e; e = e.parentElement) {
-      // Photo-backed header text is measured from screenshots below. Use the
-      // same dark backing locally for focus-ring checks; the screenshot must
-      // independently verify the painted background under its white lettering.
-      if (e.matches('.top[data-over-hero]:not([data-menu-open])')) {
-        layers.unshift([20, 20, 20]);
+      // The screenshot audit measures the real photo behind header controls.
+      // This conservative backdrop also covers the keyboard traversal.
+      if (innerWidth >= 1024 && e.matches('.top[data-over-hero]')) {
+        layers.unshift([175, 175, 175]);
         break;
       }
       const background = rgb(getComputedStyle(e).backgroundColor);
@@ -118,6 +118,7 @@ const inPage = () => {
       for (let n; (n = w.nextNode());) {
         const el = n.parentElement;
         if (!n.textContent.trim() || !visible(el) || el.closest('script, style, .sr-only')) continue;
+        if (innerWidth >= 1024 && el.closest('.hero h1, .hero .lead, .top[data-over-hero] .brand, .top[data-over-hero] nav')) continue;
         const background = bg(el);
         const r = ratio(composite(rgb(getComputedStyle(el).color), background), background);
         if (r < min.r) min = { r, text: n.textContent.trim().slice(0, 55) };
@@ -149,7 +150,10 @@ const inPage = () => {
       const cs = getComputedStyle(e), b = e.getBoundingClientRect();
       const color = rgb(cs.outlineColor);
       const ringOn = cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2 && alpha(color) === 1;
-      const ringContrast = ringOn ? ratio(color, bg(e.parentElement)) : 0;
+      const backed = innerWidth >= 1024 && e.matches('.hero-discover, .top[data-over-hero] :is(a, button)') &&
+        cs.boxShadow !== 'none';
+      const surface = backed ? rgb(cs.boxShadow) : bg(e.parentElement);
+      const ringContrast = ringOn ? ratio(color, surface) : 0;
       const insideSticky = e.closest('.top, .skip, dialog');
       const top = insideSticky ? 0 : document.querySelector('.top').getBoundingClientRect().bottom;
       return { t: label(e), ring: ringOn && ringContrast >= 3, ringContrast, vis: b.top >= top - 1 && b.bottom <= innerHeight + 1 && b.width > 0 };
@@ -244,7 +248,6 @@ async function mobileMenu(page) {
   const startsClosed = await button.getAttribute('aria-expanded') === 'false' && !(await nav.isVisible());
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
   const buttonFocused = await button.evaluate(e => e === document.activeElement);
   const ring = !!(await page.evaluate(() => __m.focus()))?.ring;
   if (!buttonFocused) return { startsClosed, buttonFocused, ring, opens: false, closesOnEscape: false, navStops: 0, leavesMenu: false };
@@ -268,6 +271,7 @@ async function mobileMenu(page) {
     navRing &&= !!(await page.evaluate(() => __m.focus()))?.ring;
   }
   await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
   const leavesMenu = await page.locator('.hero-discover').evaluate(e => e === document.activeElement) &&
     !(await nav.isVisible());
   return { startsClosed, buttonFocused, ring: ring && navRing, opens, closesOnEscape, navStops: seen.size, leavesMenu };
@@ -286,6 +290,8 @@ async function dialogsAudit(page) {
     const dialog = page.locator('dialog[open]');
     row.opened = await dialog.count() === 1;
     if (!row.opened) continue;
+    const title = await dialog.locator('h4').innerText();
+    row.named = await page.getByRole('dialog', { name: title, exact: true }).count() === 1;
     row.ring = !!(await page.evaluate(() => __m.focus()))?.ring;
     row.contrast = (await page.evaluate(() => __m.contrast('dialog[open]'))).r;
     await page.keyboard.press('Shift+Tab');
@@ -325,6 +331,7 @@ async function displayAudit(open) {
   const initial = same(await attrs(), { theme: 'system', text: 'default', motion: 'on' });
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
   const reachable = await button.evaluate(el => el === document.activeElement) && !!(await page.evaluate(() => __m.focus()))?.ring;
   await page.keyboard.press('Enter');
   const opened = await panel.isVisible() && await page.locator('#pref-theme').evaluate(el => el === document.activeElement);
@@ -340,7 +347,7 @@ async function displayAudit(open) {
   await page.keyboard.press('o');
   const changes = same(await attrs(), { theme: 'light', text: 'larger', motion: 'off' });
   const announced = await page.locator('#display-status[role=status]').count() === 1 &&
-    await page.locator('#display-status').textContent() === 'Reduce motion: Off';
+    await page.locator('#display-status').textContent() === 'Reduce motion is off';
   await page.keyboard.press('Escape');
   const escapeReturns = !(await panel.isVisible()) && await button.evaluate(el => el === document.activeElement);
   await page.reload();
@@ -410,11 +417,11 @@ async function formAudit(open) {
   await post();
   const linksToErrors = await fields.evaluateAll(elements => elements.every(field => {
     const error = document.getElementById(field.getAttribute('aria-describedby'));
-    return field.getAttribute('aria-invalid') === 'true' && error?.checkVisibility() && error.textContent.trim();
+    return field.getAttribute('aria-invalid') === 'true' && error?.checkVisibility() && error.textContent.trim() && error.querySelector('svg[aria-hidden=true]');
   }));
   const errorsAnnounced = await feedback.getAttribute('role') === 'status' &&
     await feedback.getAttribute('aria-live') === 'polite' &&
-    await feedback.textContent() === 'Check the highlighted fields.' &&
+    await feedback.textContent() === 'Check the fields with errors.' &&
     await fields.first().evaluate(el => el === document.activeElement);
   const seen = [];
   if (await fields.count() === 4) {
@@ -430,21 +437,21 @@ async function formAudit(open) {
   await fields.nth(2).fill('Portfolio fixture');
   await fields.nth(3).fill('Test data for an intercepted request.');
   await post();
-  const timeRejected = await feedback.textContent() === 'Please wait a moment, then try again.' && response.posts.length === 0;
+  const timeRejected = await feedback.textContent() === 'Wait a moment, then try again.' && response.posts.length === 0;
   await page.evaluate(() => window.__advanceFormClock());
   await form.locator('[name="_gotcha"]').evaluate(el => { el.value = 'bot'; });
   await post();
-  const trapRejected = await feedback.textContent() === 'Please wait a moment, then try again.' && response.posts.length === 0;
+  const trapRejected = await feedback.textContent() === 'Wait a moment, then try again.' && response.posts.length === 0;
   await form.locator('[name="_gotcha"]').evaluate(el => { el.value = ''; });
   response.armed = true;
   response.mode = 'failure';
   await post();
-  await page.waitForFunction(() => document.querySelector('.form-feedback').textContent.startsWith('Could not send'), null, { timeout: 2000 }).catch(() => {});
-  const failureReported = (await feedback.textContent()).startsWith('Could not send') && await fields.nth(3).inputValue() !== '';
+  await page.waitForFunction(() => document.querySelector('.form-feedback').textContent.startsWith('Your message didn’t send'), null, { timeout: 2000 }).catch(() => {});
+  const failureReported = (await feedback.textContent()).startsWith('Your message didn’t send') && await fields.nth(3).inputValue() !== '';
   response.mode = 'success';
   await post();
   await page.waitForFunction(() => document.querySelector('.form-feedback').textContent.startsWith('Message sent'), null, { timeout: 2000 }).catch(() => {});
-  const successAnnounced = await feedback.textContent() === 'Message sent. Thank you.' &&
+  const successAnnounced = await feedback.textContent() === 'Message sent. Thanks.' &&
     await feedback.getAttribute('role') === 'status' && await fields.nth(3).inputValue() === '' &&
     response.posts.length === 2 && response.posts.every(data => new URLSearchParams(data).get('email') === 'test@example.invalid');
   const stayedOnPage = page.url().endsWith('/__form-test');
@@ -557,6 +564,22 @@ async function run(browser, url) {
   out.form = await formAudit(open);
   const fullHeroMatrix = !process.env.DIST || process.env.HERO_AUDIT_SCOPE !== 'diagnostic';
   out.heroPixels = await auditHero(open, THEMES, fullHeroMatrix);
+  out.palette = await paletteErrors(await open());
+  const structure = await open();
+  out.structure = await structure.evaluate(() => {
+    const headings = [...document.querySelectorAll('main h1, main h2, main h3, main h4')];
+    const levels = headings.map(el => Number(el.tagName.at(-1)));
+    return {
+      lang: document.documentElement.lang,
+      landmarks: ['body > header', 'nav', 'main', 'body > footer'].every(selector => document.querySelectorAll(selector).length === 1),
+      order: levels[0] === 1 && levels.filter(level => level === 1).length === 1 &&
+        levels.slice(1).every((level, index) => level <= levels[index] + 1),
+    };
+  });
+  await structure.locator('.skip').focus();
+  await structure.keyboard.press('Enter');
+  out.structure.skip = await structure.locator('main').evaluate(el => document.activeElement === el);
+  await structure.close();
   const publicDir = path.dirname(distPath);
   out.documents = JSON.parse(execFileSync('python3', [
     path.join(__dirname, 'check-documents.py'), distPath, path.join(publicDir, RESUME), path.join(publicDir, CV),
@@ -579,10 +602,10 @@ async function run(browser, url) {
     .every(m => m.active.length === 0 && m.transformed.length === 0 && !m.smooth);
   const noJs = [out.noJs, out.noJsMobile].every(r => r.headings > 10 && r.headingsMatch && r.linksMatch &&
     r.paragraphsMatch && r.hidden.length === 0 && r.displayHidden &&
-    r.cases.length === 8 && r.cases.every(c => c.heading && c.hasContent && same(c.terms, ['Question', 'What I built or did', 'Result', 'Limits'])));
+    r.cases.length === 8 && r.cases.every(c => c.heading && c.hasContent && same(c.terms, ['Question', 'What I did', 'Result', 'Limits'])));
   const scripts = out.scripts.count === 1 && out.scripts.inline && out.scripts.lines <= 200 && out.scripts.handlers === 0;
   const dialogs = Object.values(out.dialogs).every(rows => rows.length === 8 && rows.every(row =>
-    row.opened && row.traps && row.escapeReturns && row.backdropReturns && row.closeReturns && row.ring));
+    row.opened && row.named && row.traps && row.escapeReturns && row.backdropReturns && row.closeReturns && row.ring));
   const display = out.display.reachable && out.display.opened && out.display.changes && out.display.announced &&
     out.display.escapeReturns && out.display.persisted && out.display.initial && out.display.contrasts.length === 9;
   const form = out.form;
@@ -590,8 +613,8 @@ async function run(browser, url) {
     form.honeypot && form.honeypotOutsideTree && form.keyboard && form.linksToErrors && form.errorsAnnounced &&
     form.timeRejected && form.trapRejected && form.failureReported && form.successAnnounced && form.stayedOnPage && form.nativeWorks;
   const evidence = out.evidence.links > 0 && out.evidence.invalid.length === 0 && out.evidence.missing.length === 0;
-  const hero = out.heroPixels.length === (fullHeroMatrix ? 24 : 1) &&
-    out.heroPixels.every(row => ['greeting', 'sentence', 'button', 'button hover'].every(label =>
+  const hero = out.heroPixels.length === (fullHeroMatrix ? 30 : 1) &&
+    out.heroPixels.every(row => row.layout && !row.shaded && ['greeting', 'sentence', 'button', 'button hover'].every(label =>
       row.lines.some(line => line.label === label)) &&
       row.lines.some(line => line.label.startsWith('header ')) &&
       row.lines.every(line => line.unclipped && line.r >= 4.5));
@@ -599,22 +622,23 @@ async function run(browser, url) {
     const pdf = out.documents[key];
     return pdf.textClean && pdf.metadataClean && pdf.linksClean && pdf.pages === (key === 'resume' ? 1 : 2);
   });
-  out.measured = formPass && evidence && hero && documents && THEMES.every(s => out.axe[s].violations.length === 0) &&
-    minC >= 4.5 && minH >= 24 && noSide && kb && menu && dialogs && display && noMotion && noJs && scripts && out.network.external.length === 0 &&
+  const markup = out.structure.lang === 'en' && out.structure.landmarks && out.structure.order && out.structure.skip;
+  out.measured = formPass && evidence && hero && documents && markup && out.palette.length === 0 && THEMES.every(s => out.axe[s].violations.length === 0) &&
+    minC >= 4.5 && minH >= 24 && Object.values(out.targets).every(t => t.minW.w >= 24) && noSide && kb && menu && dialogs && display && noMotion && noJs && scripts && out.network.external.length === 0 &&
     imagesPass(out.images.w1280, 'photo-wide.webp') && imagesPass(out.images.w320, 'photo-wide.webp');
   const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Chicago' });
   const audit = {
     items: [
-      `axe-core ${out.axeVersion} finds no violations, in the light or the dark theme.`,
-      `The lowest text contrast is ${(Math.floor(minC * 10) / 10).toFixed(1)} to 1, including screenshot pixels behind the hero text and project interactions. WCAG AA asks for 4.5.`,
-      `Every link and control is at least ${minH} pixels tall. WCAG AA asks for 24.`,
-      'Nothing scrolls sideways at 320 pixels wide, at 200% zoom, or with the text size doubled.',
-      `All ${out.keyboard.light.stops} desktop links and controls take keyboard focus with a visible ring in both themes. The mobile menu closes on Escape and lets Tab move to the page.`,
-      'With JavaScript off, the page and expandable case studies are available. Reduced-motion mode has no motion.',
-      'The Display panel and case studies work by keyboard and return focus on close. The page loads only its own resources before any form submission.',
+      `axe-core ${out.axeVersion} found no violations in either theme.`,
+      `The lowest text contrast was ${(Math.floor(minC * 10) / 10).toFixed(1)}:1 across the page, including the hero and project interactions. WCAG AA asks for 4.5:1.`,
+      `Links and controls are at least ${minH} px tall. WCAG AA asks for 24 px.`,
+      'No sideways scrolling at 320 px, 200% zoom, or double text size.',
+      `On desktop, all ${out.keyboard.light.stops} links and controls show keyboard focus in both themes. On phones, Escape closes the menu and Tab moves on to the page.`,
+      'The page and case studies work with JavaScript off. Reduced motion turns off animation.',
+      'Display and case studies work by keyboard. Closing either returns focus to its button. The page loads its own files until you submit the form.',
     ],
-    summary: 'No axe-core violations. Not yet tested by hand with a screen reader.',
-    how: `Measured on ${date} with axe-core and a Playwright script. Automated checks find only some problems. I have not yet tested this page by hand with TalkBack, VoiceOver or NVDA.`,
+    summary: 'axe-core found no violations. Manual screen-reader testing is still pending.',
+    how: `I check the HTML before it runs and the page in a browser. I ran axe-core and Playwright on ${date}. These checks can’t replace testing by a person with a screen reader. I haven’t tested the page with TalkBack, VoiceOver, or NVDA yet.`,
   };
   if (out.measured && !process.env.DIST) fs.writeFileSync(path.join(__dirname, 'audit.json'), JSON.stringify(audit, null, 1));
   out.pageSaysWhatWasMeasured = same(auditPanel.items, audit.items) && auditPanel.summary === 'This page, checked ' + audit.summary && auditPanel.how === audit.how;

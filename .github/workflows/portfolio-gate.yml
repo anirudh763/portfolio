@@ -28,12 +28,21 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: site-src/package-lock.json
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
       - name: Install PDF audit dependency
         run: |
           python3 -m venv "$RUNNER_TEMP/portfolio-pdf"
           "$RUNNER_TEMP/portfolio-pdf/bin/pip" install pypdf==7.2.0
           echo "$RUNNER_TEMP/portfolio-pdf/bin" >> "$GITHUB_PATH"
       - run: npm ci
+      - name: Check HTML without a browser
+        run: |
+          python3 build.py --form-preview
+          npm run check:html
+          npm run check:nu
       - run: npx playwright install --with-deps chromium
       - name: Build and measure
         run: |
@@ -43,7 +52,9 @@ jobs:
           fi
       - name: Validate the measured page
         run: |
-          python3 build.py https://anirudh763.github.io/portfolio/
+          python3 build.py https://anirudh763.github.io/portfolio/ --publish
+          npm run check:html
+          npm run check:nu
           node check.js
       - name: Reject deliberate regressions
         run: node check-breaks.js

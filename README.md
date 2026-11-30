@@ -16,23 +16,25 @@ A static portfolio about systems software, accessibility tools, and research. Th
 
 ## Rebuild and check
 
-Run these commands from the repository root with Node.js and npm installed. Use a Python 3 environment with `pypdf==7.2.0` for the document audit.
+Run these commands from the repository root with Node.js 24, npm, and Java 17 or newer installed. Use a Python 3 environment with `pypdf==7.2.0` for the document audit.
 
 ```sh
 cd site-src
 npm ci
 npx playwright install chromium
-python3 build.py https://anirudh763.github.io/portfolio/
+python3 build.py https://anirudh763.github.io/portfolio/ --publish
+python3 build.py --form-preview
+npm run check:html
+npm run check:nu
 node check.js
-python3 build.py https://anirudh763.github.io/portfolio/
+python3 build.py https://anirudh763.github.io/portfolio/ --publish
 node check.js
 node check-breaks.js
-python3 build.py https://anirudh763.github.io/portfolio/ --publish
 ```
 
 The first check measures the page and writes `audit.json`. It can exit with `"ok": false` while the displayed audit is missing or stale. The second check must print `"ok": true`. The publish command generates the root `index.html`.
 
-The gate runs in GitHub Actions on pull requests and on changes to `main`. It measures both themes, the display preferences, keyboard focus, dialogs, the mobile menu, reduced motion, and layout at narrow widths and enlarged text. It also checks the committed evidence URLs and exercises the contact form with a fixture. The automated checks cover only part of accessibility. Manual testing with TalkBack, VoiceOver, and NVDA is pending.
+GitHub Actions runs HTML-Validate and the Nu Html Checker on the source template, published HTML, and form fixture. The browser gate measures both themes, the display preferences, keyboard focus, dialogs, the mobile menu, reduced motion, and layout at narrow widths and enlarged text. It also checks the committed evidence URLs and exercises the contact form with a fixture. Manual testing with TalkBack, VoiceOver, and NVDA is pending.
 
 ## Activity photos
 

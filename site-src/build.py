@@ -21,8 +21,8 @@ ACTIVITIES = {
     "BUFFALO": ("buffalo.jpg", "Student Leader and Peer Mentor activity at the University at Buffalo"),
     "CAPSTONE": ("capstone.jpg", "Network IoT Detection senior capstone project"),
 }
-ACTIVITY_SLOT = re.compile(r"\{\{ACTIVITY_([A-Z0-9]+)_OPEN\}\}(.*?)\{\{ACTIVITY_\1_CLOSE\}\}", re.S)
-FORM_SLOT = re.compile(r"\{\{FORM_OPEN\}\}(.*?)\{\{FORM_CLOSE\}\}", re.S)
+ACTIVITY_SLOT = re.compile(r"<!--\{\{ACTIVITY_([A-Z0-9]+)_OPEN\}\}-->(.*?)<!--\{\{ACTIVITY_\1_CLOSE\}\}-->", re.S)
+FORM_SLOT = re.compile(r"<!--\{\{FORM_OPEN\}\}-->(.*?)<!--\{\{FORM_CLOSE\}\}-->", re.S)
 PREVIEW_ENDPOINT = "https://portfolio-form.invalid/submit"
 CHECK = ('<svg aria-hidden="true" focusable="false" viewBox="0 0 20 20">'
          '<path d="M3.5 10.5l4.2 4.2L16.5 5" fill="none" stroke="currentColor" '
@@ -97,6 +97,7 @@ def main():
             for family in ("atkinson-hyperlegible", "ibm-plex-mono")
         ),
         "FONT_HEADING": font_data("ibm-plex-mono", "ibm-plex-mono-latin-600-normal.woff2"),
+        "FONT_HEADING_MEDIUM": font_data("ibm-plex-mono", "ibm-plex-mono-latin-500-normal.woff2"),
         "RESUME_HREF": PDFS[0],
         "CV_HREF": PDFS[1],
         "PHOTO_WIDE": f"site-src/{PHOTOS[0]}",
@@ -105,6 +106,9 @@ def main():
         "AUDIT_HOW": escape(audit["how"]),
         "AUDIT_SUMMARY": escape(audit["summary"]),
     }
+    template = template.replace("<!--{{AUDIT_ITEMS}}-->", "{{AUDIT_ITEMS}}")
+    template = template.replace("TEMPLATE_EMAIL@example.invalid", "{{EMAIL}}")
+    template = re.sub(r"https://template\.invalid/([A-Z_]+)", r"{{\1}}", template)
     html = re.sub(r"\{\{([A-Z_0-9]+)\}\}", lambda match: tokens[match[1]], template)
 
     (DIST / "site-src").mkdir(parents=True, exist_ok=True)

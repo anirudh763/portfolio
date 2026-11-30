@@ -2,7 +2,7 @@
 
 - Hero greeting: Hi, I'm Anirudh.
 - Hero sentence: I build and test systems software and accessibility tools.
-- Hero sub-line: Computer Science senior at the University of North Texas, graduating May 2027. Open to software engineering roles in 2027.
+- Hero sub-line: I’m a Computer Science senior at the University of North Texas. I expect to graduate in May 2027 and am open to software engineering roles in 2027.
 - Audience order: Software engineering readers first, research readers second. Projects come before Research.
 - Contact method: Email, LinkedIn and GitHub while the form endpoint is empty.
 - Email: anirudhyadav2686@gmail.com
