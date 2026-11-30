@@ -18,7 +18,7 @@ ACTIVITIES = {
     "STARS": ("stars.jpg", "STARS AI Scholars program"),
     "UR2PHD": ("ur2phd.jpg", "CRA UR2PhD summer research program"),
     "ACCESSCOMPUTING": ("accesscomputing.jpg", "AccessComputing community activity"),
-    "BUFFALO": ("buffalo.jpg", "Student Leader and Peer Mentor activity at the University at Buffalo"),
+    "BUFFALO": ("buffalo.jpg", "Dining Student Leader activity at the University at Buffalo"),
     "CAPSTONE": ("capstone.jpg", "Network IoT Detection senior capstone project"),
 }
 ACTIVITY_SLOT = re.compile(r"<!--\{\{ACTIVITY_([A-Z0-9]+)_OPEN\}\}-->(.*?)<!--\{\{ACTIVITY_\1_CLOSE\}\}-->", re.S)

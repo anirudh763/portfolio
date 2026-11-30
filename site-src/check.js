@@ -21,7 +21,7 @@ const EXPECTED_HEADINGS = [
   'Experience', 'Senior Thesis Researcher · CSCE 4999', 'Undergraduate Research Assistant, DiscoverABILITY Lab',
   'UR2PhD Research Scholar', 'Front Desk Assistant', 'Projects', 'HashWing', 'CueReport', 'Apple pkl-swift fix', 'LeaseQ',
   'Mavframe', 'Issue Warehouse', 'Research', 'DiscoverABILITY Lab study', 'Senior thesis',
-  'Awards', 'Activities', 'AccessComputing member', 'Student Leader and Peer Mentor', 'Network IoT Detection', 'Publications', 'Get in touch',
+  'Awards', 'Activities', 'AccessComputing member', 'Dining Student Leader', 'Network IoT Detection', 'Publications', 'Get in touch',
 ];
 const GITHUB = 'https://github.com/anirudh763';
 const LINKEDIN = 'https://www.linkedin.com/in/anirudhyadavboosa';
