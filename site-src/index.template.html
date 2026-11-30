@@ -3,508 +3,1206 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anirudh Yadav Boosa: accessibility and human-computer interaction research</title>
-<meta name="description" content="Anirudh Yadav Boosa is a Computer Science senior at the University of North Texas who studies where mobile apps fail people who use a screen reader, and how AI judges those failures.">
+<title>Anirudh Yadav Boosa | Software and accessibility</title>
+<meta name="description" content="Systems software, accessibility tools, and research by Anirudh Yadav Boosa, a Computer Science senior at the University of North Texas.">
 <meta name="author" content="Anirudh Yadav Boosa">
 <meta name="color-scheme" content="light dark">
-<meta property="og:title" content="Anirudh Yadav Boosa: accessibility and HCI research">
-<meta property="og:description" content="Research on the accessibility of Android apps for blind and low-vision users, an exploratory pilot on AI triage of accessibility bug reports, and drone security.">
+<meta property="og:title" content="Anirudh Yadav Boosa | Software and accessibility">
+<meta property="og:description" content="Systems software, accessibility tools, and research.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{{SITE_URL}}">
-<link rel="canonical" href="{{SITE_URL}}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230B1F44'/%3E%3Crect x='10' y='10' width='44' height='44' rx='4' fill='none' stroke='%23FF9A52' stroke-width='5'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='%23FFFFFF'%3EA%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Anirudh Yadav Boosa","url":"{{SITE_URL}}","jobTitle":"Undergraduate researcher, human-computer interaction and accessibility","affiliation":{"@type":"CollegeOrUniversity","name":"University of North Texas"},"sameAs":["https://github.com/anirudh763","https://www.linkedin.com/in/anirudhyadavboosa"]}
-</script>
+<meta property="og:url" content="https://template.invalid/SITE_URL">
+<link rel="canonical" href="https://template.invalid/SITE_URL">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2710%27%20fill%3D%27%232B2B2B%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2743%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23FFFFFF%27%3EA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<!-- Embedded font licenses
+{{FONT_LICENSES}}
+
+{{LUCIDE_LICENSE}}
+-->
 <style>
-@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,{{FONT_400}}) format("woff2")}
-@font-face{font-family:"Atkinson Hyperlegible";font-style:italic;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,{{FONT_400I}}) format("woff2")}
-@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,{{FONT_700}}) format("woff2")}
-
-:root{
-  --paper:#FFFFFF; --tint:#EEF3FA; --ink:#0B1F44; --muted:#3D4F73; --signal:#C2410C; --line:#8A9BBA; --ok:#0B6B3A;
-  --measure:64ch;
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(data:font/woff2;base64,{{FONT_400}}) format("woff2");
 }
-@media (prefers-color-scheme:dark){
-  :root{--paper:#07142E; --tint:#0F2147; --ink:#EEF3FB; --muted:#B4C2DC; --signal:#FF9A52; --line:#5E739F; --ok:#7FE0A8}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(data:font/woff2;base64,{{FONT_700}}) format("woff2");
 }
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:1.5rem}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:1.125rem;line-height:1.55;overflow-wrap:break-word}
-h1,h2,h3,h4,p,ul,ol,dl,dd,dt,figure,pre{margin:0}
-ul,ol{padding:0;list-style:none}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit;text-decoration-line:underline;text-decoration-color:var(--signal);text-decoration-thickness:.14em;text-underline-offset:.2em}
-a:hover{text-decoration-thickness:.24em}
-:focus-visible{outline:.2rem solid var(--signal);outline-offset:.2rem;border-radius:.15rem}
-.wrap{max-width:74rem;margin-inline:auto;padding-inline:clamp(1.1rem,4vw,2.5rem)}
-
-.skip{position:absolute;left:1rem;top:-6rem;z-index:10;background:var(--ink);color:var(--paper);padding:.85rem 1.1rem;font-weight:700;text-decoration:none;border-radius:.3rem}
-.skip:focus{top:1rem}
-
-/* header */
-.top{border-bottom:.0625rem solid var(--line)}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:2rem}
-.brand{font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:3.25rem}
-.top nav ul{display:flex;flex-wrap:wrap;column-gap:.35rem}
-.top nav a{display:inline-flex;align-items:center;min-height:3.25rem;padding-inline:.6rem;text-decoration-color:transparent}
-.top nav a:hover,.top nav a:focus-visible{text-decoration-color:var(--signal)}
-
-/* hero */
-.hero{padding-block:clamp(2.5rem,7vw,5.5rem) clamp(2rem,5vw,3.5rem)}
-h1{font-size:clamp(2.9rem,9.6vw,7.25rem);line-height:.94;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
-.lead{font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.28;max-width:30ch;margin-top:1.7rem;text-wrap:pretty}
-.now{color:var(--muted);max-width:56ch;margin-top:1.1rem}
-.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.9rem}
-.btn{display:inline-flex;align-items:center;min-height:3rem;padding:.55rem 1.1rem;border:.125rem solid var(--ink);border-radius:.35rem;font-weight:700;text-decoration:none}
-.btn:hover{background:var(--ink);color:var(--paper)}
-.btn.primary{background:var(--ink);color:var(--paper)}
-.btn.primary:hover{background:var(--paper);color:var(--ink)}
-@media (min-width:62rem){
-  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 19rem;column-gap:4rem;align-items:end}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(data:font/woff2;base64,{{FONT_HEADING}}) format("woff2");
 }
-/* the three counts from the manuscript */
-.counts{margin-top:2.75rem;border-top:.25rem solid var(--signal);padding-top:1rem}
-@media (min-width:62rem){.counts{margin-top:0}}
-.counts h2{font-size:1rem;font-weight:400;color:var(--muted);line-height:1.4}
-.counts dl{display:grid;gap:1.1rem;margin-top:1rem}
-@media (min-width:34rem) and (max-width:61.99rem){.counts dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}}
-.counts dl>div{display:flex;flex-direction:column-reverse}
-.counts dd{font-size:clamp(2.4rem,5vw,3.25rem);line-height:1;font-weight:700;letter-spacing:-.02em}
-.counts dt{font-size:1rem;line-height:1.35;margin-top:.3rem}
-
-/* this page, checked */
-.checked{background:var(--tint);border-block:.0625rem solid var(--line);font-size:1rem}
-.checked summary{cursor:pointer;min-height:3.25rem;padding-block:.8rem;line-height:1.45}
-.checked summary b{display:inline-block;background:var(--signal);color:var(--paper);padding:.05rem .55rem;border-radius:.15rem;margin-right:.5rem}
-.checked ul{display:grid;gap:.55rem;padding-block:.4rem .2rem;max-width:var(--measure)}
-.checked li{display:grid;grid-template-columns:1.35rem 1fr;gap:.55rem;align-items:start}
-.checked svg{width:1.25rem;height:1.25rem;margin-top:.12rem;color:var(--ok)}
-.checked .how{color:var(--muted);max-width:var(--measure);padding-block:.7rem 1.2rem}
-
-/* sections */
-.band{padding-block:clamp(2.75rem,6vw,5rem)}
-.band+.band{border-top:.0625rem solid var(--line)}
-.band.tinted{background:var(--tint)}
-h2.sec{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.05;letter-spacing:-.02em}
-.sec-note{color:var(--muted);margin-top:.6rem;max-width:52ch}
-.status{display:inline-block;margin-top:.8rem;padding:.12rem .6rem;border:.125rem solid currentColor;border-radius:1rem;font-size:.95rem;font-weight:700;color:var(--muted)}
-.meta{color:var(--muted);font-size:1rem;margin-top:.5rem;max-width:var(--measure)}
-.links{display:flex;flex-wrap:wrap;column-gap:1.5rem;margin-top:.6rem}
-.links a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:700}
-
-/* case studies */
-.study{margin-top:clamp(2.5rem,5vw,4rem);padding-top:clamp(2.5rem,5vw,4rem);border-top:.0625rem solid var(--line);display:grid;gap:2rem 3.5rem;align-items:start}
-.study:first-of-type{border-top:0;padding-top:0}
-@media (min-width:62rem){
-  .study{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .study .sh,.study .wide{grid-column:1/-1}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(data:font/woff2;base64,{{FONT_HEADING_MEDIUM}}) format("woff2");
 }
-.study h3{font-size:clamp(1.55rem,2.8vw,2.15rem);line-height:1.14;letter-spacing:-.012em;text-wrap:balance}
-.qmrl{display:grid;gap:1rem;max-width:var(--measure)}
-.study .sh{max-width:46rem}
-.qmrl dt{font-weight:700;font-size:1rem;color:var(--muted)}
-.qmrl dd{margin-top:.1rem}
-.fig,.wide{min-width:0}
-.fig figcaption,.wide figcaption{color:var(--muted);font-size:1rem;margin-top:.7rem;max-width:var(--measure)}
-.shot{border:.0625rem solid var(--line);border-radius:.4rem;width:100%}
+:root {
+  color-scheme: light dark;
+  --light-paper: #ffffff;
+  --light-band: #f0f7ff;
+  --light-ink: #2b2b2b;
+  --light-muted: #555555;
+  --light-blue: #2d6091;
+  --dark-blue: #a4c8ee;
+  --page-paper: light-dark(var(--light-paper), #191919);
+  --band: light-dark(var(--light-band), #232323);
+  --page-ink: light-dark(var(--light-ink), #f1f1f1);
+  --page-muted: light-dark(var(--light-muted), #c3c3c3);
+  --page-accent: light-dark(var(--light-blue), var(--dark-blue));
+  --rule: light-dark(#d4d4d4, #494949);
+  --edge: light-dark(#747474, #a2a2a2);
+  --paper: var(--page-paper);
+  --ink: var(--page-ink);
+  --muted: var(--page-muted);
+  --accent: var(--page-accent);
+  --focus: var(--accent);
+  --hero-ink: #111111;
+  --card-paper: var(--light-ink);
+  --card-ink: var(--light-paper);
+  --card-muted: #dddddd;
+  --card-edge: #a2a2a2;
+  --inverse-edge: #747474;
+  --primary-hover: #424242;
+  --primary-edge: light-dark(var(--light-ink), var(--card-edge));
+  --secondary-hover: #e4eef7;
+  --disabled-paper: #e0e0e0;
+  --disabled-ink: var(--light-muted);
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --measure: 72rem;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-text="large"] { font-size: 112.5%; }
+:root[data-text="larger"] { font-size: 125%; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 6rem; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.125rem/1.55 "Atkinson Hyperlegible", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+h1, h2, h3 {
+  font-family: var(--mono);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -.035em;
+}
+h1 { font-size: clamp(2rem, 4vw, 3.5rem); }
+h2 { font-size: clamp(1.8rem, 3.65vw, 2.85rem); }
+h3 { font-size: clamp(1.12rem, 2vw, 1.35rem); }
+a, button, select {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  min-width: 24px;
+  color: var(--accent);
+  text-underline-offset: .19em;
+}
+button { font: inherit; }
+a:hover { text-decoration-thickness: .16em; }
+:focus-visible {
+  outline: .1875rem solid var(--focus);
+  outline-offset: .1875rem;
+  border-radius: .125rem;
+}
+[hidden] { display: none !important; }
+img { display: block; max-width: 100%; height: auto; }
+svg { flex: none; }
+.wrap {
+  width: min(100%, calc(var(--measure) + 2 * var(--gutter)));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.skip {
+  position: fixed;
+  inset: -10rem auto auto 1rem;
+  z-index: 4;
+  padding: .5rem .85rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+.skip:focus { top: .5rem; }
+.top {
+  position: sticky;
+  inset: 0 0 auto;
+  z-index: 3;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.top .wrap { position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding-block: 8px; }
+@media (min-width: 1024px) {
+  .top { position: fixed; }
+  .top[data-over-hero] {
+    --ink: var(--light-ink);
+    --accent: var(--light-blue);
+    --focus: var(--light-blue);
+    background: transparent;
+    border-color: transparent;
+  }
+}
+.sr-only {
+  position: absolute; inset: 0 auto auto 0; width: 1px; height: 1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.top-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.display-panel {
+  position: absolute; z-index: 1; top: 100%; inset-inline-end: var(--gutter);
+  width: min(100% - 2 * var(--gutter), 23rem); max-height: 65svh; overflow: auto;
+  padding: .9rem 1rem; border: 1px solid var(--rule); border-radius: .4rem;
+  background: var(--paper); color: var(--ink);
+}
+.display-panel label { display: block; margin-bottom: 8px; font-weight: 700; }
+.display-panel select {
+  display: block; width: 100%; font: inherit; padding: .35rem .6rem;
+  color: var(--ink); background: var(--paper); border: 1px solid var(--edge); border-radius: 8px;
+}
+.display-panel select + label { margin-top: 8px; }
+.brand { font: 500 .9375rem/1.4 "Atkinson Hyperlegible", sans-serif; color: var(--ink); }
+.nav-list, .links, .icon-links, .tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1.25rem;
+  padding: 0;
+  list-style-type: "";
+}
+.nav-list a { position: relative; text-decoration: none; font-weight: 700; color: var(--ink); }
+.nav-list a::after {
+  content: "";
+  position: absolute;
+  bottom: .25rem;
+  inset-inline: 0;
+  border-bottom: 2px solid var(--accent);
+  clip-path: inset(0 100% 0 0);
+}
+.nav-list a:hover::after, .nav-list a:focus-visible::after, .nav-list a[aria-current]::after { clip-path: inset(0); }
+.nav-list a[aria-current] { color: var(--accent); }
+@media (max-width: 1023px) {
+  .top .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; }
+  .top nav { grid-column: 1 / -1; grid-row: 2; }
+  .top-controls { grid-column: 3; grid-row: 1; }
+  .top[data-menu-ready] nav { display: none; }
+  .top[data-menu-ready][data-menu-open] nav { display: block; }
+  .top[data-menu-open] .nav-list { display: grid; gap: 8px; border-top: 1px solid var(--rule); padding-top: 8px; }
+  .top[data-menu-open] .nav-list a { width: 100%; }
+}
 
-/* figure: two lanes of evidence */
-.lanes{display:grid;gap:1rem}
-.lane{border:.125rem solid var(--ink);border-radius:.4rem;padding:1rem 1.1rem;background:var(--paper)}
-.lane h4{font-size:1rem;color:var(--muted);font-weight:700}
-.lane ol{display:grid;gap:.5rem;margin-top:.6rem}
-.lane li{padding-left:1.5rem;position:relative}
-.lane li::before{content:"";position:absolute;left:.15rem;top:.45em;width:.55rem;height:.55rem;border-right:.2rem solid var(--signal);border-bottom:.2rem solid var(--signal);transform:rotate(-45deg)}
-.lane b{font-size:1.5rem;line-height:1.1}
-.join{font-weight:700;padding:.2rem 1.1rem;border-left:.25rem solid var(--signal)}
+.hero { position: relative; isolation: isolate; background: var(--paper); color: var(--ink); }
+.hero-photo { height: 62vh; height: 62svh; overflow: clip; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 54% 24%; }
+.hero-copy { padding: 24px var(--gutter) 40px; }
+.hero h1 { font-weight: 500; font-size: 2rem; }
+.hero .lead { margin-block: 8px 16px; font-size: 1.125rem; line-height: 1.45; }
+@media (min-width: 1024px) {
+  .hero {
+    --photo-height: max(124vh, 88.58vw);
+    --copy-top: max(51.6667vh, 36.95vw);
+    --lead-width: 390px;
+    height: 100vh;
+    min-height: 44rem;
+    clip-path: inset(0);
+    color: var(--hero-ink);
+    background: var(--light-paper);
+  }
+  .hero-photo { position: absolute; inset: 0; height: auto; pointer-events: none; }
+  .hero-photo img { height: var(--photo-height); object-position: left top; }
+  .hero-copy { position: absolute; inset: var(--copy-top) auto auto 40px; padding: 0; }
+  .hero h1 { font-size: 3rem; white-space: nowrap; }
+  .hero .lead { width: var(--lead-width); }
+  :root[data-motion="off"] .hero-photo { position: fixed; }
+  .hero-discover { --primary-edge: var(--light-ink); --focus: var(--light-blue); }
+  /* The solid backing keeps the blue focus outline legible over the photo. */
+  :is(.hero-discover, .top[data-over-hero] :is(a, button)):focus-visible {
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--light-paper);
+  }
+}
+@media (min-width: 1360px) {
+  .hero {
+    --photo-height: max(132vh, 94.24vw);
+    --copy-top: max(56.4vh, 40.2778vw);
+    --lead-width: 320px;
+  }
+}
+:is(.primary, .outline-button, .hero-discover, .display-toggle, .menu-toggle, .case-trigger, .case-close, :where(.case-study) summary, .ci-badge) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 9px 16px;
+  border: 1px solid var(--light-ink);
+  border-radius: 10px;
+  background: var(--light-paper);
+  color: var(--light-ink);
+  font: 500 .8125rem/1.4 "Atkinson Hyperlegible", sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+:is(.primary, .hero-discover) {
+  background: var(--light-ink);
+  color: var(--light-paper);
+  border-color: var(--primary-edge);
+}
+.hero-discover { padding: 11px 20px; font-size: .875rem; }
+:is(.outline-button, .display-toggle, .menu-toggle, .case-trigger, .case-close, :where(.case-study) summary, .ci-badge):is(:hover, :focus-visible) {
+  background: var(--secondary-hover);
+}
+:is(.primary, .hero-discover):is(:hover, :focus-visible) { background: var(--primary-hover); }
+:is(button, .primary, .outline-button, .hero-discover, .ci-badge, .icon-link):is(:disabled, [aria-disabled="true"]) {
+  background: var(--disabled-paper);
+  color: var(--disabled-ink);
+  cursor: default;
+}
+.case-study summary::before { content: "▸"; }
+.case-study[open] summary::before { content: "▾"; }
+.band { padding-block: clamp(2.75rem, 5.3vw, 4.65rem); }
+.tinted { background: var(--band); }
+.section-head { display: grid; gap: 8px; margin-bottom: clamp(1.25rem, 3vw, 2rem); }
+.section-head p, .note { color: var(--muted); }
+.about-grid { display: grid; gap: 1.75rem 3.5rem; }
+@media (min-width: 700px) { .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); } }
+.facts { display: grid; gap: 8px; }
+.facts div { display: grid; grid-template-columns: minmax(6.7rem, .55fr) minmax(0, 1fr); gap: .4rem 1rem; }
+.facts dt { font: 600 .85rem/1.5 var(--mono); text-transform: uppercase; color: var(--muted); padding-top: 8px; }
+@media (max-width: 360px) { .facts div { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+.skills-strip { border-top: 1px solid var(--rule); margin-top: 24px; padding-top: 16px; }
+.skills-strip dl { display: grid; gap: 8px; margin-top: 8px; max-width: 85ch; }
+.skills-strip dl div { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: .25rem .85rem; }
+.skills-strip dt { font: 600 .88rem/1.6 var(--mono); color: var(--muted); }
+@media (max-width: 480px) { .skills-strip dl div { grid-template-columns: 1fr; } }
+.bio p { max-width: 59ch; }
+.bio p + p { margin-top: 8px; }
+.bio .links, .icon-links { margin-top: 16px; }
+.icon-links { gap: 8px; }
+.icon-link {
+  width: 2.75rem;
+  justify-content: center;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+}
+.icon-link:hover, .icon-link:focus-visible { background: var(--accent); color: var(--paper); }
 
-/* figure: 32 reports */
-.cells{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:.3rem}
-.cells span{aspect-ratio:1;border:.125rem solid var(--ink);border-radius:.15rem}
-.cells .to{background:var(--signal);border-color:var(--signal)}
-.cells .back{background:repeating-linear-gradient(45deg,var(--ink) 0 .15rem,transparent .15rem .4rem)}
-.key{display:grid;gap:.35rem;margin-top:.8rem;font-size:1rem}
-.key li{display:grid;grid-template-columns:1.1rem 1fr;gap:.55rem;align-items:start}
-.key i{width:1.1rem;height:1.1rem;margin-top:.2rem;border:.125rem solid var(--ink);border-radius:.15rem}
-.key .to{background:var(--signal);border-color:var(--signal)}
-.key .back{background:repeating-linear-gradient(45deg,var(--ink) 0 .15rem,transparent .15rem .4rem)}
+.timeline {
+  display: grid;
+  gap: 16px;
+  max-width: 61rem;
+  border-inline-start: 1px solid var(--rule);
+  margin-inline-start: .4rem;
+  padding-inline-start: clamp(1rem, 3.5vw, 2.5rem);
+  list-style-type: "";
+}
+.timeline-card, .research-card {
+  position: relative;
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+  padding: 1.1rem clamp(1rem, 3vw, 1.5rem);
+  background: var(--paper);
+}
+.timeline-card::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(-1 * clamp(1rem, 3.5vw, 2.5rem) - .36rem);
+  top: 1.48rem;
+  width: .65rem;
+  height: .65rem;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--band);
+}
+.timeline-card.is-revealed::before { background: var(--accent); }
+.dates { color: var(--muted); font-size: 1rem; }
+.timeline-card h3 { margin-block: .18rem .22rem; }
+.role-details { margin-top: 8px; padding-inline-start: 1.2em; max-width: 65ch; }
 
-/* figure: terminal output */
-.term{background:var(--tint);border:.0625rem solid var(--line);border-radius:.4rem;padding:1rem 1.1rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.875rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-.band.tinted .term{background:var(--paper)}
-.term .c{color:var(--muted)}
-.term b{font-weight:700}
+.projects-grid, .research-grid { display: grid; gap: 16px; }
+@media (min-width: 42rem) {
+  .projects-grid, .research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 68rem) { .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.project {
+  --ink: var(--card-ink);
+  --muted: var(--card-muted);
+  --accent: var(--dark-blue);
+  --focus: var(--accent);
+  --paper: var(--card-paper);
+  --card-line: var(--card-edge);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(16px, 2vw, 24px);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--card-line);
+  border-radius: 8px;
+}
+.project:hover, .project:focus-within {
+  --ink: var(--light-ink);
+  --muted: var(--light-muted);
+  --accent: var(--light-blue);
+  --paper: var(--light-paper);
+  --card-line: var(--inverse-edge);
+}
+.project h3 { color: var(--ink); }
+.project p { font-size: 1.02rem; }
+.project .limits { color: var(--muted); font-size: .96rem; }
+.tags {
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--ink);
+  font-size: .84rem;
+}
+.tags li { border: 1px solid var(--card-line); border-radius: 8px; padding: .08rem .55rem; }
+.project-links { gap: .15rem .85rem; justify-content: space-between; align-items: end; font-size: 1rem; }
+.project-links a { max-width: 100%; }
+.project-link { gap: 8px; font-weight: 700; }
+.project-link::after { content: ""; position: absolute; inset: 0; border-radius: .45rem; }
+.code-link { position: relative; z-index: 1; padding-inline: 8px; }
+.note { margin-top: 16px; font-size: 1rem; }
+.case-study, .case-trigger { position: relative; z-index: 1; align-self: start; }
+.research-card .case-study, .research-card .case-trigger { margin-top: 8px; }
+.case-dialog {
+  --paper: var(--page-paper);
+  --ink: var(--page-ink);
+  --muted: var(--page-muted);
+  --accent: var(--page-accent);
+  --focus: var(--accent);
+  width: min(calc(100% - 1.5rem), 43rem);
+  max-height: calc(100% - 1.5rem); padding: clamp(.9rem, 4vw, 1.65rem);
+  color: var(--ink); background: var(--paper);
+  border: 1px solid var(--edge); border-radius: 10px;
+}
+.case-dialog::backdrop { background: transparent; }
+.case-casehead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.case-body h4 { margin: 0; font: 600 1.12rem/1.25 var(--mono); }
+.case-body dl { display: grid; gap: 8px; margin-top: 8px; }
+.case-body dt { font-weight: 700; }
+.case-body dd { font-size: 1rem; }
+.case-body .links { margin-top: 16px; }
+.case-body a { min-height: 1.5rem; }
+.case-body .links a { display: inline-flex; }
+.project:has(.case-dialog[open]) { transform: none; }
+.ci-status { margin-top: 8px; }
+.research-card p { margin-top: 8px; max-width: 60ch; }
 
-/* research pair and project grid */
-.pair{display:grid;gap:2.5rem 3.5rem;margin-top:2.25rem}
-@media (min-width:52rem){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.pair h3,.grid h3{font-size:1.35rem;line-height:1.22;text-wrap:balance}
-.body{margin-top:.8rem;max-width:var(--measure)}
-.grid{display:grid;gap:0 3.5rem;margin-top:2.25rem}
-@media (min-width:52rem){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.grid>li{padding-block:1.6rem;border-top:.0625rem solid var(--line)}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
-.tags li{font-size:.95rem;color:var(--muted);border:.0625rem solid var(--line);border-radius:.25rem;padding:.05rem .5rem}
-.note{color:var(--muted);font-size:1rem;max-width:var(--measure);margin-top:1.6rem}
+.activity-list, .activity-copy p { margin-top: 8px; }
+.award-list { display: grid; gap: 8px; padding: 0; list-style-type: ""; }
+.award-list li { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; max-width: 65ch; background: var(--paper); border: 1px solid var(--rule); border-radius: .4rem; padding: .75rem .9rem; }
+.award-art { width: 2.8rem; aspect-ratio: 1; display: grid; place-items: center; background: var(--band); color: var(--accent); border-radius: .25rem; }
+.award-art img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.evidence-link { position: relative; z-index: 1; min-height: 1.55rem; display: inline-flex; max-width: 100%; }
+.project .evidence-link { font-weight: 700; }
+.tags .evidence-link { font-size: .84rem; }
+.papers-list { padding: 0; list-style-type: ""; }
+.activity {
+  display: grid;
+  align-items: center;
+  max-width: 62rem;
+  gap: .85rem 2rem;
+  padding-block: 16px;
+}
+.activity + .activity { border-top: 1px solid var(--rule); }
+.activity p { font-size: clamp(1.1rem, 2.35vw, 1.35rem); }
+.activity-art {
+  display: grid;
+  place-items: center;
+  width: min(100%, 10rem);
+  aspect-ratio: 1;
+  color: var(--accent);
+  background: var(--band);
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+}
+.activity-art img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.activity-art svg { width: 2rem; height: 2rem; }
+@media (min-width: 700px) {
+  .activity { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); }
+  .activity:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 12rem); }
+  .activity:nth-child(even) .activity-art { grid-column: 2; grid-row: 1; justify-self: end; }
+  .activity:nth-child(even) .activity-copy { grid-column: 1; grid-row: 1; }
+}
+.papers-list { display: grid; gap: 8px; max-width: 66ch; }
+.papers-list li { border-inline-start: 2px solid var(--rule); padding-inline-start: .85rem; }
+.contact .links { gap: 8px; align-content: start; align-self: start; }
+.contact-layout:has(form) { display: grid; gap: 1.25rem 2.2rem; }
+@media (min-width: 800px) {
+  .contact-layout:has(form) { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+}
+.contact-form { display: grid; max-width: 38rem; gap: 8px; }
+.contact-form label { display: block; font-weight: 700; }
+.contact-form input, .contact-form textarea {
+  display: block; min-height: 2.75rem; width: 100%; max-width: 100%; padding: .4rem .6rem; font: inherit;
+  color: var(--ink); background: var(--paper); border: 1px solid var(--edge); border-radius: 8px;
+}
+.contact-form textarea { resize: vertical; }
+.contact-form button { justify-self: start; cursor: pointer; }
+.contact-form [aria-invalid=true] { border: 2px solid var(--accent); }
+.field-error, .form-feedback, .form-privacy { color: var(--muted); font-size: .95rem; }
+.field-error, .form-feedback { font-weight: 700; }
+.field-error svg { width: 16px; height: 16px; vertical-align: -.15em; margin-inline-end: 8px; }
+.form-feedback:empty { margin: 0; }
 
-/* papers */
-.papers{display:grid;gap:2rem;margin-top:2.25rem}
-.papers h3{font-size:1.35rem;line-height:1.22;max-width:36ch}
+.checked {
+  background: var(--paper);
+  color: var(--ink);
+  padding-block: 1.55rem 2rem;
+  font-size: 1rem;
+}
+.checked .icon-links { margin: 0 0 1rem; }
+.checked summary { cursor: pointer; min-height: 2.75rem; padding-block: 8px; }
+.checked summary b { margin-inline-end: .35rem; }
+.checked details ul { display: grid; gap: 8px; padding: 8px 0; list-style-type: ""; }
+.checked details li { display: grid; grid-template-columns: 1.15rem 1fr; align-items: start; gap: 8px; }
+.checked details svg { width: 1.05rem; height: 1.05rem; margin-top: 8px; color: var(--accent); }
+.checked .how { color: var(--muted); padding-top: 8px; max-width: 75ch; }
 
-/* background */
-.cols{display:grid;gap:2.5rem 3.5rem;margin-top:2.25rem}
-@media (min-width:62rem){.cols{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
-.facts{display:grid;gap:1.15rem}
-.facts>div{display:grid;gap:.1rem 1.5rem}
-@media (min-width:40rem){.facts>div{grid-template-columns:10.5rem minmax(0,1fr)}}
-.facts dt{color:var(--muted);font-size:1rem;padding-top:.12rem}
-.sub{font-size:1.25rem;font-weight:700;margin:2.2rem 0 1rem}
-.sub:first-child{margin-top:0}
-.plain{display:grid;gap:.6rem;max-width:var(--measure)}
-.plain li{padding-left:1.1rem;position:relative}
-.plain li::before{content:"";position:absolute;left:0;top:.62em;width:.45rem;height:.45rem;background:var(--signal);border-radius:50%}
-
-/* contact + footer */
-.contact p{max-width:var(--measure);margin-top:1rem}
-.contact .links a{font-size:1.25rem}
-footer{border-top:.0625rem solid var(--line);padding-block:2rem 3rem;color:var(--muted);font-size:1rem}
-footer p{max-width:70ch}
-footer p+p{margin-top:.5rem}
-
-@media (forced-colors:active){.btn,.status,.lane,.cells span,.key i{border-color:CanvasText}.cells .to,.key .to{background:Highlight}.checked summary b{background:Canvas;color:CanvasText;border:.0625rem solid CanvasText}.plain li::before{background:CanvasText}}
-@media print{.top nav,.skip,.checked,.actions{display:none}.band{padding-block:1.2rem}body{font-size:11pt}a{text-decoration:none}}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="on"]) { scroll-behavior: smooth; }
+}
+:root[data-motion="off"] { scroll-behavior: smooth; }
+:root[data-motion="off"] {
+  :is(.primary, .outline-button, .hero-discover, .display-toggle, .menu-toggle, .case-trigger, .case-close, :where(.case-study) summary, .ci-badge, .icon-link) {
+    transition: background-color .3s, transform .3s;
+  }
+  :is(.primary, .outline-button, .hero-discover, .display-toggle, .menu-toggle, .case-trigger, .case-close, :where(.case-study) summary, .ci-badge, .icon-link):is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"]) { transform: translateY(-2px); }
+  .project { transition: transform .3s; }
+  .timeline-card::before { transition: background-color .3s; }
+  .nav-list a::after { transition: clip-path .3s; }
+  .project:hover, .project:focus-within { transform: translateY(-5px); }
+  .hero-copy > * { animation: hero-arrive .8s both; }
+  .hero-copy > h1 { animation-delay: .4s; }
+  .hero-copy > .lead { animation-delay: .6s; }
+  .hero-copy > .hero-discover { animation-delay: 1s; }
+  .is-revealed { animation: reveal .4s both; animation-delay: var(--delay, 0ms); }
+  .projects-grid > :nth-child(2n) { --delay: 40ms; }
+  .projects-grid > :nth-child(3n) { --delay: 80ms; }
+}
+@keyframes hero-arrive {
+  from { opacity: 0; translate: 0 28px; }
+  to { opacity: 1; translate: none; }
+}
+@keyframes reveal {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: none; }
+}
+@media (forced-colors: active) {
+  .nav-list a::after { border-color: LinkText; }
+  .hero-discover { border: 2px solid ButtonText; }
+  .timeline-card::before { border-color: Highlight; }
+}
+@media print {
+  .top, .skip, .checked { display: none; }
+  .hero, .band { padding-block: 16px; }
+  .hero { height: auto; min-height: 0; color: var(--ink); }
+  .hero-photo { display: none; }
+  .hero-copy { position: static; }
+  body { font-size: 11pt; }
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top">Anirudh Yadav Boosa</a>
-    <nav aria-label="Sections">
-      <ul>
-        <li><a href="#work">Featured work</a></li>
-        <li><a href="#research">Research</a></li>
+    <span class="brand">Anirudh Yadav Boosa</span>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-navigation" hidden><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /> </svg> Menu</button>
+    <nav id="section-navigation" aria-label="Sections">
+      <ul class="nav-list">
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#papers">Papers</a></li>
-        <li><a href="#background">Background</a></li>
+        <li><a href="#timeline">Experience</a></li>
+        <li><a href="#activities">Activities</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+    <div class="top-controls">
+      <button class="display-toggle" type="button" aria-controls="display-panel" aria-expanded="false" hidden>Display</button>
+      <div class="display-panel" id="display-panel" role="group" aria-label="Display preferences" hidden>
+        <label for="pref-theme">Theme</label>
+        <select id="pref-theme" data-pref="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+        <label for="pref-text">Text size</label>
+        <select id="pref-text" data-pref="text"><option value="default">Default</option><option value="large">Large</option><option value="larger">Larger</option></select>
+        <label for="pref-motion">Reduce motion</label>
+        <select id="pref-motion" data-pref="motion"><option value="on">On</option><option value="off">Off</option></select>
+      </div>
+      <p id="display-status" class="sr-only" role="status" aria-live="polite"></p>
+    </div>
   </div>
 </header>
 
-<main id="main">
-  <section class="hero" id="top" aria-labelledby="name">
+<main id="main" tabindex="-1">
+
+  <section class="hero" aria-labelledby="greeting">
+    <div class="hero-photo">
+      <img src="https://template.invalid/PHOTO_WIDE" width="1440" height="1028" alt="Anirudh Yadav Boosa" fetchpriority="high">
+    </div>
+    <div class="hero-copy">
+      <h1 id="greeting">{{HERO_GREETING}}</h1>
+      <p class="lead">{{HERO_SENTENCE}}</p>
+      <a class="hero-discover" href="#about">Discover more</a>
+    </div>
+  </section>
+
+  <section class="band" id="about" aria-labelledby="about-heading">
     <div class="wrap">
-      <div>
-        <h1 id="name">Anirudh Yadav Boosa</h1>
-        <p class="lead">I study where mobile apps fail people who use a screen reader, and how AI judges those failures.</p>
-        <p class="now">Computer Science senior at the University of North Texas, graduating in May 2027. I am applying to PhD programs for Fall 2027 and to research internships for summer 2027.</p>
-        <ul class="actions">
-          <li><a class="btn primary" href="{{RESUME_HREF}}">Resume (PDF, 1 page)</a></li>
-          <li><a class="btn" href="{{CV_HREF}}">CV (PDF, 2 pages)</a></li>
-          <li><a class="btn" href="https://github.com/anirudh763">GitHub</a></li>
-          <li><a class="btn" href="https://www.linkedin.com/in/anirudhyadavboosa">LinkedIn</a></li>
-        </ul>
+      <header class="section-head" data-reveal>
+        <h2 id="about-heading">About</h2>
+      </header>
+      <div class="about-grid">
+        <div>
+          <dl class="facts">
+            <div><dt>Name</dt><dd>Anirudh Yadav Boosa</dd></div>
+            <div><dt>School</dt><dd>University of North Texas</dd></div>
+            <div><dt>Graduating</dt><dd>May 2027</dd></div>
+            <div><dt>Based in</dt><dd>UNT’s Denton campus</dd></div>
+            <div><dt>Focus</dt><dd>Systems software and accessibility tools</dd></div>
+          </dl>
+          <ul class="icon-links">
+          <li><a class="icon-link" href="https://template.invalid/GITHUB_HREF" aria-label="GitHub"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /> </svg></a></li>
+          <li><a class="icon-link" href="https://template.invalid/LINKEDIN_HREF" aria-label="LinkedIn"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /> <rect width="4" height="12" x="2" y="9" /> <circle cx="4" cy="4" r="2" /> </svg></a></li>
+            <li><a href="mailto:TEMPLATE_EMAIL@example.invalid">{{EMAIL}}</a></li>
+          </ul>
+        </div>
+        <div class="bio">
+          <p>{{HERO_SENTENCE}} {{HERO_SUBLINE}}</p>
+          <p>I co-authored a study of Android apps for blind and visually impaired users, comparing automated accessibility evaluations with Google Play Store reviews. The manuscript is under review.</p>
+          <div class="links">
+            <a class="outline-button" href="https://template.invalid/RESUME_HREF">Résumé</a>
+            <a class="outline-button" href="https://template.invalid/CV_HREF">CV</a>
+            <a href="#research">Research</a>
+          </div>
+        </div>
       </div>
-      <div class="counts">
-        <h2>From a manuscript under review, written with the DiscoverABILITY Lab</h2>
+      <div class="skills-strip">
+        <h3>Skills</h3>
         <dl>
-          <div><dt>Android apps built for blind and visually impaired users, evaluated</dt><dd>26</dd></div>
-          <div><dt>Google Play reviews of those apps, analyzed</dt><dd>8,286</dd></div>
-          <div><dt>accessibility violations, sorted into 12 kinds</dt><dd>1,810</dd></div>
+        <div><dt>Languages</dt><dd>Python, C, C++, JavaScript, SQL, Java, Bash, x86 Assembly, HTML/CSS, LaTeX</dd></div>
+        <div><dt>Data &amp; ML</dt><dd>Pandas, NumPy, scikit-learn, NLTK, Matplotlib, ETL, SQLite, PostgreSQL, DuckDB</dd></div>
+        <div><dt>Accessibility</dt><dd>Google Accessibility Scanner, TalkBack, WCAG, axe-core, usability evaluation</dd></div>
+        <div><dt>Systems</dt><dd>Linux/Unix, Git/GitHub/GitLab, GitHub Actions (CI/CD), Docker, CMake, OpenSSL, WebAssembly, FastAPI, Playwright, libFuzzer, Slurm/HPC, ArduPilot, PX4, MAVLink</dd></div>
+        <div><dt>Research</dt><dd>Empirical study design, qualitative and quantitative review mining, scientific writing</dd></div>
         </dl>
       </div>
     </div>
   </section>
 
-  <div class="checked">
+  <section class="band tinted" id="education" aria-labelledby="education-heading">
     <div class="wrap">
-      <details>
-        <summary><b>This page, checked</b> {{AUDIT_SUMMARY}}</summary>
-        <ul>
-{{AUDIT_ITEMS}}
-        </ul>
-        <p class="how">{{AUDIT_HOW}}</p>
-      </details>
+      <header class="section-head" data-reveal>
+        <h2 id="education-heading">Education</h2>
+      </header>
+      <ol class="timeline">
+        <li class="timeline-card" data-reveal>
+          <p class="dates">Expected <time datetime="2027-05">May 2027</time></p>
+          <h3>University of North Texas (UNT)</h3>
+          <p>B.S. in Computer Science</p>
+        </li>
+        <li class="timeline-card" data-reveal>
+          <p class="dates"><time datetime="2023-01">Jan 2023</time> to <time datetime="2024-12">Dec 2024</time></p>
+          <h3>State University of New York at Buffalo</h3>
+          <p>Computer Science coursework; transferred to UNT.</p>
+        </li>
+      </ol>
     </div>
-  </div>
+  </section>
 
-  <section class="band" id="work" aria-labelledby="work-h">
+  <section class="band" id="timeline" aria-labelledby="timeline-heading" tabindex="-1">
     <div class="wrap">
-      <h2 class="sec" id="work-h">Featured work</h2>
-      <p class="sec-note">Three pieces of work. Each one says what I asked, what I did, and what it does not show.</p>
+      <header class="section-head" data-reveal>
+        <h2 id="timeline-heading">Experience</h2>
+      </header>
+      <ol class="timeline">
+        <li class="timeline-card" data-reveal>
+          <p class="dates"><time datetime="2026-08">Aug 2026</time> to present</p>
+          <h3>Senior Thesis Researcher · CSCE 4999</h3>
+          <p>UNT Department of Computer Science and Engineering. Dr. Kirill Morozov advises my thesis.</p>
+          <ul class="role-details">
+            <li>Conducting solo-authored research on control-aware attacks and defenses for autonomous drones.</li>
+            <li>Developing AI/ML command validation and anomaly detection in ArduPilot to identify malicious MAVLink command sequences.</li>
+            <li>Built a PX4 software-in-the-loop environment with Gazebo Classic and compared live controller output with recorded ULog telemetry.</li>
+          </ul>
+        </li>
+        <li class="timeline-card" data-reveal>
+          <p class="dates"><time datetime="2025-05">May 2025</time> to present</p>
+          <h3>Undergraduate Research Assistant, DiscoverABILITY Lab</h3>
+          <p>UNT Department of Computer Science and Engineering. Dr. Stephanie Ludi leads the lab.</p>
+          <ul class="role-details">
+            <li>Co-authored a study of 26 Android apps for blind and visually impaired users, analyzing 8,286 Google Play Store reviews.</li>
+            <li>Used Google Accessibility Scanner on onboarding, interactive, and feedback screens and categorized 1,810 violations across 12 dimensions.</li>
+            <li>Built Python pipelines with Pandas, scikit-learn, and NLTK to classify reviews into multiple accessibility failure categories.</li>
+          </ul>
+        </li>
+        <li class="timeline-card" data-reveal>
+          <p class="dates"><time datetime="2025-06">Jun</time> to <time datetime="2025-07">Jul 2025</time></p>
+          <h3>UR2PhD Research Scholar</h3>
+          <p>Computing Research Association (CRA) and UNT. Dr. Stephanie Ludi mentored me.</p>
+          <ul class="role-details">
+            <li>Completed a funded accessible mobile systems project with faculty and PhD student mentors, plus training in research methods, scientific writing, and research ethics.</li>
+          </ul>
+        </li>
+        <li class="timeline-card" data-reveal>
+          <p class="dates"><time datetime="2025-05">May 2025</time> to present</p>
+          <h3>Front Desk Assistant</h3>
+          <p>UNT Housing and Residence Life. I work in Area 3, which covers four residence halls.</p>
+          <ul class="role-details">
+            <li>Manage front desk operations, resident check-ins, access verification, and shift logs.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-      <article class="study" aria-labelledby="s1">
-        <header class="sh">
-          <h3 id="s1">How accessible are Android apps built for blind users?</h3>
-          <p class="meta">DiscoverABILITY Lab, University of North Texas, May 2025 to January 2026. With Dr. Stephanie Ludi (principal investigator), Dr. Rana Ghoneim and Dr. Wajdi Aljedaani.</p>
-          <p class="status">Manuscript under review</p>
-        </header>
-        <div>
-          <dl class="qmrl">
-            <div><dt>Question</dt><dd>Apps made for blind and visually impaired people should be the most accessible apps there are. Are they?</dd></div>
-            <div><dt>Method</dt><dd>We looked at 26 such apps in two ways: an automated scan of their screens, and what people wrote about them in 8,286 Google Play reviews.</dd></div>
-            <div><dt>My part</dt><dd>I ran Google Accessibility Scanner on the onboarding, interactive and feedback screens and sorted 1,810 violations into 12 kinds, such as touch target size, contrast and focus order. I built the Python pipelines that classify the reviews, and helped relate what the scanner flags to what reviewers describe.</dd></div>
-            <div><dt>Limits</dt><dd>The manuscript is under review at <i>Universal Access in the Information Society</i>, so the findings are not published yet. Reviews are public Google Play reviews; we cannot confirm who wrote them.</dd></div>
-          </dl>
-        </div>
-        <figure class="fig">
-          <div class="lanes">
-            <div class="lane">
-              <h4>Evidence 1: what a scanner finds</h4>
-              <ol>
-                <li><b>26</b> Android apps</li>
-                <li>Google Accessibility Scanner on three kinds of screen</li>
-                <li><b>1,810</b> violations in 12 kinds</li>
-              </ol>
-            </div>
-            <div class="lane">
-              <h4>Evidence 2: what people report</h4>
-              <ol>
-                <li>the same 26 apps</li>
-                <li><b>8,286</b> Google Play reviews</li>
-                <li>each review classified by the kind of accessibility failure it describes</li>
-              </ol>
-            </div>
-            <p class="join">Then the two are compared: does the scanner flag what reviewers complain about?</p>
+  <section class="band tinted" id="projects" aria-labelledby="projects-heading" tabindex="-1">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <h2 id="projects-heading">Projects</h2>
+        <p>I link every number to the file that produced it.</p>
+      </header>
+      <div class="projects-grid">
+        <article class="project" data-reveal>
+          <h3>HashWing</h3>
+          <p>I built a tool to seal and verify drone flight logs and case files on your device, with signed receipts designed to be held by a second party.</p>
+          <p>Median sealing speed of <a class="evidence-link" href="https://github.com/anirudh763/flightseal/blob/09d67669bde56e26cb6692ac2dec89e4d1d8144b/docs/bench/2026-11-28-linux-ci-80ab5ff/summary.md#L6">363,732 records/s</a> on a GitHub-hosted Linux runner.</p>
+          <p class="limits"><strong>Limits.</strong> No field validation or proof of power-loss durability.</p>
+          <ul class="tags"><li><a class="evidence-link" href="https://github.com/anirudh763/flightseal/blob/09d67669bde56e26cb6692ac2dec89e4d1d8144b/CMakeLists.txt#L5-L6">C++17</a></li><li>OpenSSL</li><li>WebAssembly</li></ul>
+          <div class="links project-links">
+            <a class="project-link" href="https://template.invalid/HASHWING_LIVE" aria-label="HashWing live demo">Live demo <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            <a class="code-link" href="https://github.com/anirudh763/flightseal" aria-label="Source code for HashWing">Source code</a>
           </div>
-          <figcaption>How the study is built: two kinds of evidence about the same 26 apps.</figcaption>
-        </figure>
-      </article>
-
-      <article class="study" aria-labelledby="s2">
-        <header class="sh">
-          <h3 id="s2">Do reproduction steps change how an AI triages an accessibility bug report?</h3>
-          <p class="meta">TalkBack Triage Pilot, November 2026. An independent follow-up to the lab study, which I proposed to Dr. Wajdi Aljedaani.</p>
-          <p class="status">Exploratory: one AI run, no human labels yet</p>
-        </header>
-        <div>
-          <dl class="qmrl">
-            <div><dt>Question</dt><dd>When a bug report includes the steps to reproduce a problem with TalkBack, Android&rsquo;s screen reader, does a large language model judge the report differently?</dd></div>
-            <div><dt>Method</dt><dd>I built a web app around 75 real accessibility issues from two open-source Android apps. For each of the 32 reports that have TalkBack steps, it makes a copy with only those steps removed, and asks the model the same two questions about both versions.</dd></div>
-            <div><dt>Result</dt><dd>Removing the steps changed the model&rsquo;s answer to &ldquo;needs more evidence&rdquo; on 12 reports, and the other way on 1 (exact McNemar test, p = 0.003).</dd></div>
-            <div><dt>Limits</dt><dd>This shows the model&rsquo;s answer depends on those lines. It does not show the answer is right. That needs people to label the same reports, which the app is built for and which has not happened yet. The app&rsquo;s code was written with AI assistance, as the README states.</dd></div>
-          </dl>
-          <ul class="links">
-            <li><a href="https://anirudh763.github.io/talkback-triage-pilot/">Open the live app</a></li>
-            <li><a href="https://github.com/anirudh763/talkback-triage-pilot">Pilot code and data on GitHub</a></li>
-            <li><a href="https://github.com/anirudh763/talkback-triage-pilot/blob/main/LABELING.md">Labeling protocol</a></li>
-          </ul>
-        </div>
-        <figure class="fig">
-          <div class="cells" aria-hidden="true">{{CELLS}}</div>
-          <ul class="key">
-            <li><i class="to"></i><span>12 reports: the answer changed to &ldquo;needs more evidence&rdquo; once the steps were removed</span></li>
-            <li><i class="back"></i><span>1 report: the answer changed the other way</span></li>
-            <li><i></i><span>19 reports: this answer did not change</span></li>
-          </ul>
-          <figcaption>The 32 reports that have TalkBack steps, one square each, by the model&rsquo;s answer on whether the report has enough evidence. One AI run.</figcaption>
-        </figure>
-        <figure class="wide">
-{{TALKBACK_SHOT}}
-          <figcaption>The results screen of the live app, where these numbers come from. In the app, the model is Claude.</figcaption>
-        </figure>
-      </article>
-
-      <article class="study" aria-labelledby="s3">
-        <header class="sh">
-          <h3 id="s3">Can a drone&rsquo;s flight log prove that nobody changed it?</h3>
-          <p class="meta">flightseal, November 2026. C++17 with OpenSSL (SHA-256 and Ed25519).</p>
-          <p class="status">Open source, built with AI assistance</p>
-        </header>
-        <div>
-          <dl class="qmrl">
-            <div><dt>Question</dt><dd>After a crash, the flight log is evidence. Can the log itself show whether someone edited it, even if that person holds the file and can rewrite all of it?</dd></div>
-            <div><dt>Method</dt><dd>Each record carries a checksum and joins a SHA-256 hash chain. Every few thousand records, a signed receipt goes to someone else, such as an investigator or an insurer.</dd></div>
-            <div><dt>Result</dt><dd>On a public PX4 flight log of 64,542 records, the tool catches a single edited altitude reading, a full rewrite of the chain, and a log with its last 2,000 records deleted.</dd></div>
-            <div><dt>Limits</dt><dd>A demonstration on one public log, not a system that flies. The code was written with AI assistance, as the README states.</dd></div>
-          </dl>
-          <ul class="links">
-            <li><a href="https://github.com/anirudh763/flightseal">flightseal on GitHub</a></li>
-          </ul>
-        </div>
-        <figure class="fig">
-<pre class="term"><span class="c"># The holder edits one reading,
-# then recomputes every link after it.</span>
-$ fseal verify rewritten.fseal
-<b>RESULT: INTACT</b>
-<span class="c"># The hash chain alone cannot tell.</span>
-
-$ fseal verify rewritten.fseal \
-    --receipts flight.receipts \
-    --pubkey eed39ebf…681397
-  receipt 7 (count 35000):
-  log does not match the receipt
-  (it was rewritten after the receipt was issued)
-<b>RESULT: TAMPERED</b></pre>
-          <figcaption>Output of the demo script in the repository, with paths and the key shortened and long lines split. The receipt held by someone else is what catches a full rewrite.</figcaption>
-        </figure>
-      </article>
+          <details class="case-study">
+            <summary aria-label="Details for HashWing">Details</summary>
+            <div class="case-body">
+              <div class="case-casehead">
+                <h4 id="case-hashwing">HashWing</h4>
+                <button class="case-close" type="button" hidden>Close</button>
+              </div>
+              <dl>
+                <div><dt>Question</dt><dd>After a crash, the flight log is evidence. Can the log itself show whether someone edited it, even if that person holds the file and can rewrite all of it?</dd></div>
+                <div><dt>What I did</dt><dd>Each record carries a checksum and joins a <a class="evidence-link" href="https://github.com/anirudh763/flightseal/blob/09d67669bde56e26cb6692ac2dec89e4d1d8144b/handbook/ARCHITECTURE.md#L47">SHA-256</a> hash chain. Signed receipts are designed to be held by a second party, such as an investigator or an insurer.</dd></div>
+                <div><dt>Result</dt><dd>On a public PX4 flight log of <a class="evidence-link" href="https://github.com/anirudh763/flightseal/blob/09d67669bde56e26cb6692ac2dec89e4d1d8144b/docs/bench/2026-11-28-linux-ci-80ab5ff/summary.md#L5-L7">64,542 records</a>, the tool catches a single edited altitude reading, a full rewrite of the chain, and a log with its last <a class="evidence-link" href="https://github.com/anirudh763/flightseal/blob/09d67669bde56e26cb6692ac2dec89e4d1d8144b/tools/demo.sh#L36-L37">2,000 records</a> deleted.</dd></div>
+                <div><dt>Limits</dt><dd>A demonstration on one public log, not a system that flies. The code was written with AI assistance, as the README states.</dd></div>
+              </dl>
+              <div class="links"><a href="https://template.invalid/HASHWING_LIVE">Live demo</a><a href="https://github.com/anirudh763/flightseal">Source code</a></div>
+            </div>
+          </details>
+        </article>
+        <article class="project" data-reveal>
+          <h3>CueReport</h3>
+          <p>I built a browser tool that flags missing reproduction details in Android accessibility reports.</p>
+          <p>Removing TalkBack steps moved <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L9-L12">12 of 32</a> reports toward “needs more evidence” and <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L9-L12">1</a> the other way (exact McNemar <i>p</i> = <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/README.md#L66">0.0034</a>).</p>
+          <p class="limits"><strong>Limits.</strong> Single model run with no human labels.</p>
+          <ul class="tags"><li>JavaScript</li><li>Node.js</li><li>GitHub Actions</li></ul>
+          <div class="links project-links">
+            <a class="project-link" href="https://template.invalid/CUEREPORT_LIVE" aria-label="CueReport live demo">Live demo <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            <a class="code-link" href="https://github.com/anirudh763/talkback-triage-pilot" aria-label="Source code for CueReport">Source code</a>
+          </div>
+          <details class="case-study">
+            <summary aria-label="Details for CueReport">Details</summary>
+            <div class="case-body">
+              <div class="case-casehead">
+                <h4 id="case-cuereport">CueReport</h4>
+                <button class="case-close" type="button" hidden>Close</button>
+              </div>
+              <dl>
+                <div><dt>Question</dt><dd>When a bug report includes the steps to reproduce a problem with TalkBack, Android&rsquo;s screen reader, does a large language model judge the report differently?</dd></div>
+                <div><dt>What I did</dt><dd>I built a web app around <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/handbook/REFERENCE.md#L168">75 real accessibility issues</a> from open-source Android apps. For each of the <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L7">32 reports</a> that have TalkBack steps, it makes a copy with only those steps removed, and asks the model the same questions about both versions.</dd></div>
+                <div><dt>Result</dt><dd>Removing TalkBack steps moved <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L9-L12">12 of 32</a> reports toward “needs more evidence” and <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L9-L12">1</a> the other way (exact McNemar <i>p</i> = <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/README.md#L66">0.0034</a>).</dd></div>
+                <div><dt>Limits</dt><dd>This shows the model&rsquo;s answer depends on those lines. It does not show the answer is right. That needs people to label the same reports, which the app is built for and which has not happened yet. The app&rsquo;s code was written with AI assistance, as the README states.</dd></div>
+              </dl>
+              <div class="links"><a href="https://template.invalid/CUEREPORT_LIVE">Live demo</a><a href="https://github.com/anirudh763/talkback-triage-pilot">Source code</a></div>
+            </div>
+          </details>
+        </article>
+        <article class="project" data-reveal>
+          <h3>Apple pkl-swift fix</h3>
+          <p>My fix keeps custom TLS certificates when pkl-swift merges HTTP settings from a project file.</p>
+          <p>An Apple maintainer approved and merged the pull request.</p>
+          <p class="limits"><strong>Limits.</strong> The change covers the project settings merge path.</p>
+          <ul class="tags"><li>Swift</li><li>Pkl</li></ul>
+          <div class="links project-links">
+            <a class="project-link" href="https://github.com/apple/pkl-swift/pull/138" aria-label="Apple pkl-swift fix merged pull request">Merged pull request <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            <a class="code-link" href="https://github.com/apple/pkl-swift" aria-label="Source code for Apple pkl-swift fix">Source code</a>
+          </div>
+          <details class="case-study">
+            <summary aria-label="Details for Apple pkl-swift fix">Details</summary>
+            <div class="case-body">
+              <div class="case-casehead">
+                <h4 id="case-pkl-swift">Apple pkl-swift fix</h4>
+                <button class="case-close" type="button" hidden>Close</button>
+              </div>
+              <dl>
+                <div><dt>Question</dt><dd>What happens to custom TLS certificates when pkl-swift merges HTTP settings from a project file?</dd></div>
+                <div><dt>What I did</dt><dd>My fix keeps custom TLS certificates when pkl-swift merges HTTP settings from a project file.</dd></div>
+                <div><dt>Result</dt><dd>An Apple maintainer approved and merged the pull request.</dd></div>
+                <div><dt>Limits</dt><dd>The change covers the project settings merge path.</dd></div>
+              </dl>
+              <div class="links"><a href="https://github.com/apple/pkl-swift/pull/138">Merged pull request</a><a href="https://github.com/apple/pkl-swift">Source code</a></div>
+            </div>
+          </details>
+        </article>
+        <article class="project" data-reveal>
+          <h3>LeaseQ</h3>
+          <p>I built a PostgreSQL job queue that reassigns work when a worker’s lease expires.</p>
+          <p>Local Docker benchmark measured <a class="evidence-link" href="https://github.com/anirudh763/leaseq/blob/a1ae6490dfb0636ba4785b46bcbbcc2bcaec0817/docs/bench/README.md#L7-L12">251.60 committed claims/s</a>, excluding HTTP and job execution.</p>
+          <p class="limits"><strong>Limits.</strong> The public demo simulates workers, and production handlers must tolerate repeat runs.</p>
+          <ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li></ul>
+          <div class="links project-links">
+            <a class="project-link" href="https://template.invalid/LEASEQ_LIVE" aria-label="LeaseQ live demo">Live demo <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            <a class="code-link" href="https://github.com/anirudh763/leaseq" aria-label="Source code for LeaseQ">Source code</a>
+          </div>
+          <details class="case-study">
+            <summary aria-label="Details for LeaseQ">Details</summary>
+            <div class="case-body">
+              <div class="case-casehead">
+                <h4 id="case-leaseq">LeaseQ</h4>
+                <button class="case-close" type="button" hidden>Close</button>
+              </div>
+              <dl>
+                <div><dt>Question</dt><dd>How does a queue recover work when a worker’s lease expires?</dd></div>
+                <div><dt>What I did</dt><dd>I built a PostgreSQL job queue that reassigns work when a worker’s lease expires.</dd></div>
+                <div><dt>Result</dt><dd>Local Docker benchmark measured <a class="evidence-link" href="https://github.com/anirudh763/leaseq/blob/a1ae6490dfb0636ba4785b46bcbbcc2bcaec0817/docs/bench/README.md#L7-L12">251.60 committed claims/s</a>, excluding HTTP and job execution.</dd></div>
+                <div><dt>Limits</dt><dd>The public demo simulates workers, and production handlers must tolerate repeat runs.</dd></div>
+              </dl>
+              <div class="links"><a href="https://template.invalid/LEASEQ_LIVE">Live demo</a><a href="https://github.com/anirudh763/leaseq">Source code</a></div>
+            </div>
+          </details>
+        </article>
+        <article class="project" data-reveal>
+          <h3>Mavframe</h3>
+          <p>I wrote a C parser that finds and checks MAVLink frames in a byte stream. HashWing ships its parser.</p>
+          <p>The streaming, heap-free parser with CRC checks matched pymavlink’s frame order and count for <a class="evidence-link" href="https://github.com/anirudh763/mavframe/blob/83bab8d12108a79c1f09e3e58eb0d7ace2adb544/handbook/bench/2026-11-29-linux-9b7f155.md#L113-L114">163,851 frames</a> in a public ArduPilot capture.</p>
+          <p class="limits"><strong>Limits.</strong> It checks CRCs and leaves message signatures unverified.</p>
+          <ul class="tags"><li><a class="evidence-link" href="https://github.com/anirudh763/mavframe/blob/83bab8d12108a79c1f09e3e58eb0d7ace2adb544/CMakeLists.txt#L4-L5">C99</a></li><li>WebAssembly</li></ul>
+          <div class="links project-links">
+            <a class="project-link" href="https://template.invalid/MAVFRAME_LIVE" aria-label="Mavframe live demo">Live demo <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            <a class="code-link" href="https://github.com/anirudh763/mavframe" aria-label="Source code for Mavframe">Source code</a>
+          </div>
+          <details class="case-study">
+            <summary aria-label="Details for Mavframe">Details</summary>
+            <div class="case-body">
+              <div class="case-casehead">
+                <h4 id="case-mavframe">Mavframe</h4>
+                <button class="case-close" type="button" hidden>Close</button>
+              </div>
+              <dl>
+                <div><dt>Question</dt><dd>How can a reader find and check MAVLink frames in a byte stream?</dd></div>
+                <div><dt>What I did</dt><dd>I wrote a C parser that finds and checks MAVLink frames in a byte stream. HashWing ships its parser.</dd></div>
+                <div><dt>Result</dt><dd>The streaming, heap-free parser with CRC checks matched pymavlink’s frame order and count for <a class="evidence-link" href="https://github.com/anirudh763/mavframe/blob/83bab8d12108a79c1f09e3e58eb0d7ace2adb544/handbook/bench/2026-11-29-linux-9b7f155.md#L113-L114">163,851 frames</a> in a public ArduPilot capture.</dd></div>
+                <div><dt>Limits</dt><dd>It checks CRCs and leaves message signatures unverified.</dd></div>
+              </dl>
+              <div class="links"><a href="https://template.invalid/MAVFRAME_LIVE">Live demo</a><a href="https://github.com/anirudh763/mavframe">Source code</a></div>
+            </div>
+          </details>
+        </article>
+        <article class="project" data-reveal>
+          <h3>Issue Warehouse</h3>
+          <p>I built a searchable, reproducible snapshot of public issues from open-source Android apps.</p>
+          <p><a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">1,187 accessibility-sample issues</a> and <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">1,290 comparison issues</a> from <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">15 Android apps</a>.</p>
+          <p class="limits"><strong>Limits.</strong> Weak labels come from repository labels and keywords.</p>
+          <ul class="tags"><li>Python</li><li>SQLite</li><li>SQL</li></ul>
+          <div class="links project-links">
+            <a class="project-link" href="https://template.invalid/WAREHOUSE_LIVE" aria-label="Issue Warehouse live demo">Live demo <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            <a class="code-link" href="https://github.com/anirudh763/a11y-issue-warehouse" aria-label="Source code for Issue Warehouse">Source code</a>
+          </div>
+          <details class="case-study">
+            <summary aria-label="Details for Issue Warehouse">Details</summary>
+            <div class="case-body">
+              <div class="case-casehead">
+                <h4 id="case-issue-warehouse">Issue Warehouse</h4>
+                <button class="case-close" type="button" hidden>Close</button>
+              </div>
+              <dl>
+                <div><dt>Question</dt><dd>How can I compare accessibility issues across open-source Android apps?</dd></div>
+                <div><dt>What I did</dt><dd><a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">2,643 issues</a> from <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">15 open-source Android apps</a>: <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">1,187 accessibility-sample issues</a> and <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/summary.md#L6-L8">1,290 comparison issues</a> in a tested SQLite warehouse with <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/handbook/BASELINE.md#L9">19 data-quality checks</a>. One check flagged <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/handbook/BASELINE.md#L16">180 results</a> without an exact configured search term.</dd></div>
+                <div><dt>Result</dt><dd>A text classifier, scored with each app held out in turn, reaches <a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/classifier_overall.csv#L1-L5">F1 0.756</a> with the defining keywords hidden (<a class="evidence-link" href="https://github.com/anirudh763/a11y-issue-warehouse/blob/5946e95e83f0a79fbc84bf2b04c0cc5fe2eeff49/results/classifier_overall.csv#L1-L5">95% bootstrap interval 0.736 to 0.776</a>). The README lists what the data can and cannot show.</dd></div>
+                <div><dt>Limits</dt><dd>Weak labels come from repository labels and keywords.</dd></div>
+              </dl>
+              <div class="links"><a href="https://template.invalid/WAREHOUSE_LIVE">Live demo</a><a href="https://github.com/anirudh763/a11y-issue-warehouse">Source code</a></div>
+            </div>
+          </details>
+        </article>
+      </div>
+      <p class="note">I used AI assistance on the five independent projects. Their repositories describe how.</p>
     </div>
   </section>
 
-  <section class="band tinted" id="research" aria-labelledby="research-h">
+  <section class="band" id="research" aria-labelledby="research-heading">
     <div class="wrap">
-      <h2 class="sec" id="research-h">More research</h2>
-      <div class="pair">
-        <article aria-labelledby="r1">
-          <h3 id="r1">An open dataset of accessibility bug reports</h3>
-          <p class="meta">a11y-issue-warehouse, November 2026.</p>
-          <p class="status">Public on GitHub, labels not hand-verified</p>
-          <p class="body">2,643 issues from 15 open-source Android apps: 1,187 accessibility reports and a date-matched comparison sample, in a tested SQLite warehouse with 19 data-quality checks. One check caught 180 search results that were not about accessibility at all.</p>
-          <p class="body">A text classifier, scored on each app after training only on the other 14, reaches F1 0.756 with the defining keywords hidden (95% bootstrap interval 0.736 to 0.776). The README lists what the data can and cannot show.</p>
-          <ul class="tags"><li>Python</li><li>SQL (SQLite)</li><li>scikit-learn</li></ul>
-          <ul class="links"><li><a href="https://github.com/anirudh763/a11y-issue-warehouse">Dataset and code on GitHub</a></li></ul>
+      <header class="section-head" data-reveal>
+        <h2 id="research-heading">Research</h2>
+      </header>
+      <div class="research-grid">
+        <article class="research-card" data-reveal>
+          <h3>DiscoverABILITY Lab study</h3>
+          <p>I helped compare automated accessibility scans of Android apps for blind and low-vision users with what people reported in Google Play reviews. The manuscript is under review.</p>
+          <details class="case-study">
+            <summary aria-label="Details for DiscoverABILITY Lab study">Details</summary>
+            <div class="case-body">
+              <div class="case-casehead">
+                <h4 id="case-lab-study">DiscoverABILITY Lab study</h4>
+                <button class="case-close" type="button" hidden>Close</button>
+              </div>
+              <dl>
+                <div><dt>Question</dt><dd>Apps made for blind and visually impaired people should be the most accessible apps there are. Are they?</dd></div>
+                <div><dt>What I did</dt><dd>We compared automated scans of app screens with what people wrote in Google Play reviews.</dd></div>
+                <div><dt>Result</dt><dd>I ran Google Accessibility Scanner on the onboarding, interactive and feedback screens and categorized violations such as touch target size, contrast and focus order. I built the Python pipelines that classify the reviews, and helped relate what the scanner flags to what reviewers describe.</dd></div>
+                <div><dt>Limits</dt><dd>The manuscript is under review at <i>Universal Access in the Information Society</i>, so the findings are not published yet. Reviews are public Google Play reviews; we cannot confirm who wrote them.</dd></div>
+              </dl>
+            </div>
+          </details>
         </article>
-        <article aria-labelledby="r2">
-          <h3 id="r2">Senior thesis: control-aware attacks and defenses for drones</h3>
-          <p class="meta">University of North Texas, August 2026 to present. Advisor: Dr. Kirill Morozov. Sole author.</p>
-          <p class="status">In progress</p>
-          <p class="body">My thesis is about attacks on drones that run ArduPilot and talk over MAVLink, where the attacker uses the control system itself, and about how to defend against them.</p>
-          <p class="body">I am developing command validation and anomaly detection for MAVLink command sequences that exploit control-level weaknesses.</p>
-          <ul class="tags"><li>ArduPilot</li><li>MAVLink</li></ul>
+        <article class="research-card" data-reveal>
+          <h3>Senior thesis</h3>
+          <p>I’m developing AI/ML command validation and anomaly detection for ArduPilot drones that use MAVLink. Dr. Kirill Morozov advises this solo-authored thesis.</p>
+          <details class="case-study">
+            <summary aria-label="Details for Senior thesis">Details</summary>
+            <div class="case-body">
+              <div class="case-casehead">
+                <h4 id="case-senior-thesis">Senior thesis</h4>
+                <button class="case-close" type="button" hidden>Close</button>
+              </div>
+              <dl>
+                <div><dt>Question</dt><dd>My thesis is about attacks on drones that run ArduPilot and talk over MAVLink, where the attacker uses the control system itself, and about how to defend against them.</dd></div>
+                <div><dt>What I did</dt><dd>I’m developing an AI/ML command validation and anomaly detection framework integrated with ArduPilot.</dd></div>
+                <div><dt>Result</dt><dd>I built a PX4 software-in-the-loop test environment with Gazebo Classic and compared live controller output with recorded ULog telemetry.</dd></div>
+                <div><dt>Limits</dt><dd>The research is in progress.</dd></div>
+              </dl>
+            </div>
+          </details>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="band" id="projects" aria-labelledby="projects-h">
+  <section class="band tinted" id="awards" aria-labelledby="awards-heading">
     <div class="wrap">
-      <h2 class="sec" id="projects-h">Other projects</h2>
-      <p class="sec-note">Smaller projects, newest first.</p>
-      <ul class="grid">
-        <li>
-          <h3>Fix merged into Apple&rsquo;s pkl-swift</h3>
-          <p class="body">pkl-swift is Apple&rsquo;s Swift library for the Pkl configuration language. When settings came from a project file, custom TLS certificates were being dropped, so downloads failed for people behind corporate proxies or private servers. My fix keeps them. An Apple maintainer reviewed, approved and merged it.</p>
-          <ul class="tags"><li>Swift</li><li>Pull request #138</li><li>April 2026</li></ul>
-          <ul class="links"><li><a href="https://github.com/apple/pkl-swift/pull/138">Pull request #138 on GitHub</a></li></ul>
-        </li>
-        <li>
-          <h3>mavframe</h3>
-          <p class="body">A parser for MAVLink v2 drone telemetry, written the way firmware code is written. It uses no heap memory, recovers after corrupted bytes, and is fuzzed and checked against pymavlink.</p>
-          <ul class="tags"><li>C99</li><li>CMake</li><li>libFuzzer</li><li>November 2026</li></ul>
-          <ul class="links"><li><a href="https://github.com/anirudh763/mavframe">mavframe on GitHub</a></li></ul>
-        </li>
-        <li>
-          <h3>leaseq</h3>
-          <p class="body">A job queue that survives crashes. A test kills worker processes at random across 2,000 jobs, and none are lost or completed twice.</p>
-          <ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>November 2026</li></ul>
-          <ul class="links"><li><a href="https://github.com/anirudh763/leaseq">leaseq on GitHub</a></li></ul>
-        </li>
-        <li>
-          <h3>Network IoT Detection</h3>
-          <p class="body">A smart-home security monitor that tells blind and low-vision users about threats through screen-reader output and sound. I am responsible for the non-functional requirements: data protection, access control, uptime and network recovery.</p>
-          <ul class="tags"><li>Senior capstone</li><li>Team of four</li><li>In progress, to May 2027</li></ul>
-        </li>
-        <li>
-          <h3>Vaccine transport to rural areas</h3>
-          <p class="body">A ten-week team research project on how to move vaccines to rural areas, in the Applied Research and Engineering Practice program at UNT Libraries.</p>
-          <ul class="tags"><li>Team research</li><li>Fall 2026</li></ul>
-        </li>
-        <li>
-          <h3>Systems and accessibility research suite</h3>
-          <p class="body">A browser prototype: a drone flight simulator with sensor-fault injection, a plain table view that mirrors the 3D scene for screen-reader users, and contrast functions for WCAG and a simplified APCA.</p>
-          <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>Prototype built with Claude Code</li><li>September 2026</li></ul>
-          <ul class="links"><li><a href="https://github.com/anirudh763/portfolio/tree/main/My_Claude_Code_">Research suite on GitHub</a></li></ul>
-        </li>
-        <li>
-          <h3>The Kitchen Ledger</h3>
-          <p class="body">A weekly meal planner that builds the grocery list and adds up nutrition for the week. Everything stays in the browser, with no account and no server.</p>
-          <ul class="tags"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>July 2026</li></ul>
-          <ul class="links">
-            <li><a href="https://anirudh763.github.io/mealplanner/">Open The Kitchen Ledger</a></li>
-            <li><a href="https://github.com/anirudh763/mealplanner">Kitchen Ledger on GitHub</a></li>
-          </ul>
-        </li>
-        <li>
-          <h3>Amazon home page clone</h3>
-          <p class="body">My first front-end exercise: the Amazon home page rebuilt with plain HTML and CSS.</p>
-          <ul class="tags"><li>HTML</li><li>CSS</li><li>June 2025</li></ul>
-          <ul class="links"><li><a href="https://github.com/anirudh763/Amazon-Clone">Amazon clone on GitHub</a></li></ul>
-        </li>
+      <header class="section-head" data-reveal>
+        <h2 id="awards-heading">Awards</h2>
+      </header>
+      <ul class="award-list">
+        <li><div class="award-art"><!--{{ACTIVITY_UR2PHD_OPEN}}--><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /> </svg><!--{{ACTIVITY_UR2PHD_CLOSE}}--></div><div><strong>CRA UR2PhD Summer Research Award</strong><p>Summer 2025 · $8,000</p></div></li>
+        <li><div><strong>UR2PhD Research Training Course Certificate</strong><p>Jul 2025</p></div></li>
+        <li><div class="award-art"><!--{{ACTIVITY_STARS_OPEN}}--><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /> </svg><!--{{ACTIVITY_STARS_CLOSE}}--></div><div><strong>2026–27 STARS AI Scholars</strong><p>Selected Nov 2026</p></div></li>
       </ul>
-      <p class="note">The code in flightseal, mavframe, leaseq, a11y-issue-warehouse and the TalkBack Triage Pilot was written with AI assistance, and each README says so.</p>
     </div>
   </section>
 
-  <section class="band tinted" id="papers" aria-labelledby="papers-h">
+  <section class="band" id="activities" aria-labelledby="activities-heading" tabindex="-1">
     <div class="wrap">
-      <h2 class="sec" id="papers-h">Papers and posters</h2>
-      <ul class="papers">
-        <li>
-          <h3>Evaluation of Blind and Visual Impaired Android Applications</h3>
-          <p class="meta">R. Ghoneim, W. Aljedaani, A. Y. Boosa and S. Ludi. Journal manuscript, <i>Universal Access in the Information Society</i> (Springer), 2026.</p>
-          <p class="status">Under review</p>
+      <header class="section-head" data-reveal>
+        <h2 id="activities-heading">Activities</h2>
+      </header>
+      <ul class="activity-list">
+        <li class="activity" data-reveal>
+          <div class="activity-art"><!--{{ACTIVITY_ACCESSCOMPUTING_OPEN}}--><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </svg><!--{{ACTIVITY_ACCESSCOMPUTING_CLOSE}}--></div>
+          <div class="activity-copy"><h3>AccessComputing member</h3><p>2026 to present · National alliance for students with disabilities in computing, DO-IT Center, University of Washington.</p></div>
         </li>
-        <li>
-          <h3>What is Accessibility in Computing?</h3>
-          <p class="meta">R. Ghoneim, R. Sharma, A. A. Islam, S. V. Pentyala, A. Y. Boosa and A.-R. Glee. Supervised by Dr. Stephanie Ludi. Made in the CRA UR2PhD program at the University of North Texas in 2025. It was accepted to the Grace Hopper Celebration 2026, which its organizers later canceled.</p>
-          <p class="status">Poster</p>
+        <li class="activity" data-reveal>
+          <div class="activity-art"><!--{{ACTIVITY_BUFFALO_OPEN}}--><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /> </svg><!--{{ACTIVITY_BUFFALO_CLOSE}}--></div>
+          <div class="activity-copy"><h3>Student Leader and Peer Mentor</h3><p>Jan 2024 to Dec 2024 · University at Buffalo. Led student engagement, peer mentoring, and resource navigation for incoming undergraduates.</p></div>
+        </li>
+        <li class="activity" data-reveal>
+          <div class="activity-art"><!--{{ACTIVITY_CAPSTONE_OPEN}}--><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" /> <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" /> <circle cx="12" cy="12" r="2" /> <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" /> <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" /> </svg><!--{{ACTIVITY_CAPSTONE_CLOSE}}--></div>
+          <div class="activity-copy"><h3>Network IoT Detection</h3><p>Senior capstone, team of 4 · Building a smart-home IoT monitor with screen-reader and audio alerts for blind and low-vision users. I’m responsible for data protection, access control, uptime, and network recovery.</p></div>
         </li>
       </ul>
     </div>
   </section>
 
-  <section class="band" id="background" aria-labelledby="background-h">
+  <section class="band" id="papers" aria-labelledby="papers-heading">
     <div class="wrap">
-      <h2 class="sec" id="background-h">Background</h2>
-      <div class="cols">
-        <div>
-          <h3 class="sub">Education</h3>
-          <dl class="facts">
-            <div><dt>Expected May 2027</dt><dd><strong>University of North Texas</strong>, B.S. in Computer Science. Senior thesis advised by Dr. Kirill Morozov.</dd></div>
-            <div><dt>2023 to 2024</dt><dd><strong>University at Buffalo</strong>, Computer Science coursework before I transferred.</dd></div>
-          </dl>
-          <h3 class="sub">Experience</h3>
-          <dl class="facts">
-            <div><dt>May 2025 to Jan 2026</dt><dd><strong>Undergraduate Research Assistant</strong>, DiscoverABILITY Lab, University of North Texas.</dd></div>
-            <div><dt>Summer 2025</dt><dd><strong>UR2PhD Research Scholar</strong>, Computing Research Association. A funded summer of research on accessible mobile systems, with training in research methods, scientific writing and research ethics.</dd></div>
-            <div><dt>May 2025 to present</dt><dd><strong>Front Desk Assistant</strong>, UNT Housing and Residence Life. First point of contact for the residents of four halls.</dd></div>
-            <div><dt>2023 to 2024</dt><dd><strong>Student employee, peer mentor and student leader</strong>, University at Buffalo.</dd></div>
-          </dl>
-        </div>
-        <div>
-          <h3 class="sub">Programs and awards</h3>
-          <ul class="plain">
-            <li>STARS AI Scholars, 2026 to 2027 cohort, for K-12 AI education projects.</li>
-            <li>CRA UR2PhD, with a summer research award, 2025.</li>
-            <li>AccessComputing, a national alliance based at the University of Washington. Member since 2025.</li>
-          </ul>
-          <h3 class="sub">Skills</h3>
-          <ul class="plain">
-            <li>Accessibility evaluation with Google Accessibility Scanner, TalkBack and the WCAG guidelines.</li>
-            <li>Qualitative and quantitative analysis of user feedback, such as app reviews and bug reports.</li>
-            <li>Python with pandas, NumPy, scikit-learn, NLTK and Matplotlib; text classification; SQL.</li>
-            <li>Prompting and evaluating large language models.</li>
-            <li>C++, C, Java, JavaScript, HTML and CSS, Git, LaTeX.</li>
-            <li>English, Hindi and Telugu.</li>
-          </ul>
+      <header class="section-head" data-reveal>
+        <h2 id="papers-heading">Publications</h2>
+      </header>
+      <ul class="papers-list">
+        <li>[J1] R. Ghoneim, W. Aljedaani, <strong>A. Y. Boosa</strong>, and S. Ludi. “Evaluation of Blind and Visual Impaired Android Applications.” <i>Universal Access in the Information Society (UAIS)</i>, Springer. Under review, 2026.</li>
+        <li>[P1] “What is Accessibility in Computing?” Poster accepted to the Grace Hopper Celebration 2026 (GHC 26) Poster Session, Anaheim, CA, Oct. 2026 (conference canceled by its organizers). Developed in the CRA UR2PhD program (Summer 2025) with R. Ghoneim, under the supervision of Dr. S. Ludi.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band tinted" id="contact" aria-labelledby="contact-heading" tabindex="-1">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <h2 id="contact-heading">Get in touch</h2>
+      </header>
+      <div class="contact-layout">
+<!--{{FORM_OPEN}}-->
+        <form class="contact-form" method="post" action="https://template.invalid/FORM_ENDPOINT" aria-describedby="form-privacy">
+          <div>
+            <label for="contact-name">Name</label>
+            <input id="contact-name" name="name" autocomplete="name" maxlength="120" aria-describedby="error-name" required>
+            <p id="error-name" class="field-error" hidden><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="M10 5v6m0 2v2"/></svg>Enter your name.</p>
+          </div>
+          <div>
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="error-email" required>
+            <p id="error-email" class="field-error" hidden><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="M10 5v6m0 2v2"/></svg>Enter a valid email address.</p>
+          </div>
+          <div>
+            <label for="contact-subject">Subject</label>
+            <input id="contact-subject" name="subject" maxlength="160" aria-describedby="error-subject" required>
+            <p id="error-subject" class="field-error" hidden><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="M10 5v6m0 2v2"/></svg>Enter a subject.</p>
+          </div>
+          <div>
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="5" maxlength="4000" aria-describedby="error-message" required></textarea>
+            <p id="error-message" class="field-error" hidden><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="M10 5v6m0 2v2"/></svg>Enter a message.</p>
+          </div>
+          <label for="contact-trap" hidden>Leave blank</label>
+          <input id="contact-trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+          <button type="submit" class="primary">Send message</button>
+          <p class="form-feedback" role="status" aria-live="polite"></p>
+          <p class="form-privacy" id="form-privacy">I skip CAPTCHA because image puzzles lock out screen-reader users. A form service delivers your message. I only see the details you send.</p>
+        </form>
+<!--{{FORM_CLOSE}}-->
+        <div class="links">
+          <a class="outline-button" href="https://template.invalid/LINKEDIN_HREF">LinkedIn</a>
+          <a class="outline-button" href="https://template.invalid/GITHUB_HREF">GitHub</a>
+          <a class="outline-button" href="mailto:TEMPLATE_EMAIL@example.invalid">{{EMAIL}}</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band tinted contact" id="contact" aria-labelledby="contact-h">
-    <div class="wrap">
-      <h2 class="sec" id="contact-h">Contact</h2>
-      <p>I am looking for a PhD position for Fall 2027 and a research internship for summer 2027. The quickest way to reach me is a message on LinkedIn.</p>
-      <ul class="links">
-{{CONTACT_LINKS}}
-      </ul>
-      <p class="note">If something on this page is hard to use with your screen reader, keyboard or zoom level, please tell me. I would like to fix it.</p>
-    </div>
-  </section>
 </main>
 
-<footer>
+<footer class="checked">
   <div class="wrap">
-    <p>Set in Atkinson Hyperlegible, a typeface the Braille Institute designed for low-vision readers. No scripts run on this page, and it has no trackers and no cookies.</p>
-    <p>Written with AI assistance. Last updated November 2026.</p>
+    <ul class="icon-links">
+      <li><a class="icon-link" href="https://template.invalid/GITHUB_HREF" aria-label="GitHub"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /> </svg></a></li>
+      <li><a class="icon-link" href="https://template.invalid/LINKEDIN_HREF" aria-label="LinkedIn"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /> <rect width="4" height="12" x="2" y="9" /> <circle cx="4" cy="4" r="2" /> </svg></a></li>
+      <li><a class="icon-link" href="https://template.invalid/RESUME_HREF" aria-label="Résumé"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg></a></li>
+    </ul>
+    <details open>
+      <summary><b>This page, checked</b> {{AUDIT_SUMMARY}}</summary>
+      <ul>
+<!--{{AUDIT_ITEMS}}-->
+      </ul>
+      <p class="how">{{AUDIT_HOW}}</p>
+      <p class="ci-status">Checks run on every pull request and every change to main.</p>
+      <a class="ci-badge" href="https://github.com/anirudh763/portfolio/actions/workflows/portfolio-gate.yml">Accessibility check results</a>
+    </details>
   </div>
 </footer>
+<script>
+(() => {
+  const top = document.querySelector('.top');
+  const button = top.querySelector('.menu-toggle');
+  const nav = top.querySelector('nav');
+  const compact = matchMedia('(max-width: 1023px)');
+  const links = [...nav.querySelectorAll('a')];
+  const destinations = links.map(link => document.getElementById(link.hash.slice(1)));
+  const setMenu = open => {
+    button.hidden = !compact.matches;
+    button.setAttribute('aria-expanded', String(open && compact.matches));
+    top.toggleAttribute('data-menu-open', open && compact.matches);
+  };
+  const root = document.documentElement;
+  const display = top.querySelector('.display-toggle');
+  const panel = top.querySelector('.display-panel');
+  const status = top.querySelector('#display-status');
+  const preferences = [...panel.querySelectorAll('select')];
+  const reducedSystem = matchMedia('(prefers-reduced-motion: reduce)');
+  let stored = {};
+  try { stored = JSON.parse(localStorage.getItem('portfolio-display') || '{}') || {}; } catch {}
+  const systemMotion = () => reducedSystem.matches ? 'on' : 'off';
+  function applyPreferences() {
+    for (const field of preferences) {
+      const key = field.dataset.pref;
+      const preferred = stored[key];
+      const fallback = key === 'motion' ? systemMotion() : field.options[0].value;
+      field.value = [...field.options].some(option => option.value === preferred) ? preferred : fallback;
+      root.dataset[key] = field.value;
+    }
+  }
+  const setDisplay = open => {
+    panel.hidden = !open;
+    display.setAttribute('aria-expanded', String(open));
+    if (open) preferences[0].focus();
+  };
+  display.hidden = false;
+  applyPreferences();
+  display.addEventListener('click', () => {
+    setMenu(false);
+    setDisplay(panel.hidden);
+  });
+  panel.addEventListener('change', ({ target }) => {
+    stored[target.dataset.pref] = target.value;
+    applyPreferences();
+    try { localStorage.setItem('portfolio-display', JSON.stringify(stored)); } catch {}
+    status.textContent = target.labels[0].textContent + (target.dataset.pref === 'motion' ? ' is ' + target.value : ' set to ' + target.selectedOptions[0].textContent);
+  });
+  reducedSystem.addEventListener('change', applyPreferences);
+  document.addEventListener('focusin', ({ target }) => {
+    if (!panel.hidden && !panel.contains(target) && target !== display) setDisplay(false);
+    if (target.closest('.top, .skip, dialog')) return;
+    const rect = target.getBoundingClientRect();
+    if (rect.top < top.getBoundingClientRect().bottom || rect.bottom > innerHeight) {
+      target.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+  });
+  document.addEventListener('pointerdown', ({ target }) => {
+    if (!panel.hidden && !panel.contains(target) && !display.contains(target)) setDisplay(false);
+  });
+
+  button.addEventListener('click', () => {
+    setDisplay(false);
+    setMenu(!top.hasAttribute('data-menu-open'));
+  });
+  top.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panel.hidden) {
+      setDisplay(false);
+      display.focus();
+    }
+    if (event.key === 'Escape' && top.hasAttribute('data-menu-open')) {
+      setMenu(false);
+      button.focus();
+    }
+  });
+  top.addEventListener('focusout', event => {
+    if (!top.contains(event.relatedTarget)) setMenu(false);
+  });
+  nav.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (compact.matches && link) {
+      setMenu(false);
+      destinations[links.indexOf(link)].focus({ preventScroll: true });
+    }
+  });
+  compact.addEventListener('change', () => setMenu(false));
+  top.setAttribute('data-menu-ready', '');
+  setMenu(false);
+
+  let frame;
+  const hero = document.querySelector('.hero');
+  const markSection = () => {
+    top.toggleAttribute('data-over-hero', hero.getBoundingClientRect().bottom > top.offsetHeight);
+    frame = undefined;
+    const marker = Math.max(top.getBoundingClientRect().bottom + 24, parseFloat(getComputedStyle(root).scrollPaddingTop) + 1);
+    destinations.forEach((section, index) => {
+      const bounds = section.getBoundingClientRect();
+      if (bounds.top <= marker && bounds.bottom > marker) links[index].setAttribute('aria-current', 'location');
+      else links[index].removeAttribute('aria-current');
+    });
+  };
+  const scheduleMark = () => {
+    if (frame === undefined) frame = requestAnimationFrame(markSection);
+  };
+  addEventListener('scroll', scheduleMark, { passive: true });
+  addEventListener('resize', scheduleMark);
+  markSection();
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: .08 });
+    document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
+  }
+
+  for (const details of document.querySelectorAll('.case-study')) {
+    const summary = details.querySelector('summary');
+    const body = details.querySelector('.case-body');
+    const close = body.querySelector('.case-close');
+    const trigger = document.createElement('button');
+    const dialog = document.createElement('dialog');
+    trigger.type = 'button';
+    trigger.className = 'case-trigger';
+    trigger.textContent = summary.textContent;
+    trigger.setAttribute('aria-label', summary.getAttribute('aria-label'));
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    dialog.className = 'case-dialog';
+    dialog.setAttribute('aria-labelledby', body.querySelector('h4').id);
+    dialog.append(body);
+    details.replaceWith(trigger, dialog);
+    close.hidden = false;
+    const dismiss = () => { dialog.close(); trigger.focus(); };
+    trigger.addEventListener('click', () => { dialog.showModal(); close.focus(); });
+    close.addEventListener('click', dismiss);
+    dialog.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const { left, right, top, bottom } = dialog.getBoundingClientRect();
+      if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dismiss();
+    });
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { event.preventDefault(); dismiss(); return; }
+      if (event.key !== 'Tab') return;
+      const controls = [...dialog.querySelectorAll('a, button')];
+      const first = controls[0], last = controls.at(-1);
+      if (document.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    });
+  }
+
+  const form = document.querySelector('.contact-form');
+  if (form) {
+    const loaded = performance.now();
+    const feedback = form.querySelector('.form-feedback');
+    const submit = form.querySelector('[type=submit]');
+    const fields = [...form.querySelectorAll('[required]')];
+    const markField = field => {
+      const error = document.getElementById(field.getAttribute('aria-describedby'));
+      const invalid = !field.validity.valid || !field.value.trim();
+      if (invalid) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+      error.hidden = !invalid;
+      return invalid;
+    };
+    form.noValidate = true;
+    form.addEventListener('input', ({ target }) => {
+      if (target.hasAttribute('aria-invalid')) markField(target);
+    });
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      const invalid = fields.filter(markField);
+      if (invalid.length) {
+        feedback.textContent = 'Check the fields with errors.';
+        invalid[0].focus();
+        return;
+      }
+      if (performance.now() - loaded < 3000 || form.elements._gotcha.value) {
+        feedback.textContent = 'Wait a moment, then try again.';
+        return;
+      }
+      submit.disabled = true;
+      feedback.textContent = 'Sending…';
+      try {
+        const result = await fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)),
+          headers: { Accept: 'application/json' }, credentials: 'omit', redirect: 'error' });
+        if (!result.ok) throw new Error('Message rejected');
+        form.reset();
+        feedback.textContent = 'Message sent. Thanks.';
+      } catch {
+        feedback.textContent = 'Your message didn’t send. Try again, or reach me on LinkedIn or GitHub.';
+      } finally { submit.disabled = false; }
+    });
+  }
+})();
+</script>
 </body>
 </html>

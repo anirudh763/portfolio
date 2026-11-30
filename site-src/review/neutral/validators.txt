@@ -1,0 +1,12 @@
+html-validate-11.24.0
+
+> check:html
+> html-validate --config .htmlvalidate.json index.template.html ../index.html dist/form-preview.html
+
+HTML-Validate finished with zero errors.
+26.11.28 (c15d66a)
+
+> check:nu
+> vnu --errors-only index.template.html ../index.html dist/form-preview.html
+
+Nu HTML Checker finished with zero errors.

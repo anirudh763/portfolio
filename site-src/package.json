@@ -1,6 +1,16 @@
 {
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "5.2.7",
     "axe-core": "^4.14.0"
+  },
+  "devDependencies": {
+    "html-validate": "11.24.0",
+    "playwright": "1.65.1",
+    "vnu-jar": "26.11.28"
+  },
+  "scripts": {
+    "check:html": "html-validate --config .htmlvalidate.json index.template.html ../index.html dist/form-preview.html",
+    "check:nu": "vnu --errors-only index.template.html ../index.html dist/form-preview.html"
   }
 }

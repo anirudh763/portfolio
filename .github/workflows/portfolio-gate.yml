@@ -1,0 +1,60 @@
+name: Portfolio accessibility gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: site-src
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site-src/package-lock.json
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install PDF audit dependency
+        run: |
+          python3 -m venv "$RUNNER_TEMP/portfolio-pdf"
+          "$RUNNER_TEMP/portfolio-pdf/bin/pip" install pypdf==7.2.0
+          echo "$RUNNER_TEMP/portfolio-pdf/bin" >> "$GITHUB_PATH"
+      - run: npm ci
+      - name: Check HTML without a browser
+        run: |
+          python3 build.py --form-preview
+          npm run check:html
+          npm run check:nu
+      - run: npx playwright install --with-deps chromium
+      - name: Build and measure
+        run: |
+          python3 build.py https://anirudh763.github.io/portfolio/
+          if ! node check.js > initial-gate.json; then
+            node -e 'if (!require("./initial-gate.json").measured) process.exit(1)' || { cat initial-gate.json; exit 1; }
+          fi
+      - name: Validate the measured page
+        run: |
+          python3 build.py https://anirudh763.github.io/portfolio/ --publish
+          npm run check:html
+          npm run check:nu
+          node check.js
+      - name: Reject deliberate regressions
+        run: node check-breaks.js

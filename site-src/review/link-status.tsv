@@ -1,0 +1,25 @@
+Destination	HTTP status	Final location
+#main	200	preview/#main
+#projects	200	preview/#projects
+#research	200	preview/#research
+#timeline	200	preview/#timeline
+#contact	200	preview/#contact
+Anirudh_Yadav_Boosa_Resume.pdf	200	preview/Anirudh_Yadav_Boosa_Resume.pdf
+Anirudh_Yadav_Boosa_CV.pdf	200	preview/Anirudh_Yadav_Boosa_CV.pdf
+https://github.com/anirudh763	200	https://github.com/anirudh763
+https://www.linkedin.com/in/anirudhyadavboosa	999	https://www.linkedin.com/in/anirudhyadavboosa
+https://flightseal.vercel.app	200	https://flightseal.vercel.app/flightseal/console/
+https://github.com/anirudh763/flightseal	200	https://github.com/anirudh763/flightseal
+https://talkback-triage-pilot.vercel.app/	200	https://talkback-triage-pilot.vercel.app/
+https://github.com/anirudh763/talkback-triage-pilot	200	https://github.com/anirudh763/talkback-triage-pilot
+https://github.com/apple/pkl-swift/pull/138	200	https://github.com/apple/pkl-swift/pull/138
+https://github.com/apple/pkl-swift	200	https://github.com/apple/pkl-swift
+https://leaseq.vercel.app/	200	https://leaseq.vercel.app/
+https://github.com/anirudh763/leaseq	200	https://github.com/anirudh763/leaseq
+https://mavframe.vercel.app	200	https://mavframe.vercel.app/
+https://github.com/anirudh763/mavframe	200	https://github.com/anirudh763/mavframe
+https://a11y-issue-warehouse.vercel.app/	200	https://a11y-issue-warehouse.vercel.app/
+https://github.com/anirudh763/a11y-issue-warehouse	200	https://github.com/anirudh763/a11y-issue-warehouse
+https://anirudh763.github.io/portfolio/	200	https://anirudh763.github.io/portfolio/
+site-src/photo-wide.webp	200	preview/site-src/photo-wide.webp
+site-src/photo-wide-mobile.webp	200	preview/site-src/photo-wide-mobile.webp

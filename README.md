@@ -1,45 +1,49 @@
-# Anirudh Yadav Boosa: portfolio
+# Anirudh Yadav Boosa · Portfolio
 
-Live site: https://anirudh763.github.io/portfolio/
+[Live portfolio](https://anirudh763.github.io/portfolio/)
 
-One static page (`index.html`) about my research on mobile accessibility and my other projects. No JavaScript runs on it, the font is embedded, and it has a light and a dark theme.
+A static portfolio about systems software, accessibility tools, and research. The page uses HTML, CSS, embedded fonts, and one inline script. System color and motion settings apply by default. Without JavaScript, the navigation and expandable case studies still work.
 
-## What is in this repository
+| Path | Purpose |
+| --- | --- |
+| `index.html` | Generated page served by GitHub Pages. Edit the template and rebuild. |
+| `site-src/index.template.html`, `site-src/content.md` | Markup, styles, enhancements, hero copy, and URLs. |
+| `site-src/photo-wide.webp`, `site-src/photo-wide-mobile.webp` | Outdoor hero photo and its mobile crop. |
+| `Anirudh_Yadav_Boosa_Resume.pdf`, `Anirudh_Yadav_Boosa_CV.pdf` | Public résumé and CV, copied into the preview build. |
+| `site-src/check.js`, `site-src/check-breaks.js` | Browser accessibility gate and deliberate regressions. |
+| `site-src/LUCIDE-LICENSE.txt` | Lucide and Feather license notices, included in the generated page. |
+| `My_Claude_Code_/` | Older prototype, outside the portfolio build. |
 
-| Path | What it is |
-|---|---|
-| `index.html` | The page that GitHub Pages serves. Built file; do not edit by hand. |
-| `talkback-results.webp` | Screenshot of the TalkBack Triage Pilot results screen, used on the page. |
-| `Anirudh_Yadav_Boosa_Resume.pdf`, `Anirudh_Yadav_Boosa_CV.pdf` | Public copies of my resume and CV (no phone number or email). |
-| `site-src/` | Source of the page: `index.template.html`, `build.py` (fills the template and embeds the font), `check.js` (the accessibility gate). |
-| `My_Claude_Code_/` | An older Next.js prototype (drone simulator and contrast functions). Not part of the site. |
+## Rebuild and check
 
-## How the page is checked
+Run these commands from the repository root with Node.js 24, npm, and Java 17 or newer installed. Use a Python 3 environment with `pypdf==7.2.0` for the document audit.
 
-`site-src/check.js` loads the built page in Chromium with Playwright and axe-core. It fails unless all of these hold, and unless the page's own "This page, checked" panel shows exactly the measured values:
-
-- no axe-core violations in the light or the dark theme;
-- text contrast of at least 4.5 to 1;
-- every link and control at least 24 px tall at 320, 640 and 1280 px wide;
-- no sideways scrolling at 320 px, at 200% zoom, or with the text size doubled;
-- every link and control reachable with Tab, with a visible focus ring, in both themes;
-- no scripts, and all headings and links present with JavaScript off;
-- every image loads and has alt text.
-
-The gate was tested by breaking the page on purpose in 19 ways and confirming that each break makes it fail.
-
-These are automated checks, and automated checks find only some problems. The page has not yet been tested by hand with TalkBack, VoiceOver or NVDA.
-
-## Rebuild
-
-```
+```sh
 cd site-src
-npm install            # font and axe-core
-node check.js          # measure
-python3 build.py https://anirudh763.github.io/portfolio/
-node check.js          # must print "ok": true
+npm ci
+npx playwright install chromium
+python3 build.py https://anirudh763.github.io/portfolio/ --publish
+python3 build.py --form-preview
+npm run check:html
+npm run check:nu
+node check.js
+python3 build.py https://anirudh763.github.io/portfolio/ --publish
+node check.js
+node check-breaks.js
 ```
 
-`build.py` copies the two PDFs from a local folder; change that path at the bottom of the file if you rebuild elsewhere.
+The first check measures the page and writes `audit.json`. It can exit with `"ok": false` while the displayed audit is missing or stale. The second check must print `"ok": true`. The publish command generates the root `index.html`.
 
-The page and its build scripts were written with AI assistance.
+GitHub Actions runs HTML-Validate and the Nu Html Checker on the source template, published HTML, and form fixture. The browser gate measures both themes, the display preferences, keyboard focus, dialogs, the mobile menu, reduced motion, and layout at narrow widths and enlarged text. It also checks the committed evidence URLs and exercises the contact form with a fixture. Manual testing with TalkBack, VoiceOver, and NVDA is pending.
+
+## Activity photos
+
+Place JPEGs in `site-src/activities/` and rebuild. The page automatically uses photos named `accesscomputing.jpg`, `buffalo.jpg`, and `capstone.jpg` in the corresponding activity rows. `stars.jpg` and `ur2phd.jpg` appear with their award entries. The remaining entries use inline icons. To describe the image itself, you can add an override such as `- ACCESSCOMPUTING photo alt: [description]` to `content.md`.
+
+## Contact form
+
+Leave `FORM_ENDPOINT` empty to show the email, LinkedIn, and GitHub links. To enable the form, enter a direct HTTPS form-service URL and rebuild. The service must accept a cross-origin form POST for in-page submission and accept a native HTML POST for visitors with JavaScript off. Configure the service to reject a filled `_gotcha` field and enforce its own abuse controls. The page's three-second check runs in JavaScript. A plain static HTML form has no client-side timer with JavaScript disabled.
+
+`python3 build.py --form-preview` produces an unpublished fixture with a reserved test address. The gate intercepts that address locally and never sends a real message.
+
+The site and its build scripts were written with AI assistance.

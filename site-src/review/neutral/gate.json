@@ -1,0 +1,8754 @@
+{
+ "axe": {
+  "light": {
+   "violations": [],
+   "incomplete": [
+    {
+     "rule": "color-contrast",
+     "targets": [
+      ".brand",
+      "a[href$=\"#projects\"]",
+      "a[href$=\"#timeline\"]",
+      "a[href$=\"#activities\"]",
+      "a[href$=\"#contact\"]"
+     ]
+    }
+   ],
+   "passes": 45
+  },
+  "dark": {
+   "violations": [],
+   "incomplete": [
+    {
+     "rule": "color-contrast",
+     "targets": [
+      ".brand",
+      "a[href$=\"#projects\"]",
+      "a[href$=\"#timeline\"]",
+      "a[href$=\"#activities\"]",
+      "a[href$=\"#contact\"]"
+     ]
+    }
+   ],
+   "passes": 45
+  }
+ },
+ "contrast": {
+  "light": {
+   "r": 6.575665945701646,
+   "text": "anirudhyadav2686@gmail.com"
+  },
+  "dark": {
+   "r": 8.14132150982435,
+   "text": "363,732 records/s"
+  }
+ },
+ "states": {
+  "light": {
+   "hover": [
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646
+   ],
+   "focus": [
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646
+   ]
+  },
+  "dark": {
+   "hover": [
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646
+   ],
+   "focus": [
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646,
+    6.575665945701646
+   ]
+  }
+ },
+ "keyboard": {
+  "light": {
+   "stops": 52,
+   "problems": [],
+   "minRingContrast": 6.09
+  },
+  "dark": {
+   "stops": 52,
+   "problems": [],
+   "minRingContrast": 6.58
+  }
+ },
+ "targets": {
+  "w1280": {
+   "n": 52,
+   "minH": {
+    "h": 25,
+    "w": 141,
+    "t": "363,732 records/s"
+   },
+   "minW": {
+    "h": 25,
+    "w": 24,
+    "t": "1"
+   }
+  },
+  "w320": {
+   "n": 49,
+   "minH": {
+    "h": 25,
+    "w": 141,
+    "t": "363,732 records/s"
+   },
+   "minW": {
+    "h": 25,
+    "w": 24,
+    "t": "1"
+   }
+  },
+  "w320MenuOpen": {
+   "n": 53,
+   "minH": {
+    "h": 25,
+    "w": 141,
+    "t": "363,732 records/s"
+   },
+   "minW": {
+    "h": 25,
+    "w": 24,
+    "t": "1"
+   }
+  },
+  "zoom200": {
+   "n": 49,
+   "minH": {
+    "h": 25,
+    "w": 141,
+    "t": "363,732 records/s"
+   },
+   "minW": {
+    "h": 25,
+    "w": 24,
+    "t": "1"
+   }
+  },
+  "zoom200MenuOpen": {
+   "n": 53,
+   "minH": {
+    "h": 25,
+    "w": 141,
+    "t": "363,732 records/s"
+   },
+   "minW": {
+    "h": 25,
+    "w": 24,
+    "t": "1"
+   }
+  }
+ },
+ "sideways": {
+  "text200at1280": {
+   "sw": 1280,
+   "cw": 1280,
+   "wide": []
+  },
+  "w320": {
+   "sw": 320,
+   "cw": 320,
+   "wide": []
+  },
+  "w320MenuOpen": {
+   "sw": 320,
+   "cw": 320,
+   "wide": []
+  },
+  "zoom200": {
+   "sw": 640,
+   "cw": 640,
+   "wide": []
+  },
+  "zoom200MenuOpen": {
+   "sw": 640,
+   "cw": 640,
+   "wide": []
+  },
+  "largest320": {
+   "sw": 320,
+   "cw": 320,
+   "wide": []
+  }
+ },
+ "images": {
+  "w1280": [
+   {
+    "src": "/site-src/photo-wide.webp",
+    "ok": true,
+    "alt": "Anirudh Yadav Boosa",
+    "hero": true,
+    "dimensionsSet": true
+   }
+  ],
+  "w320": [
+   {
+    "src": "/site-src/photo-wide.webp",
+    "ok": true,
+    "alt": "Anirudh Yadav Boosa",
+    "hero": true,
+    "dimensionsSet": true
+   }
+  ]
+ },
+ "menu": {
+  "light": {
+   "startsClosed": true,
+   "buttonFocused": true,
+   "ring": true,
+   "opens": true,
+   "closesOnEscape": true,
+   "navStops": 4,
+   "leavesMenu": true
+  },
+  "dark": {
+   "startsClosed": true,
+   "buttonFocused": true,
+   "ring": true,
+   "opens": true,
+   "closesOnEscape": true,
+   "navStops": 4,
+   "leavesMenu": true
+  }
+ },
+ "reducedMotion": {
+  "light": {
+   "before": {
+    "active": [],
+    "transformed": [],
+    "smooth": false
+   },
+   "interactive": {
+    "active": [],
+    "transformed": [],
+    "smooth": false
+   }
+  },
+  "dark": {
+   "before": {
+    "active": [],
+    "transformed": [],
+    "smooth": false
+   },
+   "interactive": {
+    "active": [],
+    "transformed": [],
+    "smooth": false
+   }
+  }
+ },
+ "dialogs": {
+  "light": [
+   {
+    "label": "Details for HashWing",
+    "opened": true,
+    "traps": true,
+    "escapeReturns": true,
+    "backdropReturns": true,
+    "closeReturns": true,
+    "contrast": 6.575665945701646,
+    "named": true,
+    "ring": true
+   },
+   {
+    "label": "Details for CueReport",
+    "opened": true,
+    "traps": true,
+    "escapeReturns": true,
+    "backdropReturns": true,
+    "closeReturns": true,
+    "contrast": 6.575665945701646,
+    "named": true,
+    "ring": true
+   },
+   {
+    "label": "Details for Apple pkl-swift fix",
+    "opened": true,
+    "traps": true,
+    "escapeReturns": true,
+    "backdropReturns": true,
+    "closeReturns": true,
+    "contrast": 6.575665945701646,
+    "named": true,
+    "ring": true
+   },
+   {
+    "label": "Details for LeaseQ",
+    "opened": true,
+    "traps": true,
+    "escapeReturns": true,
+    "backdropReturns": true,
+    "closeReturns": true,
+    "contrast": 6.575665945701646,
+    "named": true,
+    "ring": true
+   },
+   {
+    "label": "Details for Mavframe",
+    "opened": true,
+    "traps": true,
+    "escapeReturns": true,
+    "backdropReturns": true,
+    "closeReturns": true,
+    "contrast": 6.575665945701646,
+    "named": true,
+    "ring": true
+   },
+   {
+    "label": "Details for Issue Warehouse",
+    "opened": true,
+    "traps": true,
+    "escapeReturns": true,
+    "backdropReturns": true,
+    "closeReturns": true,
+    "contrast": 6.575665945701646,
+    "named": true,
+    "ring": true
+   },
+   {
+    "label": "Details for DiscoverABILITY Lab study",
+    "opened": true,
+    "traps": true,
+    "escapeReturns": true,
+    "backdropReturns": true,
+    "closeReturns": true,
+    "contrast": 14.159028077509387,
+    "named": true,
+    "ring": true
+   },
+   {
+    "label": "Details for Senior thesis",
+    "opened": true,
+    "traps": true,
+    "escapeReturns": true,
+    "backdropReturns": true,
+    "closeReturns": true,
+    "contrast": 14.047704751437436,
+    "named": true,
+    "ring": true
+   }
+  ],
+  "dark": [
+   {
+    "label": "Details for HashWing",
+    "opened": true,
+    "traps": true,
+    "escapeReturns": true,
+    "backdropReturns": true,
+    "closeReturns": true,
+    "contrast": 10.109323876190798,
+    "named": true,
+    "ring": true
+   },
+   {
+    "label": "Details for CueReport",
+    "opened": true,
+    "traps": true,
+    "escapeReturns": true,
+    "backdropReturns": true,
+    "closeReturns": true,
+    "contrast": 10.109323876190798,
+    "named": true,
+    "ring": true
+   },
+   {
+    "label": "Details for Apple pkl-swift fix",
+    "opened": true,
+    "traps": true,
+    "escapeReturns": true,
+    "backdropReturns": true,
+    "closeReturns": true,
+    "contrast": 10.109323876190798,
+    "named": true,
+    "ring": true
+   },
+   {
+    "label": "Details for LeaseQ",
+    "opened": true,
+    "traps": true,
+    "escapeReturns": true,
+    "backdropReturns": true,
+    "closeReturns": true,
+    "contrast": 10.109323876190798,
+    "named": true,
+    "ring": true
+   },
+   {
+    "label": "Details for Mavframe",
+    "opened": true,
+    "traps": true,
+    "escapeReturns": true,
+    "backdropReturns": true,
+    "closeReturns": true,
+    "contrast": 10.109323876190798,
+    "named": true,
+    "ring": true
+   },
+   {
+    "label": "Details for Issue Warehouse",
+    "opened": true,
+    "traps": true,
+    "escapeReturns": true,
+    "backdropReturns": true,
+    "closeReturns": true,
+    "contrast": 10.109323876190798,
+    "named": true,
+    "ring": true
+   },
+   {
+    "label": "Details for DiscoverABILITY Lab study",
+    "opened": true,
+    "traps": true,
+    "escapeReturns": true,
+    "backdropReturns": true,
+    "closeReturns": true,
+    "contrast": 14.159028077509387,
+    "named": true,
+    "ring": true
+   },
+   {
+    "label": "Details for Senior thesis",
+    "opened": true,
+    "traps": true,
+    "escapeReturns": true,
+    "backdropReturns": true,
+    "closeReturns": true,
+    "contrast": 14.159028077509387,
+    "named": true,
+    "ring": true
+   }
+  ]
+ },
+ "evidence": {
+  "links": 29,
+  "missing": [],
+  "invalid": []
+ },
+ "formConfig": {
+  "configured": false,
+  "count": 0,
+  "matches": true
+ },
+ "fontsLoaded": 4,
+ "axeVersion": "4.14.1",
+ "display": {
+  "initial": true,
+  "reachable": true,
+  "opened": true,
+  "changes": true,
+  "announced": true,
+  "escapeReturns": true,
+  "persisted": true,
+  "contrasts": [
+   {
+    "theme": "system",
+    "text": "default",
+    "r": 8.14132150982435
+   },
+   {
+    "theme": "system",
+    "text": "large",
+    "r": 8.14132150982435
+   },
+   {
+    "theme": "system",
+    "text": "larger",
+    "r": 8.14132150982435
+   },
+   {
+    "theme": "light",
+    "text": "default",
+    "r": 6.575665945701646
+   },
+   {
+    "theme": "light",
+    "text": "large",
+    "r": 6.575665945701646
+   },
+   {
+    "theme": "light",
+    "text": "larger",
+    "r": 6.575665945701646
+   },
+   {
+    "theme": "dark",
+    "text": "default",
+    "r": 8.14132150982435
+   },
+   {
+    "theme": "dark",
+    "text": "large",
+    "r": 8.14132150982435
+   },
+   {
+    "theme": "dark",
+    "text": "larger",
+    "r": 8.14132150982435
+   }
+  ],
+  "sideways": {
+   "sw": 320,
+   "cw": 320,
+   "wide": []
+  }
+ },
+ "noJs": {
+  "cases": [
+   {
+    "heading": "HashWing",
+    "terms": [
+     "Question",
+     "What I did",
+     "Result",
+     "Limits"
+    ],
+    "hasContent": true
+   },
+   {
+    "heading": "CueReport",
+    "terms": [
+     "Question",
+     "What I did",
+     "Result",
+     "Limits"
+    ],
+    "hasContent": true
+   },
+   {
+    "heading": "Apple pkl-swift fix",
+    "terms": [
+     "Question",
+     "What I did",
+     "Result",
+     "Limits"
+    ],
+    "hasContent": true
+   },
+   {
+    "heading": "LeaseQ",
+    "terms": [
+     "Question",
+     "What I did",
+     "Result",
+     "Limits"
+    ],
+    "hasContent": true
+   },
+   {
+    "heading": "Mavframe",
+    "terms": [
+     "Question",
+     "What I did",
+     "Result",
+     "Limits"
+    ],
+    "hasContent": true
+   },
+   {
+    "heading": "Issue Warehouse",
+    "terms": [
+     "Question",
+     "What I did",
+     "Result",
+     "Limits"
+    ],
+    "hasContent": true
+   },
+   {
+    "heading": "DiscoverABILITY Lab study",
+    "terms": [
+     "Question",
+     "What I did",
+     "Result",
+     "Limits"
+    ],
+    "hasContent": true
+   },
+   {
+    "heading": "Senior thesis",
+    "terms": [
+     "Question",
+     "What I did",
+     "Result",
+     "Limits"
+    ],
+    "hasContent": true
+   }
+  ],
+  "displayHidden": true,
+  "headings": 28,
+  "links": 43,
+  "paragraphs": 46,
+  "headingsMatch": true,
+  "linksMatch": true,
+  "paragraphsMatch": true,
+  "hidden": [],
+  "scripts": [
+   {
+    "src": false,
+    "lines": 200
+   }
+  ]
+ },
+ "noJsMobile": {
+  "cases": [
+   {
+    "heading": "HashWing",
+    "terms": [
+     "Question",
+     "What I did",
+     "Result",
+     "Limits"
+    ],
+    "hasContent": true
+   },
+   {
+    "heading": "CueReport",
+    "terms": [
+     "Question",
+     "What I did",
+     "Result",
+     "Limits"
+    ],
+    "hasContent": true
+   },
+   {
+    "heading": "Apple pkl-swift fix",
+    "terms": [
+     "Question",
+     "What I did",
+     "Result",
+     "Limits"
+    ],
+    "hasContent": true
+   },
+   {
+    "heading": "LeaseQ",
+    "terms": [
+     "Question",
+     "What I did",
+     "Result",
+     "Limits"
+    ],
+    "hasContent": true
+   },
+   {
+    "heading": "Mavframe",
+    "terms": [
+     "Question",
+     "What I did",
+     "Result",
+     "Limits"
+    ],
+    "hasContent": true
+   },
+   {
+    "heading": "Issue Warehouse",
+    "terms": [
+     "Question",
+     "What I did",
+     "Result",
+     "Limits"
+    ],
+    "hasContent": true
+   },
+   {
+    "heading": "DiscoverABILITY Lab study",
+    "terms": [
+     "Question",
+     "What I did",
+     "Result",
+     "Limits"
+    ],
+    "hasContent": true
+   },
+   {
+    "heading": "Senior thesis",
+    "terms": [
+     "Question",
+     "What I did",
+     "Result",
+     "Limits"
+    ],
+    "hasContent": true
+   }
+  ],
+  "displayHidden": true,
+  "headings": 28,
+  "links": 43,
+  "paragraphs": 46,
+  "headingsMatch": true,
+  "linksMatch": true,
+  "paragraphsMatch": true,
+  "hidden": [],
+  "scripts": [
+   {
+    "src": false,
+    "lines": 200
+   }
+  ]
+ },
+ "form": {
+  "config": true,
+  "labels": [
+   "Name",
+   "Email",
+   "Subject",
+   "Message"
+  ],
+  "honeypot": true,
+  "honeypotOutsideTree": true,
+  "keyboard": true,
+  "linksToErrors": true,
+  "errorsAnnounced": true,
+  "timeRejected": true,
+  "trapRejected": true,
+  "failureReported": true,
+  "successAnnounced": true,
+  "stayedOnPage": true,
+  "nativeWorks": true
+ },
+ "heroPixels": [
+  {
+   "width": 390,
+   "height": 844,
+   "theme": "light",
+   "text": "default",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Menu",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "theme": "light",
+   "text": "large",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 2,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Menu",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "theme": "light",
+   "text": "larger",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 2,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "greeting",
+     "line": 2,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 2,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Menu",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "theme": "dark",
+   "text": "default",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "header Menu",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "theme": "dark",
+   "text": "large",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 2,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "header Menu",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "theme": "dark",
+   "text": "larger",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 2,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "greeting",
+     "line": 2,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 2,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "header Menu",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 768,
+   "height": 900,
+   "theme": "light",
+   "text": "default",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Menu",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 768,
+   "height": 900,
+   "theme": "light",
+   "text": "large",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Menu",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 768,
+   "height": 900,
+   "theme": "light",
+   "text": "larger",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Menu",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 768,
+   "height": 900,
+   "theme": "dark",
+   "text": "default",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "header Menu",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 768,
+   "height": 900,
+   "theme": "dark",
+   "text": "large",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "header Menu",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 768,
+   "height": 900,
+   "theme": "dark",
+   "text": "larger",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 15.566032284690365,
+     "unclipped": true,
+     "lightest": [
+      25,
+      25,
+      25
+     ],
+     "darkest": [
+      25,
+      25,
+      25
+     ],
+     "worst": [
+      25,
+      25,
+      25
+     ],
+     "foreground": [
+      241,
+      241,
+      241
+     ]
+    },
+    {
+     "label": "header Menu",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 1024,
+   "height": 900,
+   "theme": "light",
+   "text": "default",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 5.162268761432208,
+     "unclipped": true,
+     "lightest": [
+      211,
+      215,
+      216
+     ],
+     "darkest": [
+      132,
+      134,
+      135
+     ],
+     "worst": [
+      132,
+      134,
+      135
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 5.3274142817046926,
+     "unclipped": true,
+     "lightest": [
+      216,
+      220,
+      223
+     ],
+     "darkest": [
+      135,
+      136,
+      139
+     ],
+     "worst": [
+      135,
+      136,
+      139
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 6.038182500116688,
+     "unclipped": true,
+     "lightest": [
+      218,
+      220,
+      226
+     ],
+     "darkest": [
+      142,
+      146,
+      152
+     ],
+     "worst": [
+      142,
+      146,
+      152
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 7.692188000655877,
+     "unclipped": true,
+     "lightest": [
+      206,
+      210,
+      218
+     ],
+     "darkest": [
+      187,
+      191,
+      201
+     ],
+     "worst": [
+      187,
+      191,
+      201
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Projects",
+     "line": 1,
+     "r": 7.800046711874258,
+     "unclipped": true,
+     "lightest": [
+      208,
+      211,
+      221
+     ],
+     "darkest": [
+      186,
+      193,
+      202
+     ],
+     "worst": [
+      186,
+      193,
+      202
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Experience",
+     "line": 1,
+     "r": 8.00796075920716,
+     "unclipped": true,
+     "lightest": [
+      199,
+      203,
+      213
+     ],
+     "darkest": [
+      190,
+      195,
+      205
+     ],
+     "worst": [
+      190,
+      195,
+      205
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Activities",
+     "line": 1,
+     "r": 7.317157529010024,
+     "unclipped": true,
+     "lightest": [
+      202,
+      208,
+      217
+     ],
+     "darkest": [
+      183,
+      186,
+      198
+     ],
+     "worst": [
+      183,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Contact",
+     "line": 1,
+     "r": 7.887907700207114,
+     "unclipped": true,
+     "lightest": [
+      206,
+      211,
+      223
+     ],
+     "darkest": [
+      190,
+      193,
+      205
+     ],
+     "worst": [
+      190,
+      193,
+      205
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 1024,
+   "height": 900,
+   "theme": "light",
+   "text": "large",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 5.162268761432208,
+     "unclipped": true,
+     "lightest": [
+      211,
+      215,
+      216
+     ],
+     "darkest": [
+      132,
+      134,
+      135
+     ],
+     "worst": [
+      132,
+      134,
+      135
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 4.986512016243074,
+     "unclipped": true,
+     "lightest": [
+      218,
+      220,
+      226
+     ],
+     "darkest": [
+      130,
+      131,
+      135
+     ],
+     "worst": [
+      130,
+      131,
+      135
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 6.038182500116688,
+     "unclipped": true,
+     "lightest": [
+      214,
+      221,
+      223
+     ],
+     "darkest": [
+      142,
+      146,
+      152
+     ],
+     "worst": [
+      142,
+      146,
+      152
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 7.552078493619864,
+     "unclipped": true,
+     "lightest": [
+      205,
+      210,
+      220
+     ],
+     "darkest": [
+      186,
+      189,
+      200
+     ],
+     "worst": [
+      186,
+      189,
+      200
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Projects",
+     "line": 1,
+     "r": 7.800046711874258,
+     "unclipped": true,
+     "lightest": [
+      206,
+      211,
+      221
+     ],
+     "darkest": [
+      186,
+      193,
+      202
+     ],
+     "worst": [
+      186,
+      193,
+      202
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Experience",
+     "line": 1,
+     "r": 8.00796075920716,
+     "unclipped": true,
+     "lightest": [
+      201,
+      203,
+      214
+     ],
+     "darkest": [
+      190,
+      195,
+      205
+     ],
+     "worst": [
+      190,
+      195,
+      205
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Activities",
+     "line": 1,
+     "r": 7.317157529010024,
+     "unclipped": true,
+     "lightest": [
+      205,
+      210,
+      220
+     ],
+     "darkest": [
+      183,
+      186,
+      198
+     ],
+     "worst": [
+      183,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Contact",
+     "line": 1,
+     "r": 8.285930697704675,
+     "unclipped": true,
+     "lightest": [
+      206,
+      211,
+      223
+     ],
+     "darkest": [
+      195,
+      198,
+      206
+     ],
+     "worst": [
+      195,
+      198,
+      206
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 1024,
+   "height": 900,
+   "theme": "light",
+   "text": "larger",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 5.162268761432208,
+     "unclipped": true,
+     "lightest": [
+      211,
+      215,
+      216
+     ],
+     "darkest": [
+      132,
+      134,
+      135
+     ],
+     "worst": [
+      132,
+      134,
+      135
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 4.986512016243074,
+     "unclipped": true,
+     "lightest": [
+      218,
+      220,
+      226
+     ],
+     "darkest": [
+      130,
+      131,
+      135
+     ],
+     "worst": [
+      130,
+      131,
+      135
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 5.943962522950698,
+     "unclipped": true,
+     "lightest": [
+      209,
+      213,
+      216
+     ],
+     "darkest": [
+      141,
+      145,
+      148
+     ],
+     "worst": [
+      141,
+      145,
+      148
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 7.444122478536753,
+     "unclipped": true,
+     "lightest": [
+      205,
+      210,
+      220
+     ],
+     "darkest": [
+      183,
+      188,
+      200
+     ],
+     "worst": [
+      183,
+      188,
+      200
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Projects",
+     "line": 1,
+     "r": 7.800046711874258,
+     "unclipped": true,
+     "lightest": [
+      207,
+      212,
+      222
+     ],
+     "darkest": [
+      186,
+      193,
+      202
+     ],
+     "worst": [
+      186,
+      193,
+      202
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Experience",
+     "line": 1,
+     "r": 7.923934648650201,
+     "unclipped": true,
+     "lightest": [
+      197,
+      205,
+      214
+     ],
+     "darkest": [
+      189,
+      194,
+      204
+     ],
+     "worst": [
+      189,
+      194,
+      204
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Activities",
+     "line": 1,
+     "r": 7.317157529010024,
+     "unclipped": true,
+     "lightest": [
+      207,
+      212,
+      222
+     ],
+     "darkest": [
+      183,
+      186,
+      198
+     ],
+     "worst": [
+      183,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Contact",
+     "line": 1,
+     "r": 7.483757443280483,
+     "unclipped": true,
+     "lightest": [
+      206,
+      211,
+      223
+     ],
+     "darkest": [
+      185,
+      188,
+      201
+     ],
+     "worst": [
+      185,
+      188,
+      201
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 1024,
+   "height": 900,
+   "theme": "dark",
+   "text": "default",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 5.162268761432208,
+     "unclipped": true,
+     "lightest": [
+      211,
+      215,
+      216
+     ],
+     "darkest": [
+      132,
+      134,
+      135
+     ],
+     "worst": [
+      132,
+      134,
+      135
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 5.3274142817046926,
+     "unclipped": true,
+     "lightest": [
+      216,
+      220,
+      223
+     ],
+     "darkest": [
+      135,
+      136,
+      139
+     ],
+     "worst": [
+      135,
+      136,
+      139
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 6.038182500116688,
+     "unclipped": true,
+     "lightest": [
+      218,
+      220,
+      226
+     ],
+     "darkest": [
+      142,
+      146,
+      152
+     ],
+     "worst": [
+      142,
+      146,
+      152
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 7.692188000655877,
+     "unclipped": true,
+     "lightest": [
+      206,
+      210,
+      218
+     ],
+     "darkest": [
+      187,
+      191,
+      201
+     ],
+     "worst": [
+      187,
+      191,
+      201
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Projects",
+     "line": 1,
+     "r": 7.800046711874258,
+     "unclipped": true,
+     "lightest": [
+      208,
+      211,
+      221
+     ],
+     "darkest": [
+      186,
+      193,
+      202
+     ],
+     "worst": [
+      186,
+      193,
+      202
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Experience",
+     "line": 1,
+     "r": 8.00796075920716,
+     "unclipped": true,
+     "lightest": [
+      199,
+      203,
+      213
+     ],
+     "darkest": [
+      190,
+      195,
+      205
+     ],
+     "worst": [
+      190,
+      195,
+      205
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Activities",
+     "line": 1,
+     "r": 7.317157529010024,
+     "unclipped": true,
+     "lightest": [
+      202,
+      208,
+      217
+     ],
+     "darkest": [
+      183,
+      186,
+      198
+     ],
+     "worst": [
+      183,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Contact",
+     "line": 1,
+     "r": 7.887907700207114,
+     "unclipped": true,
+     "lightest": [
+      206,
+      211,
+      223
+     ],
+     "darkest": [
+      190,
+      193,
+      205
+     ],
+     "worst": [
+      190,
+      193,
+      205
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 1024,
+   "height": 900,
+   "theme": "dark",
+   "text": "large",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 5.162268761432208,
+     "unclipped": true,
+     "lightest": [
+      211,
+      215,
+      216
+     ],
+     "darkest": [
+      132,
+      134,
+      135
+     ],
+     "worst": [
+      132,
+      134,
+      135
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 4.986512016243074,
+     "unclipped": true,
+     "lightest": [
+      218,
+      220,
+      226
+     ],
+     "darkest": [
+      130,
+      131,
+      135
+     ],
+     "worst": [
+      130,
+      131,
+      135
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 6.038182500116688,
+     "unclipped": true,
+     "lightest": [
+      214,
+      221,
+      223
+     ],
+     "darkest": [
+      142,
+      146,
+      152
+     ],
+     "worst": [
+      142,
+      146,
+      152
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 7.552078493619864,
+     "unclipped": true,
+     "lightest": [
+      205,
+      210,
+      220
+     ],
+     "darkest": [
+      186,
+      189,
+      200
+     ],
+     "worst": [
+      186,
+      189,
+      200
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Projects",
+     "line": 1,
+     "r": 7.800046711874258,
+     "unclipped": true,
+     "lightest": [
+      206,
+      211,
+      221
+     ],
+     "darkest": [
+      186,
+      193,
+      202
+     ],
+     "worst": [
+      186,
+      193,
+      202
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Experience",
+     "line": 1,
+     "r": 8.00796075920716,
+     "unclipped": true,
+     "lightest": [
+      201,
+      203,
+      214
+     ],
+     "darkest": [
+      190,
+      195,
+      205
+     ],
+     "worst": [
+      190,
+      195,
+      205
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Activities",
+     "line": 1,
+     "r": 7.317157529010024,
+     "unclipped": true,
+     "lightest": [
+      205,
+      210,
+      220
+     ],
+     "darkest": [
+      183,
+      186,
+      198
+     ],
+     "worst": [
+      183,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Contact",
+     "line": 1,
+     "r": 8.285930697704675,
+     "unclipped": true,
+     "lightest": [
+      206,
+      211,
+      223
+     ],
+     "darkest": [
+      195,
+      198,
+      206
+     ],
+     "worst": [
+      195,
+      198,
+      206
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 1024,
+   "height": 900,
+   "theme": "dark",
+   "text": "larger",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 5.162268761432208,
+     "unclipped": true,
+     "lightest": [
+      211,
+      215,
+      216
+     ],
+     "darkest": [
+      132,
+      134,
+      135
+     ],
+     "worst": [
+      132,
+      134,
+      135
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 4.986512016243074,
+     "unclipped": true,
+     "lightest": [
+      218,
+      220,
+      226
+     ],
+     "darkest": [
+      130,
+      131,
+      135
+     ],
+     "worst": [
+      130,
+      131,
+      135
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 5.943962522950698,
+     "unclipped": true,
+     "lightest": [
+      209,
+      213,
+      216
+     ],
+     "darkest": [
+      141,
+      145,
+      148
+     ],
+     "worst": [
+      141,
+      145,
+      148
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 7.444122478536753,
+     "unclipped": true,
+     "lightest": [
+      205,
+      210,
+      220
+     ],
+     "darkest": [
+      183,
+      188,
+      200
+     ],
+     "worst": [
+      183,
+      188,
+      200
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Projects",
+     "line": 1,
+     "r": 7.800046711874258,
+     "unclipped": true,
+     "lightest": [
+      207,
+      212,
+      222
+     ],
+     "darkest": [
+      186,
+      193,
+      202
+     ],
+     "worst": [
+      186,
+      193,
+      202
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Experience",
+     "line": 1,
+     "r": 7.923934648650201,
+     "unclipped": true,
+     "lightest": [
+      197,
+      205,
+      214
+     ],
+     "darkest": [
+      189,
+      194,
+      204
+     ],
+     "worst": [
+      189,
+      194,
+      204
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Activities",
+     "line": 1,
+     "r": 7.317157529010024,
+     "unclipped": true,
+     "lightest": [
+      207,
+      212,
+      222
+     ],
+     "darkest": [
+      183,
+      186,
+      198
+     ],
+     "worst": [
+      183,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Contact",
+     "line": 1,
+     "r": 7.483757443280483,
+     "unclipped": true,
+     "lightest": [
+      206,
+      211,
+      223
+     ],
+     "darkest": [
+      185,
+      188,
+      201
+     ],
+     "worst": [
+      185,
+      188,
+      201
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 1280,
+   "height": 900,
+   "theme": "light",
+   "text": "default",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 4.943358162456544,
+     "unclipped": true,
+     "lightest": [
+      211,
+      216,
+      216
+     ],
+     "darkest": [
+      128,
+      131,
+      132
+     ],
+     "worst": [
+      128,
+      131,
+      132
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 5.322180602707873,
+     "unclipped": true,
+     "lightest": [
+      214,
+      221,
+      223
+     ],
+     "darkest": [
+      135,
+      136,
+      138
+     ],
+     "worst": [
+      135,
+      136,
+      138
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 6.038182500116688,
+     "unclipped": true,
+     "lightest": [
+      215,
+      222,
+      224
+     ],
+     "darkest": [
+      142,
+      146,
+      152
+     ],
+     "worst": [
+      142,
+      146,
+      152
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 7.524860691337752,
+     "unclipped": true,
+     "lightest": [
+      206,
+      210,
+      218
+     ],
+     "darkest": [
+      184,
+      189,
+      201
+     ],
+     "worst": [
+      184,
+      189,
+      201
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Projects",
+     "line": 1,
+     "r": 8.00796075920716,
+     "unclipped": true,
+     "lightest": [
+      199,
+      202,
+      213
+     ],
+     "darkest": [
+      190,
+      195,
+      205
+     ],
+     "worst": [
+      190,
+      195,
+      205
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Experience",
+     "line": 1,
+     "r": 7.317157529010024,
+     "unclipped": true,
+     "lightest": [
+      202,
+      208,
+      217
+     ],
+     "darkest": [
+      183,
+      186,
+      198
+     ],
+     "worst": [
+      183,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Activities",
+     "line": 1,
+     "r": 8.03191914002254,
+     "unclipped": true,
+     "lightest": [
+      206,
+      211,
+      223
+     ],
+     "darkest": [
+      191,
+      195,
+      206
+     ],
+     "worst": [
+      191,
+      195,
+      206
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Contact",
+     "line": 1,
+     "r": 7.403300761725717,
+     "unclipped": true,
+     "lightest": [
+      199,
+      202,
+      213
+     ],
+     "darkest": [
+      184,
+      187,
+      200
+     ],
+     "worst": [
+      184,
+      187,
+      200
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 1280,
+   "height": 900,
+   "theme": "light",
+   "text": "large",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 4.943358162456544,
+     "unclipped": true,
+     "lightest": [
+      211,
+      216,
+      216
+     ],
+     "darkest": [
+      128,
+      131,
+      132
+     ],
+     "worst": [
+      128,
+      131,
+      132
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 4.972358826415196,
+     "unclipped": true,
+     "lightest": [
+      214,
+      221,
+      223
+     ],
+     "darkest": [
+      129,
+      131,
+      135
+     ],
+     "worst": [
+      129,
+      131,
+      135
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 6.038182500116688,
+     "unclipped": true,
+     "lightest": [
+      215,
+      222,
+      224
+     ],
+     "darkest": [
+      142,
+      146,
+      152
+     ],
+     "worst": [
+      142,
+      146,
+      152
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 7.524860691337752,
+     "unclipped": true,
+     "lightest": [
+      206,
+      210,
+      218
+     ],
+     "darkest": [
+      184,
+      189,
+      201
+     ],
+     "worst": [
+      184,
+      189,
+      201
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Projects",
+     "line": 1,
+     "r": 8.00796075920716,
+     "unclipped": true,
+     "lightest": [
+      199,
+      202,
+      213
+     ],
+     "darkest": [
+      190,
+      195,
+      205
+     ],
+     "worst": [
+      190,
+      195,
+      205
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Experience",
+     "line": 1,
+     "r": 7.317157529010024,
+     "unclipped": true,
+     "lightest": [
+      205,
+      210,
+      220
+     ],
+     "darkest": [
+      183,
+      186,
+      198
+     ],
+     "worst": [
+      183,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Activities",
+     "line": 1,
+     "r": 7.627244265369673,
+     "unclipped": true,
+     "lightest": [
+      206,
+      211,
+      223
+     ],
+     "darkest": [
+      187,
+      190,
+      200
+     ],
+     "worst": [
+      187,
+      190,
+      200
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Contact",
+     "line": 1,
+     "r": 7.317157529010024,
+     "unclipped": true,
+     "lightest": [
+      199,
+      204,
+      214
+     ],
+     "darkest": [
+      183,
+      186,
+      198
+     ],
+     "worst": [
+      183,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 1280,
+   "height": 900,
+   "theme": "light",
+   "text": "larger",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 4.943358162456544,
+     "unclipped": true,
+     "lightest": [
+      211,
+      216,
+      216
+     ],
+     "darkest": [
+      128,
+      131,
+      132
+     ],
+     "worst": [
+      128,
+      131,
+      132
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 4.972358826415196,
+     "unclipped": true,
+     "lightest": [
+      215,
+      222,
+      224
+     ],
+     "darkest": [
+      129,
+      131,
+      135
+     ],
+     "worst": [
+      129,
+      131,
+      135
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 5.943962522950698,
+     "unclipped": true,
+     "lightest": [
+      208,
+      212,
+      215
+     ],
+     "darkest": [
+      141,
+      145,
+      148
+     ],
+     "worst": [
+      141,
+      145,
+      148
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 7.300679642819815,
+     "unclipped": true,
+     "lightest": [
+      205,
+      210,
+      220
+     ],
+     "darkest": [
+      182,
+      186,
+      198
+     ],
+     "worst": [
+      182,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Projects",
+     "line": 1,
+     "r": 8.00796075920716,
+     "unclipped": true,
+     "lightest": [
+      201,
+      203,
+      214
+     ],
+     "darkest": [
+      190,
+      195,
+      205
+     ],
+     "worst": [
+      190,
+      195,
+      205
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Experience",
+     "line": 1,
+     "r": 7.317157529010024,
+     "unclipped": true,
+     "lightest": [
+      207,
+      212,
+      222
+     ],
+     "darkest": [
+      183,
+      186,
+      198
+     ],
+     "worst": [
+      183,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Activities",
+     "line": 1,
+     "r": 7.403300761725717,
+     "unclipped": true,
+     "lightest": [
+      206,
+      211,
+      223
+     ],
+     "darkest": [
+      184,
+      187,
+      200
+     ],
+     "worst": [
+      184,
+      187,
+      200
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Contact",
+     "line": 1,
+     "r": 7.1032812398175595,
+     "unclipped": true,
+     "lightest": [
+      199,
+      204,
+      214
+     ],
+     "darkest": [
+      181,
+      183,
+      196
+     ],
+     "worst": [
+      181,
+      183,
+      196
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 1280,
+   "height": 900,
+   "theme": "dark",
+   "text": "default",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 4.943358162456544,
+     "unclipped": true,
+     "lightest": [
+      211,
+      216,
+      216
+     ],
+     "darkest": [
+      128,
+      131,
+      132
+     ],
+     "worst": [
+      128,
+      131,
+      132
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 5.322180602707873,
+     "unclipped": true,
+     "lightest": [
+      214,
+      221,
+      223
+     ],
+     "darkest": [
+      135,
+      136,
+      138
+     ],
+     "worst": [
+      135,
+      136,
+      138
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 6.038182500116688,
+     "unclipped": true,
+     "lightest": [
+      215,
+      222,
+      224
+     ],
+     "darkest": [
+      142,
+      146,
+      152
+     ],
+     "worst": [
+      142,
+      146,
+      152
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 7.524860691337752,
+     "unclipped": true,
+     "lightest": [
+      206,
+      210,
+      218
+     ],
+     "darkest": [
+      184,
+      189,
+      201
+     ],
+     "worst": [
+      184,
+      189,
+      201
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Projects",
+     "line": 1,
+     "r": 8.00796075920716,
+     "unclipped": true,
+     "lightest": [
+      199,
+      202,
+      213
+     ],
+     "darkest": [
+      190,
+      195,
+      205
+     ],
+     "worst": [
+      190,
+      195,
+      205
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Experience",
+     "line": 1,
+     "r": 7.317157529010024,
+     "unclipped": true,
+     "lightest": [
+      202,
+      208,
+      217
+     ],
+     "darkest": [
+      183,
+      186,
+      198
+     ],
+     "worst": [
+      183,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Activities",
+     "line": 1,
+     "r": 8.03191914002254,
+     "unclipped": true,
+     "lightest": [
+      206,
+      211,
+      223
+     ],
+     "darkest": [
+      191,
+      195,
+      206
+     ],
+     "worst": [
+      191,
+      195,
+      206
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Contact",
+     "line": 1,
+     "r": 7.403300761725717,
+     "unclipped": true,
+     "lightest": [
+      199,
+      202,
+      213
+     ],
+     "darkest": [
+      184,
+      187,
+      200
+     ],
+     "worst": [
+      184,
+      187,
+      200
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 1280,
+   "height": 900,
+   "theme": "dark",
+   "text": "large",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 4.943358162456544,
+     "unclipped": true,
+     "lightest": [
+      211,
+      216,
+      216
+     ],
+     "darkest": [
+      128,
+      131,
+      132
+     ],
+     "worst": [
+      128,
+      131,
+      132
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 4.972358826415196,
+     "unclipped": true,
+     "lightest": [
+      214,
+      221,
+      223
+     ],
+     "darkest": [
+      129,
+      131,
+      135
+     ],
+     "worst": [
+      129,
+      131,
+      135
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 6.038182500116688,
+     "unclipped": true,
+     "lightest": [
+      215,
+      222,
+      224
+     ],
+     "darkest": [
+      142,
+      146,
+      152
+     ],
+     "worst": [
+      142,
+      146,
+      152
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 7.524860691337752,
+     "unclipped": true,
+     "lightest": [
+      206,
+      210,
+      218
+     ],
+     "darkest": [
+      184,
+      189,
+      201
+     ],
+     "worst": [
+      184,
+      189,
+      201
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Projects",
+     "line": 1,
+     "r": 8.00796075920716,
+     "unclipped": true,
+     "lightest": [
+      199,
+      202,
+      213
+     ],
+     "darkest": [
+      190,
+      195,
+      205
+     ],
+     "worst": [
+      190,
+      195,
+      205
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Experience",
+     "line": 1,
+     "r": 7.317157529010024,
+     "unclipped": true,
+     "lightest": [
+      205,
+      210,
+      220
+     ],
+     "darkest": [
+      183,
+      186,
+      198
+     ],
+     "worst": [
+      183,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Activities",
+     "line": 1,
+     "r": 7.627244265369673,
+     "unclipped": true,
+     "lightest": [
+      206,
+      211,
+      223
+     ],
+     "darkest": [
+      187,
+      190,
+      200
+     ],
+     "worst": [
+      187,
+      190,
+      200
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Contact",
+     "line": 1,
+     "r": 7.317157529010024,
+     "unclipped": true,
+     "lightest": [
+      199,
+      204,
+      214
+     ],
+     "darkest": [
+      183,
+      186,
+      198
+     ],
+     "worst": [
+      183,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 1280,
+   "height": 900,
+   "theme": "dark",
+   "text": "larger",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 4.943358162456544,
+     "unclipped": true,
+     "lightest": [
+      211,
+      216,
+      216
+     ],
+     "darkest": [
+      128,
+      131,
+      132
+     ],
+     "worst": [
+      128,
+      131,
+      132
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 4.972358826415196,
+     "unclipped": true,
+     "lightest": [
+      215,
+      222,
+      224
+     ],
+     "darkest": [
+      129,
+      131,
+      135
+     ],
+     "worst": [
+      129,
+      131,
+      135
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 5.943962522950698,
+     "unclipped": true,
+     "lightest": [
+      208,
+      212,
+      215
+     ],
+     "darkest": [
+      141,
+      145,
+      148
+     ],
+     "worst": [
+      141,
+      145,
+      148
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 7.300679642819815,
+     "unclipped": true,
+     "lightest": [
+      205,
+      210,
+      220
+     ],
+     "darkest": [
+      182,
+      186,
+      198
+     ],
+     "worst": [
+      182,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Projects",
+     "line": 1,
+     "r": 8.00796075920716,
+     "unclipped": true,
+     "lightest": [
+      201,
+      203,
+      214
+     ],
+     "darkest": [
+      190,
+      195,
+      205
+     ],
+     "worst": [
+      190,
+      195,
+      205
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Experience",
+     "line": 1,
+     "r": 7.317157529010024,
+     "unclipped": true,
+     "lightest": [
+      207,
+      212,
+      222
+     ],
+     "darkest": [
+      183,
+      186,
+      198
+     ],
+     "worst": [
+      183,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Activities",
+     "line": 1,
+     "r": 7.403300761725717,
+     "unclipped": true,
+     "lightest": [
+      206,
+      211,
+      223
+     ],
+     "darkest": [
+      184,
+      187,
+      200
+     ],
+     "worst": [
+      184,
+      187,
+      200
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Contact",
+     "line": 1,
+     "r": 7.1032812398175595,
+     "unclipped": true,
+     "lightest": [
+      199,
+      204,
+      214
+     ],
+     "darkest": [
+      181,
+      183,
+      196
+     ],
+     "worst": [
+      181,
+      183,
+      196
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 1440,
+   "height": 900,
+   "theme": "light",
+   "text": "default",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 5.425441093258162,
+     "unclipped": true,
+     "lightest": [
+      196,
+      196,
+      196
+     ],
+     "darkest": [
+      134,
+      138,
+      141
+     ],
+     "worst": [
+      134,
+      138,
+      141
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 6.086675024834535,
+     "unclipped": true,
+     "lightest": [
+      216,
+      220,
+      223
+     ],
+     "darkest": [
+      143,
+      147,
+      148
+     ],
+     "worst": [
+      143,
+      147,
+      148
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 6.15596777626106,
+     "unclipped": true,
+     "lightest": [
+      217,
+      221,
+      225
+     ],
+     "darkest": [
+      142,
+      148,
+      153
+     ],
+     "worst": [
+      142,
+      148,
+      153
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 7.166952567431032,
+     "unclipped": true,
+     "lightest": [
+      205,
+      210,
+      220
+     ],
+     "darkest": [
+      178,
+      185,
+      196
+     ],
+     "worst": [
+      178,
+      185,
+      196
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Projects",
+     "line": 1,
+     "r": 8.049463077427953,
+     "unclipped": true,
+     "lightest": [
+      196,
+      204,
+      213
+     ],
+     "darkest": [
+      192,
+      195,
+      206
+     ],
+     "worst": [
+      192,
+      195,
+      206
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Experience",
+     "line": 1,
+     "r": 7.317157529010024,
+     "unclipped": true,
+     "lightest": [
+      203,
+      205,
+      218
+     ],
+     "darkest": [
+      183,
+      186,
+      198
+     ],
+     "worst": [
+      183,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Activities",
+     "line": 1,
+     "r": 7.403300761725717,
+     "unclipped": true,
+     "lightest": [
+      208,
+      210,
+      223
+     ],
+     "darkest": [
+      184,
+      187,
+      200
+     ],
+     "worst": [
+      184,
+      187,
+      200
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Contact",
+     "line": 1,
+     "r": 7.965156789858418,
+     "unclipped": true,
+     "lightest": [
+      206,
+      211,
+      223
+     ],
+     "darkest": [
+      191,
+      194,
+      205
+     ],
+     "worst": [
+      191,
+      194,
+      205
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 1440,
+   "height": 900,
+   "theme": "light",
+   "text": "large",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 5.398006847222832,
+     "unclipped": true,
+     "lightest": [
+      199,
+      201,
+      200
+     ],
+     "darkest": [
+      137,
+      137,
+      137
+     ],
+     "worst": [
+      137,
+      137,
+      137
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 6.154128595578963,
+     "unclipped": true,
+     "lightest": [
+      216,
+      220,
+      223
+     ],
+     "darkest": [
+      145,
+      147,
+      154
+     ],
+     "worst": [
+      145,
+      147,
+      154
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 6.038182500116688,
+     "unclipped": true,
+     "lightest": [
+      217,
+      221,
+      225
+     ],
+     "darkest": [
+      142,
+      146,
+      152
+     ],
+     "worst": [
+      142,
+      146,
+      152
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 7.8169960403626515,
+     "unclipped": true,
+     "lightest": [
+      206,
+      210,
+      218
+     ],
+     "darkest": [
+      187,
+      193,
+      202
+     ],
+     "worst": [
+      187,
+      193,
+      202
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Projects",
+     "line": 1,
+     "r": 8.03191914002254,
+     "unclipped": true,
+     "lightest": [
+      196,
+      204,
+      213
+     ],
+     "darkest": [
+      191,
+      195,
+      206
+     ],
+     "worst": [
+      191,
+      195,
+      206
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Experience",
+     "line": 1,
+     "r": 7.317157529010024,
+     "unclipped": true,
+     "lightest": [
+      204,
+      207,
+      219
+     ],
+     "darkest": [
+      183,
+      186,
+      198
+     ],
+     "worst": [
+      183,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Activities",
+     "line": 1,
+     "r": 7.403300761725717,
+     "unclipped": true,
+     "lightest": [
+      206,
+      211,
+      223
+     ],
+     "darkest": [
+      184,
+      187,
+      200
+     ],
+     "worst": [
+      184,
+      187,
+      200
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Contact",
+     "line": 1,
+     "r": 7.483757443280483,
+     "unclipped": true,
+     "lightest": [
+      205,
+      210,
+      222
+     ],
+     "darkest": [
+      185,
+      188,
+      201
+     ],
+     "worst": [
+      185,
+      188,
+      201
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 1440,
+   "height": 900,
+   "theme": "light",
+   "text": "larger",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 5.398006847222832,
+     "unclipped": true,
+     "lightest": [
+      199,
+      206,
+      208
+     ],
+     "darkest": [
+      137,
+      137,
+      137
+     ],
+     "worst": [
+      137,
+      137,
+      137
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 6.334564261046283,
+     "unclipped": true,
+     "lightest": [
+      217,
+      221,
+      225
+     ],
+     "darkest": [
+      146,
+      150,
+      153
+     ],
+     "worst": [
+      146,
+      150,
+      153
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 5.373075242503683,
+     "unclipped": true,
+     "lightest": [
+      216,
+      219,
+      216
+     ],
+     "darkest": [
+      135,
+      137,
+      138
+     ],
+     "worst": [
+      135,
+      137,
+      138
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 7.709255781624506,
+     "unclipped": true,
+     "lightest": [
+      206,
+      210,
+      218
+     ],
+     "darkest": [
+      188,
+      191,
+      201
+     ],
+     "worst": [
+      188,
+      191,
+      201
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Projects",
+     "line": 1,
+     "r": 8.00796075920716,
+     "unclipped": true,
+     "lightest": [
+      201,
+      203,
+      214
+     ],
+     "darkest": [
+      190,
+      195,
+      205
+     ],
+     "worst": [
+      190,
+      195,
+      205
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Experience",
+     "line": 1,
+     "r": 7.317157529010024,
+     "unclipped": true,
+     "lightest": [
+      202,
+      208,
+      217
+     ],
+     "darkest": [
+      183,
+      186,
+      198
+     ],
+     "worst": [
+      183,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Activities",
+     "line": 1,
+     "r": 7.581722031514268,
+     "unclipped": true,
+     "lightest": [
+      206,
+      211,
+      223
+     ],
+     "darkest": [
+      187,
+      189,
+      202
+     ],
+     "worst": [
+      187,
+      189,
+      202
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Contact",
+     "line": 1,
+     "r": 7.403300761725717,
+     "unclipped": true,
+     "lightest": [
+      203,
+      206,
+      216
+     ],
+     "darkest": [
+      184,
+      187,
+      200
+     ],
+     "worst": [
+      184,
+      187,
+      200
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 1440,
+   "height": 900,
+   "theme": "dark",
+   "text": "default",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 5.425441093258162,
+     "unclipped": true,
+     "lightest": [
+      196,
+      196,
+      196
+     ],
+     "darkest": [
+      134,
+      138,
+      141
+     ],
+     "worst": [
+      134,
+      138,
+      141
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 6.086675024834535,
+     "unclipped": true,
+     "lightest": [
+      216,
+      220,
+      223
+     ],
+     "darkest": [
+      143,
+      147,
+      148
+     ],
+     "worst": [
+      143,
+      147,
+      148
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 6.15596777626106,
+     "unclipped": true,
+     "lightest": [
+      217,
+      221,
+      225
+     ],
+     "darkest": [
+      142,
+      148,
+      153
+     ],
+     "worst": [
+      142,
+      148,
+      153
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 7.166952567431032,
+     "unclipped": true,
+     "lightest": [
+      205,
+      210,
+      220
+     ],
+     "darkest": [
+      178,
+      185,
+      196
+     ],
+     "worst": [
+      178,
+      185,
+      196
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Projects",
+     "line": 1,
+     "r": 8.049463077427953,
+     "unclipped": true,
+     "lightest": [
+      196,
+      204,
+      213
+     ],
+     "darkest": [
+      192,
+      195,
+      206
+     ],
+     "worst": [
+      192,
+      195,
+      206
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Experience",
+     "line": 1,
+     "r": 7.317157529010024,
+     "unclipped": true,
+     "lightest": [
+      203,
+      205,
+      218
+     ],
+     "darkest": [
+      183,
+      186,
+      198
+     ],
+     "worst": [
+      183,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Activities",
+     "line": 1,
+     "r": 7.403300761725717,
+     "unclipped": true,
+     "lightest": [
+      208,
+      210,
+      223
+     ],
+     "darkest": [
+      184,
+      187,
+      200
+     ],
+     "worst": [
+      184,
+      187,
+      200
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Contact",
+     "line": 1,
+     "r": 7.965156789858418,
+     "unclipped": true,
+     "lightest": [
+      206,
+      211,
+      223
+     ],
+     "darkest": [
+      191,
+      194,
+      205
+     ],
+     "worst": [
+      191,
+      194,
+      205
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 1440,
+   "height": 900,
+   "theme": "dark",
+   "text": "large",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 5.398006847222832,
+     "unclipped": true,
+     "lightest": [
+      199,
+      201,
+      200
+     ],
+     "darkest": [
+      137,
+      137,
+      137
+     ],
+     "worst": [
+      137,
+      137,
+      137
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 6.154128595578963,
+     "unclipped": true,
+     "lightest": [
+      216,
+      220,
+      223
+     ],
+     "darkest": [
+      145,
+      147,
+      154
+     ],
+     "worst": [
+      145,
+      147,
+      154
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 6.038182500116688,
+     "unclipped": true,
+     "lightest": [
+      217,
+      221,
+      225
+     ],
+     "darkest": [
+      142,
+      146,
+      152
+     ],
+     "worst": [
+      142,
+      146,
+      152
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 7.8169960403626515,
+     "unclipped": true,
+     "lightest": [
+      206,
+      210,
+      218
+     ],
+     "darkest": [
+      187,
+      193,
+      202
+     ],
+     "worst": [
+      187,
+      193,
+      202
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Projects",
+     "line": 1,
+     "r": 8.03191914002254,
+     "unclipped": true,
+     "lightest": [
+      196,
+      204,
+      213
+     ],
+     "darkest": [
+      191,
+      195,
+      206
+     ],
+     "worst": [
+      191,
+      195,
+      206
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Experience",
+     "line": 1,
+     "r": 7.317157529010024,
+     "unclipped": true,
+     "lightest": [
+      204,
+      207,
+      219
+     ],
+     "darkest": [
+      183,
+      186,
+      198
+     ],
+     "worst": [
+      183,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Activities",
+     "line": 1,
+     "r": 7.403300761725717,
+     "unclipped": true,
+     "lightest": [
+      206,
+      211,
+      223
+     ],
+     "darkest": [
+      184,
+      187,
+      200
+     ],
+     "worst": [
+      184,
+      187,
+      200
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Contact",
+     "line": 1,
+     "r": 7.483757443280483,
+     "unclipped": true,
+     "lightest": [
+      205,
+      210,
+      222
+     ],
+     "darkest": [
+      185,
+      188,
+      201
+     ],
+     "worst": [
+      185,
+      188,
+      201
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "width": 1440,
+   "height": 900,
+   "theme": "dark",
+   "text": "larger",
+   "layout": true,
+   "shaded": false,
+   "headingLines": 1,
+   "lines": [
+    {
+     "label": "greeting",
+     "line": 1,
+     "r": 5.398006847222832,
+     "unclipped": true,
+     "lightest": [
+      199,
+      206,
+      208
+     ],
+     "darkest": [
+      137,
+      137,
+      137
+     ],
+     "worst": [
+      137,
+      137,
+      137
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 1,
+     "r": 6.334564261046283,
+     "unclipped": true,
+     "lightest": [
+      217,
+      221,
+      225
+     ],
+     "darkest": [
+      146,
+      150,
+      153
+     ],
+     "worst": [
+      146,
+      150,
+      153
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "sentence",
+     "line": 2,
+     "r": 5.373075242503683,
+     "unclipped": true,
+     "lightest": [
+      216,
+      219,
+      216
+     ],
+     "darkest": [
+      135,
+      137,
+      138
+     ],
+     "worst": [
+      135,
+      137,
+      138
+     ],
+     "foreground": [
+      17,
+      17,
+      17
+     ]
+    },
+    {
+     "label": "button",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      43,
+      43,
+      43
+     ],
+     "darkest": [
+      43,
+      43,
+      43
+     ],
+     "worst": [
+      43,
+      43,
+      43
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "label": "header Anirudh Yadav Boosa",
+     "line": 1,
+     "r": 7.709255781624506,
+     "unclipped": true,
+     "lightest": [
+      206,
+      210,
+      218
+     ],
+     "darkest": [
+      188,
+      191,
+      201
+     ],
+     "worst": [
+      188,
+      191,
+      201
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Projects",
+     "line": 1,
+     "r": 8.00796075920716,
+     "unclipped": true,
+     "lightest": [
+      201,
+      203,
+      214
+     ],
+     "darkest": [
+      190,
+      195,
+      205
+     ],
+     "worst": [
+      190,
+      195,
+      205
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Experience",
+     "line": 1,
+     "r": 7.317157529010024,
+     "unclipped": true,
+     "lightest": [
+      202,
+      208,
+      217
+     ],
+     "darkest": [
+      183,
+      186,
+      198
+     ],
+     "worst": [
+      183,
+      186,
+      198
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Activities",
+     "line": 1,
+     "r": 7.581722031514268,
+     "unclipped": true,
+     "lightest": [
+      206,
+      211,
+      223
+     ],
+     "darkest": [
+      187,
+      189,
+      202
+     ],
+     "worst": [
+      187,
+      189,
+      202
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Contact",
+     "line": 1,
+     "r": 7.403300761725717,
+     "unclipped": true,
+     "lightest": [
+      203,
+      206,
+      216
+     ],
+     "darkest": [
+      184,
+      187,
+      200
+     ],
+     "worst": [
+      184,
+      187,
+      200
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "header Display",
+     "line": 1,
+     "r": 14.159028077509387,
+     "unclipped": true,
+     "lightest": [
+      255,
+      255,
+      255
+     ],
+     "darkest": [
+      255,
+      255,
+      255
+     ],
+     "worst": [
+      255,
+      255,
+      255
+     ],
+     "foreground": [
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "label": "button hover",
+     "line": 1,
+     "r": 10.049743700462349,
+     "unclipped": true,
+     "lightest": [
+      66,
+      66,
+      66
+     ],
+     "darkest": [
+      66,
+      66,
+      66
+     ],
+     "worst": [
+      66,
+      66,
+      66
+     ],
+     "foreground": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  }
+ ],
+ "palette": [],
+ "structure": {
+  "lang": "en",
+  "landmarks": true,
+  "order": true,
+  "skip": true
+ },
+ "documents": {
+  "htmlClean": true,
+  "resume": {
+   "pages": 1,
+   "textClean": true,
+   "metadataClean": true,
+   "linksClean": true
+  },
+  "cv": {
+   "pages": 2,
+   "textClean": true,
+   "metadataClean": true,
+   "linksClean": true
+  }
+ },
+ "network": {
+  "external": []
+ },
+ "scripts": {
+  "count": 1,
+  "lines": 200,
+  "inline": true,
+  "handlers": 0
+ },
+ "measured": true,
+ "pageSaysWhatWasMeasured": true,
+ "ok": true
+}

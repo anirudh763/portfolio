@@ -1,0 +1,51 @@
+Rejected 1: axe violation
+Rejected 2: low light text contrast
+Rejected 3: low dark text contrast
+Rejected 4: target below 24 px at w1280
+Rejected 5: target below 24 px at w320
+Rejected 6: target below 24 px at zoom200
+Rejected 7: horizontal overflow at w320
+Rejected 8: horizontal overflow at zoom200
+Rejected 9: horizontal overflow at text200at1280
+Rejected 10: link removed from Tab order
+Rejected 11: light focus ring removed
+Rejected 12: dark focus ring below 3:1
+Rejected 13: script inserted
+Rejected 14: heading removed
+Rejected 15: link destination changed
+Rejected 16: hero alt removed
+Rejected 17: desktop photo fails to load
+Rejected 18: mobile photo fails to load
+Rejected 19: audit panel contradicts the gate
+Rejected 20: paragraph hidden only with JavaScript disabled
+Rejected 21: foreign resource request
+Rejected 22: animation plays in reduced-motion mode
+Rejected 23: transform remains in reduced-motion mode
+Rejected 24: smooth scrolling remains in reduced-motion mode
+Rejected 25: live project card removed from Tab order
+Rejected 26: mobile menu refuses to open
+Rejected 27: mobile menu fails to close on Escape
+Rejected 28: mobile menu traps Tab
+Rejected 29: project hover text falls below 4.5:1
+Rejected 30: project focus text falls below 4.5:1
+Rejected 31: hero text falls below 4.5:1
+Rejected 32: hero panel opacity falls below 0.92
+Rejected 33: display button removed from Tab order
+Rejected 34: display changes no longer announced
+Rejected 35: display does not return focus on Escape
+Rejected 36: display preferences do not persist
+Rejected 37: contrast fails at the largest text setting
+Rejected 38: largest text overflows at 320 px
+Rejected 39: case-study button removed from Tab order
+Rejected 40: dialog does not return focus after close
+Rejected 41: dialog ignores the backdrop
+Rejected 42: case-study content missing with JavaScript disabled
+Rejected 43: contact field has no associated label
+Rejected 44: form errors are not announced
+Rejected 45: honeypot enters the Tab order and accessibility tree
+Rejected 46: form rendered with an empty endpoint
+Rejected 47: early valid submission is not rejected
+Rejected 48: contact endpoint contacted before submitting
+Rejected 49: evidence link points outside the portfolio owner’s projects
+Rejected 50: project number loses its evidence link
+50/50 deliberate breaks rejected for the expected reason.
