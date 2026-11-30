@@ -24,12 +24,12 @@ Each test hides the glyphs and text shadows for the capture while keeping their 
 
 | Width | Theme | Text size | Greeting by line | Sentence by line | Button | Hover button | Header minimum |
 | ---: | --- | --- | --- | --- | ---: | ---: | ---: |
-| 390 | light | default | 10.94 | 12.54 / 13.89 | 21.00 | 21.00 | 10.95 |
-| 390 | light | large | 7.41 | 12.17 / 12.71 | 21.00 | 21.00 | 10.82 |
-| 390 | light | larger | 5.05 | 11.49 / 12.34 | 21.00 | 21.00 | 11.15 |
-| 390 | dark | default | 10.94 | 12.54 / 13.89 | 21.00 | 21.00 | 10.95 |
-| 390 | dark | large | 7.41 | 12.17 / 12.71 | 21.00 | 21.00 | 10.82 |
-| 390 | dark | larger | 5.05 | 11.49 / 12.34 | 21.00 | 21.00 | 11.15 |
+| 390 | light | default | 13.27 | 14.44 / 15.29 | 21.00 | 21.00 | 10.95 |
+| 390 | light | large | 12.28 | 14.09 / 14.48 | 21.00 | 21.00 | 10.82 |
+| 390 | light | larger | 10.77 | 13.66 / 14.24 | 21.00 | 21.00 | 11.15 |
+| 390 | dark | default | 13.27 | 14.44 / 15.29 | 21.00 | 21.00 | 10.95 |
+| 390 | dark | large | 12.28 | 14.09 / 14.48 | 21.00 | 21.00 | 10.82 |
+| 390 | dark | larger | 10.77 | 13.66 / 14.24 | 21.00 | 21.00 | 11.15 |
 | 768 | light | default | 11.84 / 11.30 | 11.81 / 7.73 | 21.00 | 21.00 | 11.34 |
 | 768 | light | large | 10.94 / 9.82 | 13.14 / 11.81 / 13.41 | 21.00 | 21.00 | 11.51 |
 | 768 | light | larger | 9.96 / 10.25 / 14.50 | 8.39 / 13.52 / 12.59 | 21.00 | 21.00 | 10.82 |
@@ -49,7 +49,7 @@ Each test hides the glyphs and text shadows for the capture while keeping their 
 | 1440 | dark | large | 13.29 / 12.91 | 12.82 / 13.72 | 21.00 | 21.00 | 10.63 |
 | 1440 | dark | larger | 13.53 / 12.91 | 12.35 / 13.72 | 21.00 | 21.00 | 10.47 |
 
-The lowest hero-text result is **5.05:1**. All 24 combinations meet **4.5:1**. axe-core reported no violations and left the photo-backed text for contrast review. The rendered-pixel check covers those elements.
+The lowest hero-text result is **7.73:1**. All 24 combinations meet **4.5:1**. axe-core reported no violations and left the photo-backed text for contrast review. The rendered-pixel check covers those elements.
 
 ## Public documents
 
