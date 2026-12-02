@@ -1,0 +1,4 @@
+# Keep local credentials out of the Pages source and published build.
+.env
+.env.*
+!.env.example

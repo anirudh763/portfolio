@@ -39,7 +39,7 @@ const cases = [
   overflow('w320', 'max-width: 320px', 'width: 350px;'),
   overflow('zoom200', 'width: 640px', 'width: 680px;'),
   overflow('text200at1280', 'min-width: 1000px', 'min-width: 42rem;'),
-  ['link removed from Tab order', replace('href="https://github.com/apple/pkl-swift"', 'tabindex="-1" href="https://github.com/apple/pkl-swift"'),
+  ['link removed from Tab order', replace('href="https://github.com/apple/pkl-swift/pull/138/files"', 'tabindex="-1" href="https://github.com/apple/pkl-swift/pull/138/files"'),
     out => out.keyboard.light.stops < out.targets.w1280.n],
   ['light focus ring removed', addCss('@media (prefers-color-scheme: light) { :focus-visible { outline: none; } }'),
     out => out.keyboard.light.problems.some(problem => problem.includes('weak or no ring'))],

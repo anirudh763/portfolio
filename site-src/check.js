@@ -19,8 +19,8 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-prac
 const EXPECTED_HEADINGS = [
   "Hi, I'm Anirudh.", 'About', 'Skills', 'Education', 'University of North Texas (UNT)', 'State University of New York at Buffalo',
   'Experience', 'Senior Thesis Researcher · CSCE 4999', 'Undergraduate Research Assistant, DiscoverABILITY Lab',
-  'UR2PhD Research Scholar', 'Front Desk Assistant', 'Projects', 'HashWing', 'CueReport', 'Apple pkl-swift fix', 'LeaseQ',
-  'Mavframe', 'Issue Warehouse', 'Research', 'DiscoverABILITY Lab study', 'Senior thesis',
+  'UR2PhD Research Scholar', 'Front Desk Assistant', 'Projects', 'LeaseQ', 'HashWing', 'Apple pkl-swift fix', 'Mavframe',
+  'Issue Warehouse', 'CueReport', 'Research', 'DiscoverABILITY Lab study', 'Senior thesis',
   'Awards', 'Activities', 'AccessComputing member', 'Dining Student Leader', 'Network IoT Detection', 'Publications', 'Get in touch',
 ];
 const GITHUB = 'https://github.com/anirudh763';
@@ -29,15 +29,20 @@ const RESUME = 'Anirudh_Yadav_Boosa_Resume.pdf';
 const CV = 'Anirudh_Yadav_Boosa_CV.pdf';
 const EMAIL = 'mailto:' + contactConfig.match(/^- Email:[ \t]*(.+)$/m)?.[1]?.trim();
 const WORKFLOW = 'https://github.com/anirudh763/portfolio/actions/workflows/portfolio-gate.yml';
+const LEASEQ_SOURCE = GITHUB + '/leaseq/blob/fa6d9515f3e803ee6d5f00e32cb3ebd3da9018c5';
+const CLAIM = LEASEQ_SOURCE + '/leaseq/queue.py#L82';
+const FLIGHTSEAL_SOURCE = GITHUB + '/flightseal/blob/9edb8a4d5e797d7c0dc2837645aec5764b130ad0';
+const VERIFIER = FLIGHTSEAL_SOURCE + '/src/main.cpp#L190';
+const APPLE_PR = 'https://github.com/apple/pkl-swift/pull/138';
 const EXPECTED_LINKS = [
   '#main', '#projects', '#timeline', '#activities', '#contact', '#about',
   GITHUB, LINKEDIN, EMAIL, RESUME, CV, '#research',
-  'https://flightseal.vercel.app', GITHUB + '/flightseal', 'https://flightseal.vercel.app', GITHUB + '/flightseal',
-  'https://talkback-triage-pilot.vercel.app/', GITHUB + '/talkback-triage-pilot', 'https://talkback-triage-pilot.vercel.app/', GITHUB + '/talkback-triage-pilot',
-  'https://github.com/apple/pkl-swift/pull/138', 'https://github.com/apple/pkl-swift', 'https://github.com/apple/pkl-swift/pull/138', 'https://github.com/apple/pkl-swift',
-  'https://leaseq.vercel.app/', GITHUB + '/leaseq', 'https://leaseq.vercel.app/', GITHUB + '/leaseq',
+  'https://leaseq.vercel.app/', CLAIM, GITHUB + '/leaseq/blob/main/handbook/DEMO_WALKTHROUGH.md', CLAIM, LEASEQ_SOURCE + '/tests/test_api.py#L147',
+  'https://flightseal.vercel.app', VERIFIER, GITHUB + '/flightseal/blob/main/handbook/operator-guide.md', VERIFIER, FLIGHTSEAL_SOURCE + '/tests/test_fseal.cpp',
+  APPLE_PR, APPLE_PR + '/files', APPLE_PR, APPLE_PR + '/files',
   'https://mavframe.vercel.app', GITHUB + '/mavframe', 'https://mavframe.vercel.app', GITHUB + '/mavframe',
   'https://a11y-issue-warehouse.vercel.app/', GITHUB + '/a11y-issue-warehouse', 'https://a11y-issue-warehouse.vercel.app/', GITHUB + '/a11y-issue-warehouse',
+  'https://talkback-triage-pilot.vercel.app/', GITHUB + '/talkback-triage-pilot', 'https://talkback-triage-pilot.vercel.app/', GITHUB + '/talkback-triage-pilot',
   LINKEDIN, GITHUB, EMAIL, GITHUB, LINKEDIN, RESUME, WORKFLOW,
 ];
 const EXPECTED_PARAGRAPHS = 46;
