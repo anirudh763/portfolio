@@ -111,7 +111,7 @@ const cases = [
     addCss('.bio { color: #254456; }'),
     out => out.palette.some(issue => issue.selector === '.bio' && issue.property === 'color')],
   ['a heading level is skipped',
-    replace('<h3>HashWing</h3>', '<h4>HashWing</h4>'),
+    replace('<h3>LeaseQ</h3>', '<h4>LeaseQ</h4>'),
     out => !out.structure.order],
   ['a dialog loses its accessible name',
     replace("dialog.setAttribute('aria-labelledby', body.querySelector('h4').id);", 'void dialog;'),
