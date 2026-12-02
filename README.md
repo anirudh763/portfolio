@@ -2,6 +2,8 @@
 
 [Live portfolio](https://anirudh763.github.io/portfolio/)
 
+Start with [LeaseQ’s PostgreSQL claim logic](https://github.com/anirudh763/leaseq/blob/fa6d9515f3e803ee6d5f00e32cb3ebd3da9018c5/leaseq/queue.py#L82) and [stale-worker test](https://github.com/anirudh763/leaseq/blob/fa6d9515f3e803ee6d5f00e32cb3ebd3da9018c5/tests/test_api.py#L147), [FlightSeal’s verifier](https://github.com/anirudh763/flightseal/blob/9edb8a4d5e797d7c0dc2837645aec5764b130ad0/src/main.cpp#L190), and the [merged Apple pkl-swift fix](https://github.com/apple/pkl-swift/pull/138/files).
+
 A static portfolio about systems software, accessibility tools, and research. The page uses HTML, CSS, embedded fonts, and one inline script. System color and motion settings apply by default. Without JavaScript, the navigation and expandable case studies still work.
 
 | Path | Purpose |
@@ -39,6 +41,10 @@ GitHub Actions runs HTML-Validate and the Nu Html Checker on the source template
 ## Activity photos
 
 Place JPEGs in `site-src/activities/` and rebuild. The page automatically uses photos named `accesscomputing.jpg`, `buffalo.jpg`, and `capstone.jpg` in the corresponding activity rows. `stars.jpg` and `ur2phd.jpg` appear with their award entries. The remaining entries use inline icons. To describe the image itself, you can add an override such as `- ACCESSCOMPUTING photo alt: [description]` to `content.md`.
+
+## Deployment and data
+
+GitHub Pages serves the root HTML and public assets. The page stores display preferences in the browser under `portfolio-display` and has no sign-in or application database. Email, LinkedIn, and GitHub are external contact links. Keep local configuration and credentials outside the generated HTML and public source.
 
 ## Contact form
 

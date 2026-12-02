@@ -673,18 +673,45 @@ svg { flex: none; }
     <div class="wrap">
       <header class="section-head" data-reveal>
         <h2 id="projects-heading">Projects</h2>
-        <p>I link every number to the file that produced it.</p>
+        <p>Start with the queue’s claim and recovery logic, the flight-log verifier, or my merged Swift fix.</p>
       </header>
       <div class="projects-grid">
         <article class="project" data-reveal>
+          <h3>LeaseQ</h3>
+          <p>I built a PostgreSQL job queue that reassigns work when a worker’s lease expires.</p>
+          <p>Local Docker benchmark measured <a class="evidence-link" href="https://github.com/anirudh763/leaseq/blob/a1ae6490dfb0636ba4785b46bcbbcc2bcaec0817/docs/bench/README.md#L7-L12">251.60 committed claims/s</a>, excluding HTTP and job execution.</p>
+          <p class="limits"><strong>Limits.</strong> The public demo simulates workers. A real handler must tolerate repeat execution.</p>
+          <ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li></ul>
+          <div class="links project-links">
+            <a class="project-link" href="https://template.invalid/LEASEQ_LIVE" aria-label="LeaseQ browser simulation">Browser simulation <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            <a class="code-link" href="https://github.com/anirudh763/leaseq/blob/fa6d9515f3e803ee6d5f00e32cb3ebd3da9018c5/leaseq/queue.py#L82" aria-label="Queue code for LeaseQ">Queue code</a>
+          </div>
+          <details class="case-study">
+            <summary aria-label="Details for LeaseQ">Details</summary>
+            <div class="case-body">
+              <div class="case-casehead">
+                <h4 id="case-leaseq">LeaseQ</h4>
+                <button class="case-close" type="button" hidden>Close</button>
+              </div>
+              <dl>
+                <div><dt>Question</dt><dd>How does a queue recover work when a worker’s lease expires?</dd></div>
+                <div><dt>What I did</dt><dd>PostgreSQL locks a runnable job during the claim. If another worker reclaims it after the lease expires, the old token can no longer complete it.</dd></div>
+                <div><dt>Result</dt><dd>Local Docker benchmark measured <a class="evidence-link" href="https://github.com/anirudh763/leaseq/blob/a1ae6490dfb0636ba4785b46bcbbcc2bcaec0817/docs/bench/README.md#L7-L12">251.60 committed claims/s</a>, excluding HTTP and job execution.</dd></div>
+                <div><dt>Limits</dt><dd>The public demo simulates workers. A real handler must tolerate repeat execution.</dd></div>
+              </dl>
+              <div class="links"><a href="https://github.com/anirudh763/leaseq/blob/main/handbook/DEMO_WALKTHROUGH.md">Run the PostgreSQL sandbox</a><a href="https://github.com/anirudh763/leaseq/blob/fa6d9515f3e803ee6d5f00e32cb3ebd3da9018c5/leaseq/queue.py#L82">Claim logic</a><a href="https://github.com/anirudh763/leaseq/blob/fa6d9515f3e803ee6d5f00e32cb3ebd3da9018c5/tests/test_api.py#L147">Stale worker test</a></div>
+            </div>
+          </details>
+        </article>
+        <article class="project" data-reveal>
           <h3>HashWing</h3>
-          <p>I built a tool to seal and verify drone flight logs and case files on your device, with signed receipts designed to be held by a second party.</p>
+          <p>I built FlightSeal’s C++ verifier for drone flight logs. HashWing runs it on your device. A second party can hold signed receipts to check the sealed bytes later.</p>
           <p>Median sealing speed of <a class="evidence-link" href="https://github.com/anirudh763/flightseal/blob/09d67669bde56e26cb6692ac2dec89e4d1d8144b/docs/bench/2026-11-28-linux-ci-80ab5ff/summary.md#L6">363,732 records/s</a> on a GitHub-hosted Linux runner.</p>
           <p class="limits"><strong>Limits.</strong> No field validation or proof of power-loss durability.</p>
           <ul class="tags"><li><a class="evidence-link" href="https://github.com/anirudh763/flightseal/blob/09d67669bde56e26cb6692ac2dec89e4d1d8144b/CMakeLists.txt#L5-L6">C++17</a></li><li>OpenSSL</li><li>WebAssembly</li></ul>
           <div class="links project-links">
             <a class="project-link" href="https://template.invalid/HASHWING_LIVE" aria-label="HashWing live demo">Live demo <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
-            <a class="code-link" href="https://github.com/anirudh763/flightseal" aria-label="Source code for HashWing">Source code</a>
+            <a class="code-link" href="https://github.com/anirudh763/flightseal/blob/9edb8a4d5e797d7c0dc2837645aec5764b130ad0/src/main.cpp#L190" aria-label="Verifier code for FlightSeal">Verifier code</a>
           </div>
           <details class="case-study">
             <summary aria-label="Details for HashWing">Details</summary>
@@ -697,36 +724,9 @@ svg { flex: none; }
                 <div><dt>Question</dt><dd>After a crash, the flight log is evidence. Can the log itself show whether someone edited it, even if that person holds the file and can rewrite all of it?</dd></div>
                 <div><dt>What I did</dt><dd>Each record carries a checksum and joins a <a class="evidence-link" href="https://github.com/anirudh763/flightseal/blob/09d67669bde56e26cb6692ac2dec89e4d1d8144b/handbook/ARCHITECTURE.md#L47">SHA-256</a> hash chain. Signed receipts are designed to be held by a second party, such as an investigator or an insurer.</dd></div>
                 <div><dt>Result</dt><dd>On a public PX4 flight log of <a class="evidence-link" href="https://github.com/anirudh763/flightseal/blob/09d67669bde56e26cb6692ac2dec89e4d1d8144b/docs/bench/2026-11-28-linux-ci-80ab5ff/summary.md#L5-L7">64,542 records</a>, the tool catches a single edited altitude reading, a full rewrite of the chain, and a log with its last <a class="evidence-link" href="https://github.com/anirudh763/flightseal/blob/09d67669bde56e26cb6692ac2dec89e4d1d8144b/tools/demo.sh#L36-L37">2,000 records</a> deleted.</dd></div>
-                <div><dt>Limits</dt><dd>A demonstration on one public log, not a system that flies. The code was written with AI assistance, as the README states.</dd></div>
+                <div><dt>Limits</dt><dd>The demo uses one public log. A seal can show whether bytes changed after sealing when checked against an independently retained receipt and a trusted key. The code was written with AI assistance, as the README states.</dd></div>
               </dl>
-              <div class="links"><a href="https://template.invalid/HASHWING_LIVE">Live demo</a><a href="https://github.com/anirudh763/flightseal">Source code</a></div>
-            </div>
-          </details>
-        </article>
-        <article class="project" data-reveal>
-          <h3>CueReport</h3>
-          <p>I built a browser tool that flags missing reproduction details in Android accessibility reports.</p>
-          <p>Removing TalkBack steps moved <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L9-L12">12 of 32</a> reports toward “needs more evidence” and <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L9-L12">1</a> the other way (exact McNemar <i>p</i> = <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/README.md#L66">0.0034</a>).</p>
-          <p class="limits"><strong>Limits.</strong> Single model run with no human labels.</p>
-          <ul class="tags"><li>JavaScript</li><li>Node.js</li><li>GitHub Actions</li></ul>
-          <div class="links project-links">
-            <a class="project-link" href="https://template.invalid/CUEREPORT_LIVE" aria-label="CueReport live demo">Live demo <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
-            <a class="code-link" href="https://github.com/anirudh763/talkback-triage-pilot" aria-label="Source code for CueReport">Source code</a>
-          </div>
-          <details class="case-study">
-            <summary aria-label="Details for CueReport">Details</summary>
-            <div class="case-body">
-              <div class="case-casehead">
-                <h4 id="case-cuereport">CueReport</h4>
-                <button class="case-close" type="button" hidden>Close</button>
-              </div>
-              <dl>
-                <div><dt>Question</dt><dd>When a bug report includes the steps to reproduce a problem with TalkBack, Android&rsquo;s screen reader, does a large language model judge the report differently?</dd></div>
-                <div><dt>What I did</dt><dd>I built a web app around <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/handbook/REFERENCE.md#L168">75 real accessibility issues</a> from open-source Android apps. For each of the <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L7">32 reports</a> that have TalkBack steps, it makes a copy with only those steps removed, and asks the model the same questions about both versions.</dd></div>
-                <div><dt>Result</dt><dd>Removing TalkBack steps moved <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L9-L12">12 of 32</a> reports toward “needs more evidence” and <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L9-L12">1</a> the other way (exact McNemar <i>p</i> = <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/README.md#L66">0.0034</a>).</dd></div>
-                <div><dt>Limits</dt><dd>This shows the model&rsquo;s answer depends on those lines. It does not show the answer is right. That needs people to label the same reports, which the app is built for and which has not happened yet. The app&rsquo;s code was written with AI assistance, as the README states.</dd></div>
-              </dl>
-              <div class="links"><a href="https://template.invalid/CUEREPORT_LIVE">Live demo</a><a href="https://github.com/anirudh763/talkback-triage-pilot">Source code</a></div>
+              <div class="links"><a href="https://github.com/anirudh763/flightseal/blob/main/handbook/operator-guide.md">Run the CLI</a><a href="https://github.com/anirudh763/flightseal/blob/9edb8a4d5e797d7c0dc2837645aec5764b130ad0/src/main.cpp#L190">Receipt verification</a><a href="https://github.com/anirudh763/flightseal/blob/9edb8a4d5e797d7c0dc2837645aec5764b130ad0/tests/test_fseal.cpp">Native tests</a></div>
             </div>
           </details>
         </article>
@@ -738,7 +738,7 @@ svg { flex: none; }
           <ul class="tags"><li>Swift</li><li>Pkl</li></ul>
           <div class="links project-links">
             <a class="project-link" href="https://github.com/apple/pkl-swift/pull/138" aria-label="Apple pkl-swift fix merged pull request">Merged pull request <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
-            <a class="code-link" href="https://github.com/apple/pkl-swift" aria-label="Source code for Apple pkl-swift fix">Source code</a>
+            <a class="code-link" href="https://github.com/apple/pkl-swift/pull/138/files" aria-label="Review diff for the Apple pkl-swift fix">Review diff</a>
           </div>
           <details class="case-study">
             <summary aria-label="Details for Apple pkl-swift fix">Details</summary>
@@ -753,41 +753,14 @@ svg { flex: none; }
                 <div><dt>Result</dt><dd>An Apple maintainer approved and merged the pull request.</dd></div>
                 <div><dt>Limits</dt><dd>The change covers the project settings merge path.</dd></div>
               </dl>
-              <div class="links"><a href="https://github.com/apple/pkl-swift/pull/138">Merged pull request</a><a href="https://github.com/apple/pkl-swift">Source code</a></div>
-            </div>
-          </details>
-        </article>
-        <article class="project" data-reveal>
-          <h3>LeaseQ</h3>
-          <p>I built a PostgreSQL job queue that reassigns work when a worker’s lease expires.</p>
-          <p>Local Docker benchmark measured <a class="evidence-link" href="https://github.com/anirudh763/leaseq/blob/a1ae6490dfb0636ba4785b46bcbbcc2bcaec0817/docs/bench/README.md#L7-L12">251.60 committed claims/s</a>, excluding HTTP and job execution.</p>
-          <p class="limits"><strong>Limits.</strong> The public demo simulates workers, and production handlers must tolerate repeat runs.</p>
-          <ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li></ul>
-          <div class="links project-links">
-            <a class="project-link" href="https://template.invalid/LEASEQ_LIVE" aria-label="LeaseQ live demo">Live demo <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
-            <a class="code-link" href="https://github.com/anirudh763/leaseq" aria-label="Source code for LeaseQ">Source code</a>
-          </div>
-          <details class="case-study">
-            <summary aria-label="Details for LeaseQ">Details</summary>
-            <div class="case-body">
-              <div class="case-casehead">
-                <h4 id="case-leaseq">LeaseQ</h4>
-                <button class="case-close" type="button" hidden>Close</button>
-              </div>
-              <dl>
-                <div><dt>Question</dt><dd>How does a queue recover work when a worker’s lease expires?</dd></div>
-                <div><dt>What I did</dt><dd>I built a PostgreSQL job queue that reassigns work when a worker’s lease expires.</dd></div>
-                <div><dt>Result</dt><dd>Local Docker benchmark measured <a class="evidence-link" href="https://github.com/anirudh763/leaseq/blob/a1ae6490dfb0636ba4785b46bcbbcc2bcaec0817/docs/bench/README.md#L7-L12">251.60 committed claims/s</a>, excluding HTTP and job execution.</dd></div>
-                <div><dt>Limits</dt><dd>The public demo simulates workers, and production handlers must tolerate repeat runs.</dd></div>
-              </dl>
-              <div class="links"><a href="https://template.invalid/LEASEQ_LIVE">Live demo</a><a href="https://github.com/anirudh763/leaseq">Source code</a></div>
+              <div class="links"><a href="https://github.com/apple/pkl-swift/pull/138">Merged pull request</a><a href="https://github.com/apple/pkl-swift/pull/138/files">Files changed</a></div>
             </div>
           </details>
         </article>
         <article class="project" data-reveal>
           <h3>Mavframe</h3>
           <p>I wrote a C parser that finds and checks MAVLink frames in a byte stream. HashWing ships its parser.</p>
-          <p>The streaming, heap-free parser with CRC checks matched pymavlink’s frame order and count for <a class="evidence-link" href="https://github.com/anirudh763/mavframe/blob/83bab8d12108a79c1f09e3e58eb0d7ace2adb544/handbook/bench/2026-11-29-linux-9b7f155.md#L113-L114">163,851 frames</a> in a public ArduPilot capture.</p>
+          <p>The streaming, heap-free parser with CRC checks matched pymavlink’s frame order and count for <a class="evidence-link" href="https://github.com/anirudh763/mavframe/blob/83bab8d12108a79c1f09e3e58eb0d7ace2adb544/handbook/bench/2026-11-29-linux-9b7f155.md#L113-L114">163,851 frames</a> in a public MAVLink v1 ArduPilot capture.</p>
           <p class="limits"><strong>Limits.</strong> It checks CRCs and leaves message signatures unverified.</p>
           <ul class="tags"><li><a class="evidence-link" href="https://github.com/anirudh763/mavframe/blob/83bab8d12108a79c1f09e3e58eb0d7ace2adb544/CMakeLists.txt#L4-L5">C99</a></li><li>WebAssembly</li></ul>
           <div class="links project-links">
@@ -804,7 +777,7 @@ svg { flex: none; }
               <dl>
                 <div><dt>Question</dt><dd>How can a reader find and check MAVLink frames in a byte stream?</dd></div>
                 <div><dt>What I did</dt><dd>I wrote a C parser that finds and checks MAVLink frames in a byte stream. HashWing ships its parser.</dd></div>
-                <div><dt>Result</dt><dd>The streaming, heap-free parser with CRC checks matched pymavlink’s frame order and count for <a class="evidence-link" href="https://github.com/anirudh763/mavframe/blob/83bab8d12108a79c1f09e3e58eb0d7ace2adb544/handbook/bench/2026-11-29-linux-9b7f155.md#L113-L114">163,851 frames</a> in a public ArduPilot capture.</dd></div>
+                <div><dt>Result</dt><dd>The streaming, heap-free parser with CRC checks matched pymavlink’s frame order and count for <a class="evidence-link" href="https://github.com/anirudh763/mavframe/blob/83bab8d12108a79c1f09e3e58eb0d7ace2adb544/handbook/bench/2026-11-29-linux-9b7f155.md#L113-L114">163,851 frames</a> in a public MAVLink v1 ArduPilot capture.</dd></div>
                 <div><dt>Limits</dt><dd>It checks CRCs and leaves message signatures unverified.</dd></div>
               </dl>
               <div class="links"><a href="https://template.invalid/MAVFRAME_LIVE">Live demo</a><a href="https://github.com/anirudh763/mavframe">Source code</a></div>
@@ -835,6 +808,33 @@ svg { flex: none; }
                 <div><dt>Limits</dt><dd>Weak labels come from repository labels and keywords.</dd></div>
               </dl>
               <div class="links"><a href="https://template.invalid/WAREHOUSE_LIVE">Live demo</a><a href="https://github.com/anirudh763/a11y-issue-warehouse">Source code</a></div>
+            </div>
+          </details>
+        </article>
+        <article class="project" data-reveal>
+          <h3>CueReport</h3>
+          <p>I built a browser tool with deterministic rules for finding missing reproduction details in Android accessibility reports.</p>
+          <p>In a separate model study, removing TalkBack steps moved <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L9-L12">12 of 32</a> reports toward “needs more evidence” and <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L9-L12">1</a> the other way (exact McNemar <i>p</i> = <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/README.md#L66">0.0034</a>).</p>
+          <p class="limits"><strong>Limits.</strong> Single model run with no recorded model version or human labels.</p>
+          <ul class="tags"><li>JavaScript</li><li>Node.js</li><li>GitHub Actions</li></ul>
+          <div class="links project-links">
+            <a class="project-link" href="https://template.invalid/CUEREPORT_LIVE" aria-label="CueReport live demo">Live demo <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            <a class="code-link" href="https://github.com/anirudh763/talkback-triage-pilot" aria-label="Source code for CueReport">Source code</a>
+          </div>
+          <details class="case-study">
+            <summary aria-label="Details for CueReport">Details</summary>
+            <div class="case-body">
+              <div class="case-casehead">
+                <h4 id="case-cuereport">CueReport</h4>
+                <button class="case-close" type="button" hidden>Close</button>
+              </div>
+              <dl>
+                <div><dt>Question</dt><dd>When a bug report includes the steps to reproduce a problem with TalkBack, Android&rsquo;s screen reader, does a large language model judge the report differently?</dd></div>
+                <div><dt>What I did</dt><dd>I built a web app around <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/handbook/REFERENCE.md#L168">75 real accessibility issues</a> from open-source Android apps. For each of the <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L7">32 reports</a> that have TalkBack steps, it makes a copy with only those steps removed, and asks the model the same questions about both versions.</dd></div>
+                <div><dt>Result</dt><dd>Removing TalkBack steps moved <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L9-L12">12 of 32</a> reports toward “needs more evidence” and <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/results/pilot_run2_summary.txt#L9-L12">1</a> the other way (exact McNemar <i>p</i> = <a class="evidence-link" href="https://github.com/anirudh763/talkback-triage-pilot/blob/8c1dc75f5e71485af5216031d3508f4495add312/README.md#L66">0.0034</a>).</dd></div>
+                <div><dt>Limits</dt><dd>This shows the model&rsquo;s answer depends on those lines. It does not show the answer is right. That needs people to label the same reports, which the app is built for and which has not happened yet. The app&rsquo;s code was written with AI assistance, as the README states.</dd></div>
+              </dl>
+              <div class="links"><a href="https://template.invalid/CUEREPORT_LIVE">Live demo</a><a href="https://github.com/anirudh763/talkback-triage-pilot">Source code</a></div>
             </div>
           </details>
         </article>
