@@ -5,7 +5,7 @@ I use this site to show my systems software, accessibility work, and research. T
 ## Files and folders
 
 - `README.md` — Setup, build, and testing instructions.
-- `EXPLAINED.md` — This interview guide.
+- `site-src/review/EXPLAINED.md` — This interview guide.
 - `index.html` — The generated page that visitors get.
 - `.nojekyll` — Tells GitHub Pages to publish the files as they are.
 - `Anirudh_Yadav_Boosa_Resume.pdf` — My public résumé.
