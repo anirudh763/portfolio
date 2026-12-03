@@ -51,5 +51,3 @@ GitHub Pages serves the root HTML and public assets. The page stores display pre
 Leave `FORM_ENDPOINT` empty to show the email, LinkedIn, and GitHub links. To enable the form, enter a direct HTTPS form-service URL and rebuild. The service must accept a cross-origin form POST for in-page submission and accept a native HTML POST for visitors with JavaScript off. Configure the service to reject a filled `_gotcha` field and enforce its own abuse controls. The page's three-second check runs in JavaScript. A plain static HTML form has no client-side timer with JavaScript disabled.
 
 `python3 build.py --form-preview` produces an unpublished fixture with a reserved test address. The gate intercepts that address locally and never sends a real message.
-
-The site and its build scripts were written with AI assistance.
